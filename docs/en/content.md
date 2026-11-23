@@ -144,6 +144,20 @@ function hello() {
 
 Wide tables are automatically wrapped in a horizontally scrollable container (the `rehypeWrapTable` plugin), preventing overflow on narrow screens.
 
+### LaTeX math
+
+Use `$…$` for inline math and place `$$` on separate lines around a display equation in Markdown or MDX.
+
+```md
+Inline math $E = mc^2$.
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+```
+
+KaTeX is the default. Set `features.math` to `"mathjax"` for MathJax SVG output or `false` to disable math parsing. Equations render at build time and the site serves the KaTeX fonts. Escape literal dollar signs as `\$`.
+
 ## MDX Support
 
 With `features.mdx` enabled (default), you can use `.mdx` files for component-driven authoring.

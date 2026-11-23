@@ -145,6 +145,20 @@ function hello() {
 
 宽表格自动包裹在可横向滚动的容器中（`rehypeWrapTable` 插件），避免窄屏溢出。
 
+### LaTeX 公式
+
+Markdown 和 MDX 均支持用 `$…$` 写行内公式，用单独成行的 `$$` 包裹块级公式。
+
+```md
+行内公式 $E = mc^2$。
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}
+$$
+```
+
+默认使用 KaTeX。将 `features.math` 设为 `"mathjax"` 可切换到 MathJax SVG 渲染，设为 `false` 可关闭公式解析。公式在构建期生成，KaTeX 字体由站点托管。正文中的字面美元符号可写为 `\$`。
+
 ## MDX 支持
 
 开启 `features.mdx`（默认开启）后可使用 `.mdx` 文件，享受组件化写作能力。

@@ -32,6 +32,9 @@ import { WebCard } from "@/components/mdx";
 | 知乎         | 用户、回答、专栏           | 以 OG 为主（反爬严格，易降级）                       |
 | X（Twitter） | 推文                       | fxtwitter → publish.twitter.com oEmbed → OG          |
 | Hugging Face | 模型；顺带 dataset / space | `huggingface.co/api/...`                             |
+| arXiv        | 论文摘要、PDF、HTML 链接   | 摘要页的论文标题、作者与摘要                         |
+
+例如，独占一行的 `https://arxiv.org/pdf/1706.03762` 会生成论文卡片，点击仍打开 PDF。抓取使用对应的摘要页，并保留链接中的论文版本号。
 
 失败或超时 → **通用静态卡片**（至少保留 URL / 标题 / 站点），构建不中断。
 

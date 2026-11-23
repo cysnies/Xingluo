@@ -15,7 +15,7 @@ export default defineXingluoConfig({
     // 导航栏品牌：text 纯文字 | image-text 图片+文字 | image 纯图片
     // 文字默认跟随当前语言的站点标题，也可设置 text / textByLocale
     navbarBrand: { mode: "text" },
-    // navbarBrand: { mode: "image-text", src: "favicon.svg", text: "星罗" },
+    // navbarBrand: { mode: "image-text", src: "favicon.svg", text: "星罗", shape: "circle" },
     // navbarBrand: { mode: "image", src: "favicon.svg", alt: "星罗" },
     // 站点描述，用于 <meta name="description">、RSS 与 SEO
     description: "基于 Astro 与 shadcn 的现代化博客 CMS",
@@ -44,6 +44,7 @@ export default defineXingluoConfig({
     // 站点图标配置，文件位于 public 目录，省略时回退到 favicon.svg
     favicon: {
       svg: "favicon.svg",
+      // png: "avatar.png",              // 用作主图标时可省略 svg
       // ico: "favicon.ico",              // 传统 ICO 格式，兼容旧浏览器
       // appleTouchIcon: "apple-touch-icon.png", // iOS 添加到主屏幕图标，推荐 180x180
       // manifest: "site.webmanifest",    // Web App Manifest 文件路径
@@ -94,6 +95,8 @@ export default defineXingluoConfig({
     search: "pagefind",
     // 是否启用 MDX 解析与渲染（关闭后仅收集 .md，不加载 mdx 集成）
     mdx: true,
+    // Markdown / MDX 公式构建期渲染，也可设为 "mathjax" 或 false
+    math: "katex",
     // 评论系统配置：三选一或关闭。provider 为某值时需提供对应子配置。
     comments: {
       // 评论系统提供者："giscus" | "twikoo" | "waline" | false（关闭）

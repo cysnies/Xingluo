@@ -39,6 +39,28 @@ describe("detectPlatform", () => {
     ).toMatchObject({ platform: "bilibili", kind: "video" });
   });
 
+  it.each([
+    ["https://arxiv.org/abs/1706.03762", "1706.03762"],
+    ["https://www.arxiv.org/pdf/1706.03762v2.pdf#page=3", "1706.03762v2"],
+    ["https://arxiv.org/html/2401.00001v1", "2401.00001v1"],
+    ["https://arxiv.org/abs/hep-th/9901001", "hep-th/9901001"],
+  ])("recognizes arXiv paper links (%s)", (url, id) => {
+    expect(detectPlatform(url)).toEqual({
+      platform: "arxiv",
+      kind: "article",
+      url,
+      params: { id },
+    });
+  });
+
+  it.each([
+    "https://arxiv.org/list/cs.CL/recent",
+    "https://arxiv.org/pdf/unrecognized",
+    "https://arxiv.org.example.com/abs/1706.03762",
+  ])("does not recognize a non-paper URL as arXiv (%s)", (url) => {
+    expect(detectPlatform(url)).toMatchObject({ platform: "generic" });
+  });
+
   it("falls back to generic for unknown hosts", () => {
     expect(detectPlatform("https://astro.build/blog")).toMatchObject({
       platform: "generic",
