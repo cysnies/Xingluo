@@ -13,6 +13,7 @@ import remarkToc from "remark-toc";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeMathjax from "rehype-mathjax/svg";
+import { version as katexVersion } from "katex";
 import remarkCollapse from "remark-collapse";
 import rehypeCallouts from "rehype-callouts";
 import {
@@ -153,6 +154,7 @@ const ciSiteUrl = process.env.CI_SITE_URL;
 const ciBaseUrl = process.env.CI_BASE_URL;
 const siteUrl = ciSiteUrl || config.site?.url;
 const baseUrl = ciBaseUrl || undefined;
+const googleFontsMirror = config.features?.googleFontsMirror;
 
 export default defineConfig({
   site: siteUrl,
@@ -184,7 +186,19 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [optionalDepsPlugin(), tailwindcss()],
+    plugins: [
+      optionalDepsPlugin(),
+      tailwindcss(),
+      {
+        name: "xingluo-katex-font-mirror",
+        enforce: "pre",
+        transform(css, id) {
+          if (!id.endsWith("/katex/dist/katex.min.css")) return;
+          const fonts = `https://registry.npmmirror.com/katex/${katexVersion}/files/dist/fonts/`;
+          return css.replaceAll("url(fonts/", `url(${fonts}`);
+        },
+      },
+    ],
   },
   experimental: {
     // 启用 SVG 优化，自动压缩内联与引用的 SVG 图标
@@ -195,13 +209,13 @@ export default defineConfig({
     {
       name: "Noto Sans SC",
       cssVariable: "--font-og",
-      provider: config.features?.googleFontsMirror?.enabled
-        ? googleFontsMirrorProvider({
-            mirrorUrl:
-              config.features.googleFontsMirror.url ??
-              "https://fonts.googleapis.cn",
-          })
-        : fontProviders.google(),
+      provider:
+        googleFontsMirror?.enabled === false
+          ? fontProviders.google()
+          : googleFontsMirrorProvider({
+              mirrorUrl:
+                googleFontsMirror?.url ?? "https://fonts.googleapis.cn",
+            }),
       fallbacks: ["sans-serif"],
       weights: [400, 700],
       styles: ["normal"],

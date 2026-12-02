@@ -68,14 +68,16 @@ export default defineXingluoConfig({
 
 ## 中国大陆镜像（开箱即用）
 
-默认 `features.googleFontsMirror.enabled = true`（见 `src/config.ts`），读者切换 CDN 字体时无需额外配置即可访问：
+默认 `features.googleFontsMirror.enabled = true`（见 `src/config.ts`）。演示站从 npmmirror 加载霞鹜文楷 Lite 常规字重的按需子集。
 
 | 类型                       | 官方源                     | 默认镜像                                                                   | 说明                                                       |
 | -------------------------- | -------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Google Fonts CSS           | `fonts.googleapis.com`     | [`fonts.googleapis.cn`](https://fonts.googleapis.cn)                       | 返回的字文件走 `fonts.gstatic.cn`；社区常用、稳定          |
 | npm 网页字体（霞鹜文楷等） | `cdn.jsdelivr.net/npm/...` | [`registry.npmmirror.com`](https://npmmirror.com/)（npmmirror / 淘宝镜像） | 将 jsDelivr npm 路径改写为 npmmirror `包名/版本/files/...` |
 
-关闭镜像、改用官方源：
+KaTeX 字体也从 npmmirror 加载，版本跟随项目安装的 KaTeX，独立于下方的镜像开关。
+
+如需直接使用 Google Fonts 和 jsDelivr，可关闭镜像：
 
 ```ts
 features: {
@@ -92,7 +94,6 @@ features: {
 1. 镜像只改写**已知公共 CDN 前缀**，本地 `/fonts/...` 不受影响。
 2. 许可仍以各字体 OFL 等为准；镜像站只做分发加速，请遵守原许可。
 3. 构建期 OG 用 `googleFontsMirrorProvider` 时同样走安全 URL 校验。
-4. 自托管仍是最稳方案：把 CSS/woff2 放到 `public/fonts/`，`source: "local"`。
 
 ## 自定义 / 本地字体
 

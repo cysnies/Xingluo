@@ -55,15 +55,15 @@ describe("font modes", () => {
     vi.resetModules();
     vi.doMock("../../xingluo.config", () => ({ default: { fonts } }));
     const { default: config } = await import("../config");
-    const { getFontCatalog, resolveActiveFont } = await import("./resolve");
+    const { maybeMirrorCssUrl, resolveActiveFont } = await import("./resolve");
 
+    const font = resolveActiveFont();
     expect(config.fonts.mode).toBe(mode);
-    expect(resolveActiveFont().id).toBe(active);
-    if (active === "lxgw-wenkai-lite") {
-      const lite = getFontCatalog().find((font) => font.id === active);
-      expect(lite?.cssUrls).toEqual([lite?.cssUrl]);
-      expect(lite?.cssUrl).toBe(
-        "fonts/lxgw-wenkai-lite/regular.css?v=20261117-3",
+    expect(font.id).toBe(active);
+    if (font.id === "lxgw-wenkai-lite") {
+      expect(font.source).toBe("cdn");
+      expect(maybeMirrorCssUrl(font.cssUrl ?? "")).toBe(
+        "https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/lxgwwenkailite-regular.css",
       );
     }
   });

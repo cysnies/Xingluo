@@ -159,8 +159,9 @@ function resolveGoogleFontsMirror(
   partial?: Partial<GoogleFontsMirrorConfig>,
 ): GoogleFontsMirrorConfig {
   return {
-    enabled: partial?.enabled ?? false,
-    url: partial?.url ?? "https://fonts.googleapis.cn",
+    enabled: partial?.enabled ?? defaultFeatures.googleFontsMirror.enabled,
+    url: partial?.url ?? defaultFeatures.googleFontsMirror.url,
+    npmMirror: partial?.npmMirror,
   };
 }
 

@@ -49,5 +49,6 @@ By default `features.googleFontsMirror.enabled` is **true** (`src/config.ts`):
 
 - Google Fonts CSS → `https://fonts.googleapis.cn` (files on `gstatic.cn`)
 - jsDelivr npm webfonts (e.g. LXGW) → `https://registry.npmmirror.com`
+- KaTeX font files → `https://registry.npmmirror.com`, using the installed KaTeX version
 
-Set `enabled: false` to use official Google / jsDelivr. See `docs/zh-cn/fonts.md` for details.
+Set `enabled: false` to use Google Fonts and jsDelivr directly. The KaTeX font mirror is independent of this setting. See `docs/zh-cn/fonts.md` for details.

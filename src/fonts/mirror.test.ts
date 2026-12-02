@@ -1,4 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/config", () => ({
@@ -36,25 +35,5 @@ describe("font CDN mirrors", () => {
 
   it("leaves local paths untouched", () => {
     expect(maybeMirrorCssUrl("/fonts/mine.css")).toBe("/fonts/mine.css");
-  });
-
-  it("serves every WenKai Lite subset from the same origin", () => {
-    const cssUrl = new URL(
-      "../../public/fonts/lxgw-wenkai-lite/regular.css",
-      import.meta.url,
-    );
-    const css = readFileSync(cssUrl, "utf8");
-    const urls = [
-      ...new Set(
-        [...css.matchAll(/url\("([^"]+\.woff2)"\)/g)].map(([, url]) => url),
-      ),
-    ];
-
-    expect(urls).toHaveLength(97);
-    expect(
-      urls.every(
-        (url) => url.startsWith("./files/") && existsSync(new URL(url, cssUrl)),
-      ),
-    ).toBe(true);
   });
 });
