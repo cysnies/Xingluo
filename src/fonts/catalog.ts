@@ -74,12 +74,14 @@ export const BUILTIN_FONTS: FontDefinition[] = [
     family: "LXGW WenKai Lite",
     stack: '"LXGW WenKai Lite", system-ui',
     source: "cdn",
-    cssUrl:
+    cssUrls: [
       "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css",
+      "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-bold.css",
+    ],
     monoStack:
       "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
     license: "OFL-1.1",
-    note: "文楷精简版；仅加载常规字重，按需获取字体子集",
+    note: "文楷精简版；按需获取常规与粗体字重的字体子集",
   },
   {
     id: "lxgw-wenkai-screen",

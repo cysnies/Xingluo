@@ -68,7 +68,7 @@ export default defineXingluoConfig({
 
 ## 中国大陆镜像（开箱即用）
 
-默认 `features.googleFontsMirror.enabled = true`（见 `src/config.ts`）。演示站从 JSDMirror 加载霞鹜文楷 Lite 常规字重的按需子集。
+默认 `features.googleFontsMirror.enabled = true`（见 `src/config.ts`）。演示站从 JSDMirror 按需加载霞鹜文楷 Lite 的常规和粗体子集。
 
 | 类型                       | 官方源                     | 默认镜像                                             | 说明                                              |
 | -------------------------- | -------------------------- | ---------------------------------------------------- | ------------------------------------------------- |

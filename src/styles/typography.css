@@ -74,6 +74,10 @@
   @apply prose-table:text-sm;
 }
 
+.app-prose :where(h1, h2, h3, h4, h5, h6) :where(strong, b) {
+  font-weight: inherit;
+}
+
 /* 宽公式在正文内横向滚动，短公式保持居中。 */
 .app-prose :is(.katex-display, mjx-container[display="true"]) {
   max-width: 100%;

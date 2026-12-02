@@ -62,9 +62,10 @@ describe("font modes", () => {
     expect(font.id).toBe(active);
     if (font.id === "lxgw-wenkai-lite") {
       expect(font.source).toBe("cdn");
-      expect(maybeMirrorCssUrl(font.cssUrl ?? "")).toBe(
+      expect(font.cssUrls?.map(maybeMirrorCssUrl)).toEqual([
         "https://cdn.jsdmirror.com/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css",
-      );
+        "https://cdn.jsdmirror.com/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-bold.css",
+      ]);
     }
   });
 });

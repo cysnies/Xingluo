@@ -28,7 +28,6 @@ function removeFontLinks(): void {
 }
 
 function injectCss(cssUrl: string): void {
-  removeFontLinks();
   if (!cssUrl || cssUrl.startsWith("data:")) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -51,10 +50,10 @@ function applyFont(entry: ClientFontEntry): void {
   const meta = document.querySelector('meta[name="xingluo-font"]');
   if (meta) meta.setAttribute("content", entry.id);
 
-  if (entry.source !== "system" && entry.cssUrl) {
-    injectCss(entry.cssUrl);
-  } else {
-    removeFontLinks();
+  removeFontLinks();
+  if (entry.source !== "system") {
+    const urls = entry.cssUrls ?? (entry.cssUrl ? [entry.cssUrl] : []);
+    urls.forEach(injectCss);
   }
 
   // 同步下拉选中态
