@@ -61,7 +61,7 @@ export const BUILTIN_FONTS: FontDefinition[] = [
     id: "lxgw-wenkai",
     label: "LXGW WenKai",
     family: "LXGW WenKai",
-    stack: '"LXGW WenKai", "LXGW WenKai Lite", "KaiTi", "STKaiti", serif',
+    stack: '"LXGW WenKai", system-ui',
     source: "cdn",
     cssUrl: "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css",
     monoStack: '"LXGW WenKai Mono", ui-monospace, monospace',
@@ -72,7 +72,7 @@ export const BUILTIN_FONTS: FontDefinition[] = [
     id: "lxgw-wenkai-lite",
     label: "LXGW WenKai Lite",
     family: "LXGW WenKai Lite",
-    stack: '"LXGW WenKai Lite", "LXGW WenKai", "KaiTi", serif',
+    stack: '"LXGW WenKai Lite", system-ui',
     source: "cdn",
     cssUrl:
       "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/lxgwwenkailite-regular.css",
@@ -85,7 +85,7 @@ export const BUILTIN_FONTS: FontDefinition[] = [
     id: "lxgw-wenkai-screen",
     label: "LXGW WenKai Screen",
     family: "LXGW WenKai Screen",
-    stack: '"LXGW WenKai Screen", "LXGW WenKai", "KaiTi", serif',
+    stack: '"LXGW WenKai Screen", system-ui',
     source: "cdn",
     cssUrl:
       "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css",
