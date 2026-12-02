@@ -11,6 +11,8 @@ interface Props extends Omit<
   variant?: ButtonVariant;
   /** 按钮尺寸 */
   size?: ButtonSize;
+  /** 同档位的文字按钮使用相同宽度 */
+  uniform?: boolean;
   /** 额外类名 */
   class?: string;
   /** 是否禁用（仅 button） */
@@ -21,6 +23,7 @@ interface Props extends Omit<
 const {
   variant = "default",
   size = "default",
+  uniform = false,
   class: className,
   href,
   disabled,
@@ -29,7 +32,7 @@ const {
 } = Astro.props;
 
 const Tag = href ? "a" : "button";
-const computedClass = cn(buttonVariants({ variant, size }), className);
+const computedClass = cn(buttonVariants({ variant, size, uniform }), className);
 const buttonProps: Record<string, unknown> = href
   ? {
       href: disabled ? undefined : href,

@@ -70,8 +70,6 @@
   @apply prose-hr:border-border;
   /* 图片：圆角、不溢出、窄屏可点 */
   @apply prose-img:rounded-lg prose-img:max-w-full prose-img:h-auto;
-  /* 表格：窄屏横向滚动由外层 .table-wrap 承担 */
-  @apply prose-table:text-sm;
 }
 
 .app-prose :where(h1, h2, h3, h4, h5, h6) :where(strong, b) {
@@ -107,13 +105,6 @@
   border-block: 0;
   height: 1.5rem;
   margin-block: 0.5rem;
-}
-
-.app-prose
-  :where(thead, tbody, tr, th, td):not(
-    :where([data-slot="table"] *, .not-prose, .not-prose *)
-  ) {
-  border-block: 0;
 }
 
 /* 平板及以上略增正文字号 */
@@ -244,8 +235,72 @@
 
 /* 表格外层（rehypeWrapTable）窄屏可横滑 */
 .app-prose :where(.table-wrap) {
-  @apply -mx-1 max-w-full overflow-x-auto;
-  -webkit-overflow-scrolling: touch;
+  @apply relative my-6 w-full max-w-full overflow-x-auto;
+}
+
+.app-prose :where(.table-wrap) > table {
+  @apply m-0 w-full caption-bottom text-sm;
+}
+
+.app-prose :where(.table-wrap) :where(thead, tfoot, th, td) {
+  border-width: 0;
+}
+
+.app-prose :where(.table-wrap) tr {
+  @apply border-b border-border transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted;
+}
+
+.app-prose :where(.table-wrap) tbody > tr:last-child {
+  @apply border-b-0;
+}
+
+.app-prose :where(.table-wrap) th {
+  @apply h-10 px-2 py-0 align-middle font-medium whitespace-nowrap text-foreground;
+}
+
+.app-prose :where(.table-wrap) td {
+  @apply p-2 align-middle whitespace-nowrap;
+}
+
+.app-prose :where(.table-wrap) :is(th, td):not([align]) {
+  text-align: start;
+}
+
+.app-prose :where(.table-wrap) tfoot {
+  @apply border-t border-border bg-muted/50 font-medium;
+}
+
+.app-prose :where(.table-wrap) caption {
+  @apply mt-4 text-sm text-muted-foreground;
+}
+
+/* 对称的内边距和段落间距让标题与正文在标注框内整体居中。 */
+.app-prose .callout {
+  @apply px-4 py-3 text-center;
+}
+
+.app-prose .callout-title {
+  @apply items-center justify-center gap-2;
+}
+
+.app-prose .callout[data-collapsible="true"] .callout-fold-icon {
+  padding-inline-end: 0;
+}
+
+.app-prose .callout-content:not(:empty) {
+  @apply mt-2;
+}
+
+.app-prose .callout-content > :first-child {
+  margin-block-start: 0;
+}
+
+.app-prose .callout-content > :last-child {
+  margin-block-end: 0;
+}
+
+.app-prose .callout-content > :where(ol, ul) {
+  @apply mx-auto w-fit max-w-full text-start;
 }
 
 /* 标题锚点链接：使用前景色（黑色），悬停时不加下划线 */

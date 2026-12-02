@@ -16,12 +16,15 @@ const { class: className, sideOffset = 6, ...props } = Astro.props;
     <TooltipPopup
       data-slot="tooltip-content"
       class={cn(
-        "w-fit max-w-[calc(100vw-2rem)] rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground",
+        "group/tooltip relative w-fit max-w-[calc(100vw-2rem)] rounded-md bg-primary px-3 py-1.5 text-center text-xs leading-4 text-primary-foreground",
         className,
       )}
     >
       <slot />
-      <TooltipArrow class="size-2 rotate-45 rounded-[2px] bg-primary" />
+      <TooltipArrow
+        aria-hidden="true"
+        class="pointer-events-none absolute size-2 rotate-45 rounded-[2px] bg-primary group-data-[side=top]/tooltip:-bottom-1 group-data-[side=bottom]/tooltip:-top-1 group-data-[side=left]/tooltip:-right-1 group-data-[side=right]/tooltip:-left-1 group-data-[side=top]/tooltip:left-(--sw-floating-arrow-x) group-data-[side=bottom]/tooltip:left-(--sw-floating-arrow-x) group-data-[side=left]/tooltip:top-(--sw-floating-arrow-y) group-data-[side=right]/tooltip:top-(--sw-floating-arrow-y)"
+      />
     </TooltipPopup>
   </TooltipPositioner>
 </TooltipPortal>

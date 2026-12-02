@@ -27,7 +27,16 @@ export const buttonVariants = cva(
         "icon-sm": "size-8",
         "icon-lg": "size-10",
       },
+      uniform: {
+        true: "",
+      },
     },
+    compoundVariants: [
+      { uniform: true, size: "xs", class: "w-16" },
+      { uniform: true, size: "sm", class: "w-20" },
+      { uniform: true, size: "default", class: "w-24" },
+      { uniform: true, size: "lg", class: "w-28" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

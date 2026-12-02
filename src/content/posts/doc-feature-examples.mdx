@@ -2,7 +2,6 @@
 title: 星罗内置功能示例（MDX）
 description: 试播音频和视频、切换选项卡、打开对话框，并查看六种图表、文章卡片、网页卡片和公式的原始写法。
 pubDatetime: 2026-12-02T15:30:00+08:00
-heroImage: "../../assets/feature-demo-cover.jpg"
 category: 文档
 tags:
   - 文档
@@ -383,63 +382,133 @@ import DialogClose from "@/components/ui/DialogClose.astro";
 
 ### Button 按钮
 
-<div class="not-prose flex flex-wrap items-center gap-2">
-  <Button>默认</Button>
-  <Button variant="secondary" size="sm">
-    次要
-  </Button>
-  <Button variant="destructive" size="lg">
-    危险
-  </Button>
-  <Button variant="outline">描边</Button>
-  <Button variant="ghost">幽灵</Button>
-  <Button variant="link" href="#数学公式">
-    查看公式
-  </Button>
-  <Button size="icon" aria-label="添加">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button size="icon-sm" aria-label="移除">
-    <span aria-hidden="true">−</span>
-  </Button>
-  <Button size="icon-xs" aria-label="小图标">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button size="icon-lg" aria-label="大图标">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button disabled>不可用</Button>
+文字按钮有 `xs`、`sm`、`default`、`lg` 四档。加上 `uniform` 后，同档按钮等宽。纯图标按钮使用对应的方形尺寸。
+
+<div class="not-prose grid gap-4">
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="样式变体"
+  >
+    <Button uniform>默认</Button>
+    <Button uniform variant="secondary">
+      次要
+    </Button>
+    <Button uniform variant="destructive">
+      危险
+    </Button>
+    <Button uniform variant="outline">
+      描边
+    </Button>
+    <Button uniform variant="ghost">
+      幽灵
+    </Button>
+    <Button uniform variant="link" href="#数学公式">
+      查看公式
+    </Button>
+    <Button uniform disabled>
+      不可用
+    </Button>
+  </div>
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="文字按钮尺寸"
+  >
+    <Button uniform size="xs">
+      超小
+    </Button>
+    <Button uniform size="sm">
+      小
+    </Button>
+    <Button uniform>标准</Button>
+    <Button uniform size="lg">
+      大
+    </Button>
+  </div>
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="图标按钮尺寸"
+  >
+    <Button size="icon-xs" aria-label="超小图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon-sm" aria-label="小图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon" aria-label="标准图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon-lg" aria-label="大图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+  </div>
 </div>
 
 ```mdx
 import Button from "@/components/ui/Button.astro";
 
-<div class="not-prose flex flex-wrap items-center gap-2">
-  <Button>默认</Button>
-  <Button variant="secondary" size="sm">
-    次要
-  </Button>
-  <Button variant="destructive" size="lg">
-    危险
-  </Button>
-  <Button variant="outline">描边</Button>
-  <Button variant="ghost">幽灵</Button>
-  <Button variant="link" href="#数学公式">
-    查看公式
-  </Button>
-  <Button size="icon" aria-label="添加">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button size="icon-sm" aria-label="移除">
-    <span aria-hidden="true">−</span>
-  </Button>
-  <Button size="icon-xs" aria-label="小图标">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button size="icon-lg" aria-label="大图标">
-    <span aria-hidden="true">+</span>
-  </Button>
-  <Button disabled>不可用</Button>
+<div class="not-prose grid gap-4">
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="样式变体"
+  >
+    <Button uniform>默认</Button>
+    <Button uniform variant="secondary">
+      次要
+    </Button>
+    <Button uniform variant="destructive">
+      危险
+    </Button>
+    <Button uniform variant="outline">
+      描边
+    </Button>
+    <Button uniform variant="ghost">
+      幽灵
+    </Button>
+    <Button uniform variant="link" href="#数学公式">
+      查看公式
+    </Button>
+    <Button uniform disabled>
+      不可用
+    </Button>
+  </div>
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="文字按钮尺寸"
+  >
+    <Button uniform size="xs">
+      超小
+    </Button>
+    <Button uniform size="sm">
+      小
+    </Button>
+    <Button uniform>标准</Button>
+    <Button uniform size="lg">
+      大
+    </Button>
+  </div>
+  <div
+    class="flex flex-wrap items-center gap-2"
+    role="group"
+    aria-label="图标按钮尺寸"
+  >
+    <Button size="icon-xs" aria-label="超小图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon-sm" aria-label="小图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon" aria-label="标准图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+    <Button size="icon-lg" aria-label="大图标">
+      <span aria-hidden="true">+</span>
+    </Button>
+  </div>
 </div>
 ```
 
@@ -811,21 +880,76 @@ import Label from "@/components/ui/Label.astro";
 
 ### 表单输入与选择
 
-<form class="not-prose grid gap-4">
-  <Label>
-    <Checkbox name="comments" defaultChecked /> 启用评论
-  </Label>
-  <Label>
-    <Switch name="notifications" /> 接收通知
-  </Label>
-  <RadioGroup name="visibility" aria-label="可见范围" defaultValue="public">
-    <Label>
-      <RadioGroupItem value="public" /> 公开
+<form class="not-prose grid w-full max-w-sm gap-5">
+  <div class="flex min-h-9 items-center gap-3">
+    <Checkbox
+      id="demo-comments"
+      name="comments"
+      aria-labelledby="demo-comments-label"
+      defaultChecked
+    />
+    <Label
+      id="demo-comments-label"
+      for="demo-comments"
+      class="min-h-9 cursor-pointer"
+    >
+      启用评论
     </Label>
-    <Label>
-      <RadioGroupItem value="private" /> 私有
+  </div>
+  <div class="flex min-h-9 items-center gap-3">
+    <Switch
+      id="demo-notifications"
+      name="notifications"
+      aria-labelledby="demo-notifications-label"
+    />
+    <Label
+      id="demo-notifications-label"
+      for="demo-notifications"
+      class="min-h-9 cursor-pointer"
+    >
+      接收通知
     </Label>
-  </RadioGroup>
+  </div>
+  <fieldset class="grid min-w-0 gap-1">
+    <legend id="demo-visibility-label" class="mb-2 text-sm font-medium">
+      可见范围
+    </legend>
+    <RadioGroup
+      name="visibility"
+      aria-labelledby="demo-visibility-label"
+      defaultValue="public"
+      class="gap-1"
+    >
+      <div class="flex min-h-9 items-center gap-3">
+        <RadioGroupItem
+          id="demo-public"
+          value="public"
+          aria-labelledby="demo-public-label"
+        />
+        <Label
+          id="demo-public-label"
+          for="demo-public"
+          class="min-h-9 cursor-pointer"
+        >
+          公开
+        </Label>
+      </div>
+      <div class="flex min-h-9 items-center gap-3">
+        <RadioGroupItem
+          id="demo-private"
+          value="private"
+          aria-labelledby="demo-private-label"
+        />
+        <Label
+          id="demo-private-label"
+          for="demo-private"
+          class="min-h-9 cursor-pointer"
+        >
+          私有
+        </Label>
+      </div>
+    </RadioGroup>
+  </fieldset>
   <div class="grid gap-2">
     <Label for="demo-description">文章摘要</Label>
     <Textarea id="demo-description" name="description" placeholder="填写摘要" />
@@ -840,21 +964,76 @@ import RadioGroupItem from "@/components/ui/RadioGroupItem.astro";
 import Label from "@/components/ui/Label.astro";
 import Textarea from "@/components/ui/Textarea.astro";
 
-<form class="not-prose grid gap-4">
-  <Label>
-    <Checkbox name="comments" defaultChecked /> 启用评论
-  </Label>
-  <Label>
-    <Switch name="notifications" /> 接收通知
-  </Label>
-  <RadioGroup name="visibility" aria-label="可见范围" defaultValue="public">
-    <Label>
-      <RadioGroupItem value="public" /> 公开
+<form class="not-prose grid w-full max-w-sm gap-5">
+  <div class="flex min-h-9 items-center gap-3">
+    <Checkbox
+      id="demo-comments"
+      name="comments"
+      aria-labelledby="demo-comments-label"
+      defaultChecked
+    />
+    <Label
+      id="demo-comments-label"
+      for="demo-comments"
+      class="min-h-9 cursor-pointer"
+    >
+      启用评论
     </Label>
-    <Label>
-      <RadioGroupItem value="private" /> 私有
+  </div>
+  <div class="flex min-h-9 items-center gap-3">
+    <Switch
+      id="demo-notifications"
+      name="notifications"
+      aria-labelledby="demo-notifications-label"
+    />
+    <Label
+      id="demo-notifications-label"
+      for="demo-notifications"
+      class="min-h-9 cursor-pointer"
+    >
+      接收通知
     </Label>
-  </RadioGroup>
+  </div>
+  <fieldset class="grid min-w-0 gap-1">
+    <legend id="demo-visibility-label" class="mb-2 text-sm font-medium">
+      可见范围
+    </legend>
+    <RadioGroup
+      name="visibility"
+      aria-labelledby="demo-visibility-label"
+      defaultValue="public"
+      class="gap-1"
+    >
+      <div class="flex min-h-9 items-center gap-3">
+        <RadioGroupItem
+          id="demo-public"
+          value="public"
+          aria-labelledby="demo-public-label"
+        />
+        <Label
+          id="demo-public-label"
+          for="demo-public"
+          class="min-h-9 cursor-pointer"
+        >
+          公开
+        </Label>
+      </div>
+      <div class="flex min-h-9 items-center gap-3">
+        <RadioGroupItem
+          id="demo-private"
+          value="private"
+          aria-labelledby="demo-private-label"
+        />
+        <Label
+          id="demo-private-label"
+          for="demo-private"
+          class="min-h-9 cursor-pointer"
+        >
+          私有
+        </Label>
+      </div>
+    </RadioGroup>
+  </fieldset>
   <div class="grid gap-2">
     <Label for="demo-description">文章摘要</Label>
     <Textarea id="demo-description" name="description" placeholder="填写摘要" />
@@ -1618,7 +1797,7 @@ export const radialConfig = {
 
 ## 图片灯箱
 
-点击文章顶部的头图，或点击下方插图，可在同一个灯箱里切换图片。桌面端支持方向键和滚轮，触摸屏支持滑动和双指缩放。关闭后焦点回到打开灯箱的图片。
+点击下方插图打开灯箱。有多张图片时，可以用方向键或滑动切换。桌面端支持滚轮缩放，触摸屏支持双指缩放。关闭后焦点回到打开灯箱的图片。
 
 <figure>
   <img
@@ -1640,7 +1819,7 @@ export const radialConfig = {
 </figure>
 ```
 
-在 frontmatter 中指定头图。
+如果文章在 frontmatter 中设置了头图，读者也可以点击头图打开同一个灯箱。
 
 ```yaml
 heroImage: "../../assets/feature-demo-cover.jpg"
