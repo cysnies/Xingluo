@@ -2149,7 +2149,7 @@ import { WebCard } from "@/components/mdx";
 
 ### 代码高亮
 
-代码块顶部显示文件名和复制按钮。示例包含行高亮、单词高亮和增删行。
+代码块顶部显示文件名和复制按钮。围栏中的 `{1,3-4}` 按源码行号高亮，`/output/` 高亮字面文本。
 
 默认显示全部行。围栏加上 `lines=3` 后，代码区最多显示三行，可以滚动查看其余内容，复制按钮仍会复制完整代码。
 
@@ -2166,6 +2166,46 @@ const output = "dist"; // [!code highlight]
 const draft = true; // [!code --]
 const draft = false; // [!code ++]
 console.log("build", output, draft); // [!code word:build]
+```
+````
+
+```ts filename="src/preview/build.ts" {1,3-4} /output/
+const output = "dist";
+const options = { draft: false };
+console.log(output, options);
+await build(output, options);
+```
+
+````text
+```ts filename="src/preview/build.ts" {1,3-4} /output/
+const output = "dist";
+const options = { draft: false };
+console.log(output, options);
+await build(output, options);
+```
+````
+
+注释标记还可以标出增删行、聚焦行及提示、警告和错误。鼠标移入代码框或用键盘聚焦时，普通行会恢复原有亮度。
+
+```ts file=build-check.ts
+const output = "dist";
+const draft = true; // [!code --]
+const draft = false; // [!code ++]
+await build(output, { draft }); // [!code focus]
+console.info("已启用构建缓存"); // [!code info]
+console.warn("跳过草稿"); // [!code warning]
+throw new Error("发布失败"); // [!code error]
+```
+
+````text
+```ts file=build-check.ts
+const output = "dist";
+const draft = true; // [!code --]
+const draft = false; // [!code ++]
+await build(output, { draft }); // [!code focus]
+console.info("已启用构建缓存"); // [!code info]
+console.warn("跳过草稿"); // [!code warning]
+throw new Error("发布失败"); // [!code error]
 ```
 ````
 

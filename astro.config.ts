@@ -18,10 +18,13 @@ import { remarkInlineToc } from "./src/utils/remarkInlineToc";
 import rehypeCallouts from "rehype-callouts";
 import {
   transformerNotationDiff,
+  transformerNotationErrorLevel,
+  transformerNotationFocus,
   transformerNotationHighlight,
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { transformerFenceHighlights } from "./src/utils/transformers/fenceHighlights";
 import { rehypeWrapTable } from "./src/utils/rehypeWrapTable";
 import { remarkPlayers } from "./src/utils/remarkPlayers";
 import { remarkWebCards } from "./src/utils/remarkWebCards";
@@ -177,10 +180,13 @@ export default defineConfig({
       defaultColor: false,
       wrap: false,
       transformers: [
-        transformerFileName({ hideDot: false }),
         transformerNotationHighlight(),
         transformerNotationWordHighlight(),
-        transformerNotationDiff({ matchAlgorithm: "v3" }),
+        transformerNotationDiff(),
+        transformerNotationErrorLevel(),
+        transformerNotationFocus(),
+        transformerFenceHighlights(),
+        transformerFileName(),
       ],
     },
   },

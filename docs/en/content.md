@@ -129,15 +129,16 @@ Supported types: `NOTE`, `TIP`, `INFO`, `WARNING`, `DANGER`, `SUCCESS`, `QUESTIO
 
 Shiki dual theme (light `min-light`, dark `night-owl`) supports:
 
-- Line highlighting: ` ```js {1,3-5} `
-- Word highlighting: ` ```js /word/ `
-- Diff markers: `+` / `-` at line start
+- Highlight lines with `{1,3-5}` or `// [!code highlight]`. Fence line numbers start at the first line of the source.
+- Highlight text with `/word/` or `// [!code word:word]`. Fence patterns match literal text and can be combined, as in `/hello/ /world/`.
+- Mark additions and removals with `// [!code ++]` and `// [!code --]`. The rendered lines display `+` and `-`.
+- Focus or annotate lines with `// [!code focus]`, `// [!code info]`, `// [!code warning]`, and `// [!code error]`.
 - File name labels: ` ```js file=src/index.ts ` or `filename=src/index.ts`
 - Code blocks show all lines by default. Add `lines=6` to limit the visible area to six lines and scroll through the rest.
 
-```js file=example.js
+```js file=src/examples/hello.js {2} /hello/
 function hello() {
-  console.log("hello"); // highlighted line
+  console.log("hello");
 }
 ```
 

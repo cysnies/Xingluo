@@ -186,11 +186,23 @@
 }
 
 .app-prose .astro-code {
-  background-color: var(--shiki-light-bg);
+  --code-line-mark: oklch(0.49 0.075 255);
+  --code-line-add: oklch(0.47 0.12 150);
+  --code-line-error: oklch(0.49 0.17 25);
+  --code-line-warning: oklch(0.47 0.105 70);
+  --code-line-info: oklch(0.46 0.13 250);
+  --code-word-mark: oklch(0.65 0.14 85);
+  background-color: var(--shiki-light-bg, var(--code));
 }
 
 .dark .app-prose .astro-code {
-  background-color: var(--shiki-dark-bg);
+  --code-line-mark: oklch(0.74 0.075 255);
+  --code-line-add: oklch(0.76 0.13 150);
+  --code-line-error: oklch(0.75 0.14 25);
+  --code-line-warning: oklch(0.8 0.13 80);
+  --code-line-info: oklch(0.75 0.12 250);
+  --code-word-mark: oklch(0.81 0.13 85);
+  background-color: var(--shiki-dark-bg, var(--code));
 }
 
 .app-prose pre > code {
@@ -207,37 +219,85 @@
   color: var(--shiki-dark, var(--code-foreground));
 }
 
-/* 语法高亮 token：每个 span 内联声明了 --shiki-light/--shiki-dark，
-   这里统一应用为 color，使关键字、字符串等着色生效。
-   限定在 code 内以避开 header 中的徽标 span */
+/* 单词高亮可以包裹多个 token。未定义主题变量的容器继承代码颜色。 */
 .app-prose .astro-code code span {
-  color: var(--shiki-light);
+  color: var(--shiki-light, inherit);
+  font-style: var(--shiki-light-font-style, inherit);
+  font-weight: var(--shiki-light-font-weight, inherit);
+  text-decoration: var(--shiki-light-text-decoration, none);
 }
 .dark .app-prose .astro-code code span {
-  color: var(--shiki-dark);
+  color: var(--shiki-dark, inherit);
+  font-style: var(--shiki-dark-font-style, inherit);
+  font-weight: var(--shiki-dark-font-weight, inherit);
+  text-decoration: var(--shiki-dark-text-decoration, none);
 }
 
-/* Shiki transformer 样式：差异行、高亮行、高亮词 */
+.app-prose .astro-code code span:where([style*="--shiki-light-bg:"]) {
+  background-color: var(--shiki-light-bg);
+}
+
+.dark .app-prose .astro-code code span:where([style*="--shiki-dark-bg:"]) {
+  background-color: var(--shiki-dark-bg);
+}
+
 .app-prose .astro-code {
+  /* 扩展到滚动区两侧，且不占用额外的行高。 */
+  .line:is(.highlighted, .focused, .diff) {
+    @apply relative -mx-4 inline-block min-w-[calc(100%+2rem)] px-4;
+    --line-marker: var(--code-line-mark);
+    background-color: color-mix(in oklab, var(--line-marker) 14%, transparent);
+    box-shadow: inset 2px 0 var(--line-marker);
+    vertical-align: top;
+  }
+  .line.focused {
+    background-color: color-mix(in oklab, var(--line-marker) 20%, transparent);
+    box-shadow: inset 3px 0 var(--line-marker);
+  }
+  .line.info {
+    --line-marker: var(--code-line-info);
+  }
+  .line.warning {
+    --line-marker: var(--code-line-warning);
+  }
+  .line.error,
+  .line.diff.remove {
+    --line-marker: var(--code-line-error);
+  }
   .line.diff.add {
-    @apply relative -mx-4 inline-block min-w-[calc(100%+2rem)] bg-green-500/20 px-4;
+    --line-marker: var(--code-line-add);
     &::before {
-      @apply absolute left-1 text-green-500;
       content: "+";
     }
   }
   .line.diff.remove {
-    @apply relative -mx-4 inline-block min-w-[calc(100%+2rem)] bg-red-500/20 px-4;
     &::before {
-      @apply absolute left-1 text-red-500;
       content: "-";
     }
   }
-  .line.highlighted {
-    @apply -mx-4 inline-block min-w-[calc(100%+2rem)] bg-slate-400/20 px-4;
+  .line.diff::before {
+    @apply pointer-events-none absolute left-1 select-none;
+    color: var(--line-marker);
   }
-  .highlighted-word {
-    @apply rounded-sm border border-border px-0.5 py-px;
+  code .highlighted-word {
+    @apply rounded-sm;
+    background-color: color-mix(
+      in oklab,
+      var(--code-word-mark) 20%,
+      transparent
+    );
+    box-shadow: inset 0 -1px var(--code-word-mark);
+  }
+  code .highlighted-word .highlighted-word {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.app-prose .xng-code-frame:not(:hover, :focus-within) .astro-code.has-focused {
+  > code
+    > .line:not(:is(.focused, .highlighted, .diff), :has(.highlighted-word)) {
+    opacity: 0.75;
   }
 }
 

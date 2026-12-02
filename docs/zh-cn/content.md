@@ -130,15 +130,16 @@ comments: true # 可选，覆盖全局评论开关（true 启用 / false 关闭�
 
 Shiki 双主题（亮色 `min-light`、暗色 `night-owl`），支持：
 
-- 行高亮：` ```js {1,3-5} `
-- 单词高亮：` ```js /word/ `
-- 差异标注：行首 `+` / `-`
+- 行高亮使用 `{1,3-5}` 或注释 `// [!code highlight]`。围栏中的行号从源码第一行算起。
+- 文本高亮使用 `/word/` 或注释 `// [!code word:word]`。围栏中的文本按字面匹配，可以列出多组，如 `/hello/ /world/`。
+- 增删行使用 `// [!code ++]` 和 `// [!code --]`，渲染后会在行首显示 `+` 和 `-`。
+- 聚焦和诊断使用 `// [!code focus]`、`// [!code info]`、`// [!code warning]` 和 `// [!code error]`。
 - 文件名标注：` ```js file=src/index.ts ` 或 `filename=src/index.ts`
 - 代码块默认显示全部行。添加 `lines=6` 可以把代码区限制为六行，向下滚动可查看其余代码。
 
-```js file=example.js
+```js file=src/examples/hello.js {2} /hello/
 function hello() {
-  console.log("hello"); // 高亮行
+  console.log("hello");
 }
 ```
 
