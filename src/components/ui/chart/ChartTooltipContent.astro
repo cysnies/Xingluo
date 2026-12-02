@@ -1,0 +1,62 @@
+---
+import {
+  ChartTooltipContent,
+  ChartTooltipIcon,
+  ChartTooltipIndicator,
+  ChartTooltipItem,
+  ChartTooltipItems,
+  ChartTooltipLabel,
+  ChartTooltipName,
+  ChartTooltipValue,
+  type ChartTooltipContentProps,
+} from "@starwind-ui/astro/chart";
+import { cn } from "@/lib/utils";
+
+type Props = ChartTooltipContentProps & { labelClass?: string };
+const {
+  class: className,
+  indicator = "dot",
+  labelClass,
+  ...props
+} = Astro.props;
+---
+
+<ChartTooltipContent
+  {...props}
+  indicator={indicator}
+  class={cn(
+    "grid min-w-32 gap-1.5 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs text-foreground shadow-xl",
+    className,
+  )}
+>
+  {
+    Astro.slots.has("default") ? (
+      <slot />
+    ) : (
+      <>
+        <ChartTooltipLabel class={cn("font-medium", labelClass)} />
+        <ChartTooltipIcon class="size-2.5 shrink-0 [&>svg]:size-full" />
+        <ChartTooltipItems>
+          <ChartTooltipItem class="flex w-full items-center gap-2">
+            <ChartTooltipIndicator
+              class={cn(
+                "shrink-0 rounded-xs border-(--sw-chart-indicator-color)",
+                indicator === "dot" &&
+                  "size-2.5 bg-(--sw-chart-indicator-color)",
+                indicator === "line" &&
+                  "w-1 self-stretch bg-(--sw-chart-indicator-color)",
+                indicator === "dashed" &&
+                  "w-0 self-stretch border-s-[1.5px] border-dashed",
+              )}
+            />
+            <ChartTooltipName
+              class="grid flex-1 gap-1.5 text-muted-foreground"
+              labelClass={cn("font-medium text-foreground", labelClass)}
+            />
+            <ChartTooltipValue class="font-mono font-medium tabular-nums" />
+          </ChartTooltipItem>
+        </ChartTooltipItems>
+      </>
+    )
+  }
+</ChartTooltipContent>

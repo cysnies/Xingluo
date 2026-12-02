@@ -125,6 +125,7 @@
 | 表单 | Label、Input、Textarea、Checkbox、RadioGroup、Switch、Slider、Select、NativeSelect、Combobox |
 | 浮层 | Dialog、AlertDialog、Sheet、Popover、HoverCard、Tooltip                                      |
 | 内容 | Tabs、Accordion、Collapsible、Card、Avatar、Badge、Table、ScrollArea、Separator              |
+| 图表 | ChartContainer、ChartTooltip、ChartTooltipContent、ChartLegendContent                        |
 | 反馈 | Alert、Progress、Skeleton、Spinner、Kbd                                                      |
 
 Button 的文字尺寸 `xs`、`sm`、`default`、`lg` 分别为 24、32、36、40 CSS 像素的高度，图标按钮的 `icon-xs`、`icon-sm`、`icon`、`icon-lg` 与之对应。Button 支持 `href`、禁用态和表单提交。需要在触发器中使用自带按钮时，可在支持 `asChild` 的触发器上启用该属性。
@@ -132,6 +133,8 @@ Button 的文字尺寸 `xs`、`sm`、`default`、`lg` 分别为 24、32、36、4
 在 MDX 中从 `@/components/ui/<组件名>.astro` 导入组件。带多个部分的组件使用独立导入，比如 `Tabs`、`TabsList`、`TabsTrigger` 和 `TabsContent`。旧版的 `data-tab-trigger` / `data-tab-panel`、`data-dialog-open`，以及 DropdownMenu 的 `label` 和 Tooltip 的 `content` 写法仍可使用。
 
 [可运行示例和源码](../../src/content/posts/doc-feature-examples.mdx) · [官方 New York 注册表源码](https://github.com/shadcn-ui/ui/tree/main/apps/v4/registry/new-york-v4/ui) · [Starwind Astro 原语](https://starwind.dev/docs/primitives/)
+
+图表组件从 `@/components/ui/chart` 导入。支持柱状图、折线图、面积图、饼图与环形图、雷达图和径向条形图。数据通过 `data` 传入，系列名称、颜色和明暗主题通过 `config` 指定。`interactive={false}` 输出静态 SVG 和图例，适合无需交互的图表。
 
 ## 图标体系
 

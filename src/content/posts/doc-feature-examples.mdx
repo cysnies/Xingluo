@@ -1,7 +1,8 @@
 ---
 title: 星罗内置功能示例（MDX）
-description: 试播音频和视频、切换选项卡、打开对话框，并查看文章卡片、全部网页卡片和公式的原始写法。
+description: 试播音频和视频、切换选项卡、打开对话框，并查看六种图表、文章卡片、网页卡片和公式的原始写法。
 pubDatetime: 2026-12-02T15:30:00+08:00
+heroImage: "../../assets/feature-demo-cover.jpg"
 category: 文档
 tags:
   - 文档
@@ -125,6 +126,93 @@ import ComboboxEmpty from "@/components/ui/ComboboxEmpty.astro";
 import ComboboxList from "@/components/ui/ComboboxList.astro";
 import ComboboxItem from "@/components/ui/ComboboxItem.astro";
 import ScrollArea from "@/components/ui/ScrollArea.astro";
+
+import {
+  ChartArea,
+  ChartBar,
+  ChartContainer,
+  ChartGrid,
+  ChartLegendContent,
+  ChartLine,
+  ChartLinearGradient,
+  ChartPie,
+  ChartPolarAngleAxis,
+  ChartPolarGrid,
+  ChartRadar,
+  ChartRadialBar,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartXAxis,
+  ChartYAxis,
+} from "@/components/ui/chart";
+
+export const barData = [
+  { month: "一月", desktop: 186, mobile: 80 },
+  { month: "二月", desktop: 305, mobile: 200 },
+  { month: "三月", desktop: 237, mobile: 120 },
+  { month: "四月", desktop: 252, mobile: 165 },
+];
+export const barConfig = {
+  desktop: { label: "桌面", color: "var(--chart-1)" },
+  mobile: { label: "移动", color: "var(--chart-2)" },
+};
+
+export const lineData = [
+  { day: "周一", views: 124 },
+  { day: "周二", views: 182 },
+  { day: "周三", views: 158 },
+  { day: "周四", views: 240 },
+];
+export const lineConfig = {
+  views: {
+    label: "浏览量",
+    theme: { light: "var(--chart-3)", dark: "var(--chart-4)" },
+  },
+};
+
+export const areaData = [
+  { month: "一月", visitors: 105 },
+  { month: "二月", visitors: 164 },
+  { month: "三月", visitors: 142 },
+  { month: "四月", visitors: 211 },
+];
+export const areaConfig = {
+  visitors: { label: "访客", color: "var(--chart-2)" },
+};
+
+export const pieData = [
+  { source: "search", visits: 48 },
+  { source: "direct", visits: 32 },
+  { source: "referral", visits: 20 },
+];
+export const pieConfig = {
+  search: { label: "搜索", color: "var(--chart-1)" },
+  direct: { label: "直接访问", color: "var(--chart-2)" },
+  referral: { label: "外部推荐", color: "var(--chart-3)" },
+};
+
+export const radarData = [
+  { topic: "阅读", md: 85, mdx: 75 },
+  { topic: "写作", md: 90, mdx: 65 },
+  { topic: "交互", md: 35, mdx: 95 },
+  { topic: "发布", md: 80, mdx: 70 },
+  { topic: "复用", md: 55, mdx: 88 },
+];
+export const radarConfig = {
+  md: { label: "Markdown", color: "var(--chart-1)" },
+  mdx: { label: "MDX", color: "var(--chart-2)" },
+};
+
+export const radialData = [
+  { task: "draft", completed: 75 },
+  { task: "review", completed: 48 },
+  { task: "publish", completed: 30 },
+];
+export const radialConfig = {
+  draft: { label: "已起草", color: "var(--chart-1)" },
+  review: { label: "已审核", color: "var(--chart-2)" },
+  publish: { label: "已发布", color: "var(--chart-3)" },
+};
 
 export const examplePost = await getEntry("posts", "welcome-to-xingluo");
 
@@ -1128,6 +1216,418 @@ import ScrollArea from "@/components/ui/ScrollArea.astro";
     </ul>
   </ScrollArea>
 </div>
+```
+
+## 图表
+
+星罗的图表可以用在 MDX 文章和 Astro 页面。把数据和系列配置传给 `ChartContainer`，用绘图组件声明图形。以下为示例数据。鼠标悬停或用键盘聚焦可查看数值，交互图例可以切换系列。
+
+### 柱状图
+
+对比每个月的桌面和移动访问量。点击图例可以隐藏或重新显示数据系列。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={barData}
+    config={barConfig}
+    aria-label="每月桌面和移动访问量"
+  >
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="month" tickLine={false} />
+    <ChartYAxis tickLine={false} />
+    <ChartTooltip>
+      <ChartTooltipContent />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="访问设备" />
+    <ChartBar dataKey="desktop" radius={4} />
+    <ChartBar dataKey="mobile" radius={4} />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartBar,
+  ChartContainer,
+  ChartGrid,
+  ChartLegendContent,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartXAxis,
+  ChartYAxis,
+} from "@/components/ui/chart";
+
+export const barData = [
+  { month: "一月", desktop: 186, mobile: 80 },
+  { month: "二月", desktop: 305, mobile: 200 },
+  { month: "三月", desktop: 237, mobile: 120 },
+  { month: "四月", desktop: 252, mobile: 165 },
+];
+export const barConfig = {
+  desktop: { label: "桌面", color: "var(--chart-1)" },
+  mobile: { label: "移动", color: "var(--chart-2)" },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={barData}
+    config={barConfig}
+    aria-label="每月桌面和移动访问量"
+  >
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="month" tickLine={false} />
+    <ChartYAxis tickLine={false} />
+    <ChartTooltip>
+      <ChartTooltipContent />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="访问设备" />
+    <ChartBar dataKey="desktop" radius={4} />
+    <ChartBar dataKey="mobile" radius={4} />
+  </ChartContainer>
+</div>
+```
+
+### 折线图
+
+查看浏览量走势。用 Tab 聚焦绘图区，再用左右方向键查看相邻数据点。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={lineData}
+    config={lineConfig}
+    aria-label="每周浏览量走势"
+  >
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="day" />
+    <ChartTooltip cursor={false}>
+      <ChartTooltipContent indicator="line" />
+    </ChartTooltip>
+    <ChartLine dataKey="views" type="monotone" strokeWidth={2} dot />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartContainer,
+  ChartGrid,
+  ChartLine,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartXAxis,
+} from "@/components/ui/chart";
+
+export const lineData = [
+  { day: "周一", views: 124 },
+  { day: "周二", views: 182 },
+  { day: "周三", views: 158 },
+  { day: "周四", views: 240 },
+];
+export const lineConfig = {
+  views: {
+    label: "浏览量",
+    theme: { light: "var(--chart-3)", dark: "var(--chart-4)" },
+  },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={lineData}
+    config={lineConfig}
+    aria-label="每周浏览量走势"
+  >
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="day" />
+    <ChartTooltip cursor={false}>
+      <ChartTooltipContent indicator="line" />
+    </ChartTooltip>
+    <ChartLine dataKey="views" type="monotone" strokeWidth={2} dot />
+  </ChartContainer>
+</div>
+```
+
+### 面积图
+
+用渐变填充展示访问趋势。渐变的颜色继承系列配置。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer data={areaData} config={areaConfig} aria-label="每月访客趋势">
+    <ChartLinearGradient
+      id="visitor-fill"
+      stops={[
+        { offset: "5%", stopColor: "var(--color-visitors)", stopOpacity: 0.8 },
+        { offset: "95%", stopColor: "var(--color-visitors)", stopOpacity: 0.1 },
+      ]}
+    />
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="month" />
+    <ChartTooltip>
+      <ChartTooltipContent indicator="dashed" />
+    </ChartTooltip>
+    <ChartArea dataKey="visitors" type="monotone" fill="url(#visitor-fill)" />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartArea,
+  ChartContainer,
+  ChartGrid,
+  ChartLinearGradient,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartXAxis,
+} from "@/components/ui/chart";
+
+export const areaData = [
+  { month: "一月", visitors: 105 },
+  { month: "二月", visitors: 164 },
+  { month: "三月", visitors: 142 },
+  { month: "四月", visitors: 211 },
+];
+export const areaConfig = {
+  visitors: { label: "访客", color: "var(--chart-2)" },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer data={areaData} config={areaConfig} aria-label="每月访客趋势">
+    <ChartLinearGradient
+      id="visitor-fill"
+      stops={[
+        { offset: "5%", stopColor: "var(--color-visitors)", stopOpacity: 0.8 },
+        { offset: "95%", stopColor: "var(--color-visitors)", stopOpacity: 0.1 },
+      ]}
+    />
+    <ChartGrid vertical={false} />
+    <ChartXAxis dataKey="month" />
+    <ChartTooltip>
+      <ChartTooltipContent indicator="dashed" />
+    </ChartTooltip>
+    <ChartArea dataKey="visitors" type="monotone" fill="url(#visitor-fill)" />
+  </ChartContainer>
+</div>
+```
+
+### 饼图与环形图
+
+用环形图展示流量来源。将 `innerRadius` 设为 `0` 可以显示完整饼图。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={pieData}
+    config={pieConfig}
+    aria-label="流量来源占比"
+    class="mx-auto max-w-80"
+    host={{ aspectRatio: 1 }}
+  >
+    <ChartTooltip>
+      <ChartTooltipContent hideLabel />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="流量来源" />
+    <ChartPie
+      nameKey="source"
+      dataKey="visits"
+      innerRadius="45%"
+      outerRadius="80%"
+    />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartContainer,
+  ChartLegendContent,
+  ChartPie,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+
+export const pieData = [
+  { source: "search", visits: 48 },
+  { source: "direct", visits: 32 },
+  { source: "referral", visits: 20 },
+];
+export const pieConfig = {
+  search: { label: "搜索", color: "var(--chart-1)" },
+  direct: { label: "直接访问", color: "var(--chart-2)" },
+  referral: { label: "外部推荐", color: "var(--chart-3)" },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={pieData}
+    config={pieConfig}
+    aria-label="流量来源占比"
+    class="mx-auto max-w-80"
+    host={{ aspectRatio: 1 }}
+  >
+    <ChartTooltip>
+      <ChartTooltipContent hideLabel />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="流量来源" />
+    <ChartPie
+      nameKey="source"
+      dataKey="visits"
+      innerRadius="45%"
+      outerRadius="80%"
+    />
+  </ChartContainer>
+</div>
+```
+
+### 雷达图
+
+在多个维度上对比两种文章格式。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={radarData}
+    config={radarConfig}
+    aria-label="文章格式比较"
+    class="mx-auto max-w-96"
+    host={{ aspectRatio: 1 }}
+  >
+    <ChartPolarGrid />
+    <ChartPolarAngleAxis dataKey="topic" />
+    <ChartTooltip>
+      <ChartTooltipContent />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="文章格式" />
+    <ChartRadar dataKey="md" fillOpacity={0.25} />
+    <ChartRadar dataKey="mdx" fillOpacity={0.35} />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartContainer,
+  ChartLegendContent,
+  ChartPolarAngleAxis,
+  ChartPolarGrid,
+  ChartRadar,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+
+export const radarData = [
+  { topic: "阅读", md: 85, mdx: 75 },
+  { topic: "写作", md: 90, mdx: 65 },
+  { topic: "交互", md: 35, mdx: 95 },
+  { topic: "发布", md: 80, mdx: 70 },
+  { topic: "复用", md: 55, mdx: 88 },
+];
+export const radarConfig = {
+  md: { label: "Markdown", color: "var(--chart-1)" },
+  mdx: { label: "MDX", color: "var(--chart-2)" },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={radarData}
+    config={radarConfig}
+    aria-label="文章格式比较"
+    class="mx-auto max-w-96"
+    host={{ aspectRatio: 1 }}
+  >
+    <ChartPolarGrid />
+    <ChartPolarAngleAxis dataKey="topic" />
+    <ChartTooltip>
+      <ChartTooltipContent />
+    </ChartTooltip>
+    <ChartLegendContent aria-label="文章格式" />
+    <ChartRadar dataKey="md" fillOpacity={0.25} />
+    <ChartRadar dataKey="mdx" fillOpacity={0.35} />
+  </ChartContainer>
+</div>
+```
+
+### 径向条形图
+
+用同心弧线对比各项完成量。此例关闭客户端交互，保留构建期生成的 SVG 和图例。
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={radialData}
+    config={radialConfig}
+    aria-label="文章发布流程完成量"
+    class="mx-auto max-w-80"
+    interactive={false}
+  >
+    <ChartLegendContent aria-label="发布阶段" />
+    <ChartRadialBar
+      nameKey="task"
+      dataKey="completed"
+      innerRadius="25%"
+      outerRadius="85%"
+      background
+    />
+  </ChartContainer>
+</div>
+
+```mdx
+import {
+  ChartContainer,
+  ChartLegendContent,
+  ChartRadialBar,
+} from "@/components/ui/chart";
+
+export const radialData = [
+  { task: "draft", completed: 75 },
+  { task: "review", completed: 48 },
+  { task: "publish", completed: 30 },
+];
+export const radialConfig = {
+  draft: { label: "已起草", color: "var(--chart-1)" },
+  review: { label: "已审核", color: "var(--chart-2)" },
+  publish: { label: "已发布", color: "var(--chart-3)" },
+};
+
+<div class="not-prose my-4 rounded-xl border bg-card p-4">
+  <ChartContainer
+    data={radialData}
+    config={radialConfig}
+    aria-label="文章发布流程完成量"
+    class="mx-auto max-w-80"
+    interactive={false}
+  >
+    <ChartLegendContent aria-label="发布阶段" />
+    <ChartRadialBar
+      nameKey="task"
+      dataKey="completed"
+      innerRadius="25%"
+      outerRadius="85%"
+      background
+    />
+  </ChartContainer>
+</div>
+```
+
+## 图片灯箱
+
+点击文章顶部的头图，或点击下方插图，可在同一个灯箱里切换图片。桌面端支持方向键和滚轮，触摸屏支持滑动和双指缩放。关闭后焦点回到打开灯箱的图片。
+
+<figure>
+  <img
+    src="https://images.nypl.org/index.php?id=1689561&amp;t=w"
+    alt="《Daisy Bell》乐谱封面"
+    loading="lazy"
+  />
+  <figcaption>《Daisy Bell》乐谱封面，纽约公共图书馆藏。</figcaption>
+</figure>
+
+```mdx
+<figure>
+  <img
+    src="https://images.nypl.org/index.php?id=1689561&amp;t=w"
+    alt="《Daisy Bell》乐谱封面"
+    loading="lazy"
+  />
+  <figcaption>《Daisy Bell》乐谱封面，纽约公共图书馆藏。</figcaption>
+</figure>
+```
+
+在 frontmatter 中指定头图。
+
+```yaml
+heroImage: "../../assets/feature-demo-cover.jpg"
 ```
 
 ## 文章卡片

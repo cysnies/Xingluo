@@ -37,6 +37,7 @@
     "clsx": "^2.1.1",
     "dayjs": "^1.11.21",
     "dplayer": "^1.27.1",
+    "photoswipe": "5.4.4",
     "rehype-callouts": "^2.1.2",
     "remark-collapse": "^0.1.2",
     "remark-toc": "^9.0.0",

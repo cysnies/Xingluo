@@ -9,7 +9,7 @@ tags:
 locale: zh-cn
 ---
 
-本篇适合用 `.md` 写文章。每组效果下方都有可复制的原始代码。需要在正文中引入选项卡或对话框，可参阅 [MDX 版](../doc-feature-examples/)。
+本篇适合用 `.md` 写文章。每组效果下方都有可复制的原始代码。需要在正文中引入选项卡、对话框或图表，可参阅 [MDX 版](../doc-feature-examples/)。
 
 把用到的功能合并到 `xingluo.config.ts` 的 `features` 中。两个播放器可以分别启用。
 

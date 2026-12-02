@@ -8,6 +8,7 @@ import Footer from "@/components/Footer.astro";
 import Main from "@/components/Main.astro";
 import Datetime from "@/components/Datetime.astro";
 import Tag from "@/components/Tag.astro";
+import { getAssetPath } from "@/utils/withBase";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { slugifyStr } from "@/utils/slugify";
 import { toTransitionName } from "@/utils/toTransitionName";
@@ -44,6 +45,7 @@ const {
   description,
   ogImage: initOgImage,
   heroImage,
+  heroImageFit,
   canonicalURL,
   pubDatetime,
   modDatetime,
@@ -92,7 +94,9 @@ const ogImage = ogImageUrl
 let heroImageSrc: string | undefined;
 if (config.features.showPostDetailHero) {
   if (typeof heroImage === "string") {
-    heroImageSrc = heroImage;
+    heroImageSrc = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(heroImage)
+      ? heroImage
+      : getAssetPath(heroImage);
   } else if (heroImage && typeof heroImage === "object" && "src" in heroImage) {
     heroImageSrc = heroImage.src;
   }
@@ -132,7 +136,7 @@ const resolvedCanonical =
   <Main class="py-8 sm:py-8 lg:py-8">
     {config.features.showBackButton && <BackButton />}
 
-    <article class="mt-4">
+    <article class="mt-4" data-post-gallery>
       {/* 大屏双列：目录的粘性范围止于正文标签与分享区底部 */}
       <div class:list={["lg:grid", hasToc && "lg:grid-cols-[minmax(0,1fr)_16rem]"]}>
         <div class="min-w-0">
@@ -140,10 +144,17 @@ const resolvedCanonical =
             <div class="mx-auto mb-6 w-full max-w-[46rem]">
               <img
                 src={heroImageSrc}
-                alt=""
-                loading="lazy"
+                alt={title}
+                data-post-hero
+                data-lightbox-cropped={heroImageFit !== "contain" ? "" : undefined}
+                width={typeof heroImage === "object" ? heroImage.width : undefined}
+                height={typeof heroImage === "object" ? heroImage.height : undefined}
+                loading="eager"
                 decoding="async"
-                class="aspect-[3/1] w-full rounded-2xl border border-border object-cover"
+                class:list={[
+                  "aspect-[3/1] w-full rounded-2xl border border-border",
+                  heroImageFit === "contain" ? "object-contain" : "object-cover",
+                ]}
               />
             </div>
           )}
@@ -209,6 +220,9 @@ const resolvedCanonical =
                 data-zoom={t.post.zoomImage}
                 data-preview={t.post.imagePreview}
                 data-close={t.post.closeImagePreview}
+                data-previous-image={t.post.previousImage}
+                data-next-image={t.post.nextImage}
+                data-image-error={t.post.imageLoadError}
                 data-link-heading={t.post.linkToHeading}
                 class="app-prose max-w-prose-app"
               >

@@ -1,0 +1,41 @@
+html.post-lightbox-open {
+  overflow: hidden;
+}
+
+.pswp {
+  --pswp-root-z-index: 100;
+  --pswp-bg: #09090b;
+}
+
+.pswp .pswp__button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+
+.pswp__post-caption {
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 10;
+  max-height: 3.5rem;
+  width: fit-content;
+  max-width: min(40rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding: 0.375rem 0.75rem;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius, 0.625rem);
+  background: rgb(0 0 0 / 75%);
+  color: white;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pswp *,
+  .pswp *::before,
+  .pswp *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

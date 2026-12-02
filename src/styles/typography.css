@@ -225,8 +225,8 @@
   @apply focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-dashed focus-visible:outline-ring;
 }
 
-/* 可放大图片的光标与焦点提示（灯箱由 postEnhancements 注入 role） */
-.app-prose img[role="button"] {
+/* 文章头图和正文图片共用灯箱触发样式。 */
+[data-post-gallery] img[data-lightbox-trigger] {
   @apply cursor-zoom-in;
   &:focus-visible {
     @apply outline-2 outline-offset-2 outline-dashed;

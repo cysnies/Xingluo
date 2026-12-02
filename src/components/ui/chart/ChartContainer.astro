@@ -1,0 +1,39 @@
+---
+import {
+  ChartRoot,
+  ChartStyle,
+  ChartSurface,
+  collectChartViews,
+  type ChartRootProps,
+  type ChartValue,
+} from "@starwind-ui/astro/chart";
+import { cn } from "@/lib/utils";
+
+type Props<
+  T = unknown,
+  D = unknown,
+  X extends ChartValue = ChartValue,
+  Y extends ChartValue = ChartValue,
+> = ChartRootProps<T, D, X, Y>;
+
+const { class: className, labels, icons, ...props } = Astro.props;
+const views = await collectChartViews(Astro.slots, props.config, labels, icons);
+---
+
+<ChartRoot
+  {...props}
+  {...views}
+  class={cn("w-full min-w-0 text-xs text-muted-foreground", className)}
+>
+  <ChartStyle />
+  <ChartSurface class="w-full" />
+  <slot />
+</ChartRoot>
+
+<style is:global>
+  [data-slot="chart-surface"] svg[tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+</style>
