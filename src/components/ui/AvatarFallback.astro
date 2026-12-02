@@ -1,0 +1,16 @@
+---
+import { AvatarFallback as Primitive } from "@starwind-ui/astro/avatar";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="avatar-fallback"
+  class={cn(
+    "bg-muted flex size-full items-center justify-center rounded-full text-sm",
+    className,
+  )}><slot /></Primitive
+>

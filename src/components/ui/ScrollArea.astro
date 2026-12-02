@@ -1,0 +1,53 @@
+---
+import {
+  ScrollAreaRoot,
+  ScrollAreaViewport,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaCorner,
+} from "@starwind-ui/astro/scroll-area";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof ScrollAreaRoot> & {
+  orientation?: "vertical" | "horizontal" | "both";
+};
+const { class: className, orientation = "vertical", ...props } = Astro.props;
+const axes =
+  orientation === "both"
+    ? (["vertical", "horizontal"] as const)
+    : [orientation];
+---
+
+<ScrollAreaRoot
+  {...props}
+  data-slot="scroll-area"
+  class={cn("relative", className)}
+>
+  <ScrollAreaViewport
+    data-slot="scroll-area-viewport"
+    class="size-full rounded-[inherit] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+  >
+    <ScrollAreaContent><slot /></ScrollAreaContent>
+  </ScrollAreaViewport>
+  {
+    axes.map((axis) => (
+      <ScrollAreaScrollbar
+        orientation={axis}
+        data-slot="scroll-area-scrollbar"
+        class={cn(
+          "absolute flex touch-none p-px select-none",
+          axis === "vertical"
+            ? "inset-y-0 end-0 w-2.5 border-s border-transparent"
+            : "inset-x-0 bottom-0 h-2.5 flex-col border-t border-transparent",
+        )}
+      >
+        <ScrollAreaThumb
+          data-slot="scroll-area-thumb"
+          class="relative flex-1 rounded-full bg-border"
+        />
+      </ScrollAreaScrollbar>
+    ))
+  }
+  <ScrollAreaCorner />
+</ScrollAreaRoot>

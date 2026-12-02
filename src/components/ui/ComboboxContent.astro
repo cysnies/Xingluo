@@ -1,0 +1,23 @@
+---
+import {
+  ComboboxPopup,
+  ComboboxPortal,
+  ComboboxPositioner,
+} from "@starwind-ui/astro/combobox";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof ComboboxPositioner>;
+const { class: className, ...props } = Astro.props;
+---
+
+<ComboboxPortal>
+  <ComboboxPositioner {...props} class="z-50">
+    <ComboboxPopup
+      data-slot="combobox-content"
+      class={cn(
+        "min-w-36 max-w-[calc(100vw-2rem)] rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        className,
+      )}><slot /></ComboboxPopup
+    >
+  </ComboboxPositioner>
+</ComboboxPortal>

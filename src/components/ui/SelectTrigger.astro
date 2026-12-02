@@ -1,0 +1,32 @@
+---
+import {
+  SelectIcon,
+  SelectTrigger as Primitive,
+} from "@starwind-ui/astro/select";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive> & { size?: "default" | "sm" };
+const { size = "default", class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="select-trigger"
+  data-size={size}
+  class={cn(
+    "inline-flex w-fit items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-2 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] data-[placeholder]:text-muted-foreground data-[size=default]:h-9 data-[size=sm]:h-8 dark:bg-input/30 dark:hover:bg-input/50 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
+    className,
+  )}
+  ><slot /><SelectIcon class="opacity-50"
+    ><svg
+      aria-hidden="true"
+      class="size-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg
+    ></SelectIcon
+  ></Primitive
+>

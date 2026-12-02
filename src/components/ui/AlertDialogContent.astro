@@ -1,0 +1,23 @@
+---
+import {
+  AlertDialogPopup,
+  AlertDialogPortal,
+} from "@starwind-ui/astro/alert-dialog";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof AlertDialogPopup>;
+const { class: className, ...props } = Astro.props;
+---
+
+<AlertDialogPortal>
+  <AlertDialogPopup
+    {...props}
+    data-slot="alert-dialog-content"
+    class={cn(
+      "fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg gap-4 overflow-y-auto rounded-lg border bg-background p-6 text-foreground shadow-lg open:grid backdrop:bg-black/50",
+      className,
+    )}
+  >
+    <slot />
+  </AlertDialogPopup>
+</AlertDialogPortal>

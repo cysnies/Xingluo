@@ -1,0 +1,14 @@
+---
+import { ComboboxEmpty as Primitive } from "@starwind-ui/astro/combobox";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="combobox-empty"
+  class={cn("px-2 py-2 text-sm text-muted-foreground", className)}
+  ><slot /></Primitive
+>

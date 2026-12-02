@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/button";
 /**
  * 页头字体切换器：与 catalog 联动，选择写入 localStorage，按需加载 CSS
  */
@@ -23,7 +24,7 @@ const activeId = resolveActiveFont().id;
       data-font-switcher
     >
       <summary
-        class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+        class={buttonVariants({ variant: "ghost", size: "icon", className: "text-muted-foreground [&::-webkit-details-marker]:hidden" })}
         aria-label={t.a11y.fontSwitcher}
         title={t.a11y.fontSwitcher}
       >

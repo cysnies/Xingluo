@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/button";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
@@ -13,7 +14,11 @@ const searchHref = getRelativeLocaleUrl(locale, "search");
   href={searchHref}
   aria-label={t.nav.search}
   title={t.nav.search}
-  class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+  class={buttonVariants({
+    variant: "ghost",
+    size: "icon",
+    className: "text-muted-foreground",
+  })}
 >
   <Search class="size-[1.0625rem]" />
   <span class="sr-only">{t.nav.search}</span>

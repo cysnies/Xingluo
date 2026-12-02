@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"div">;
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  {...props}
+  data-slot="alert-description"
+  class={cn(
+    "col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground",
+    className,
+  )}
+>
+  <slot />
+</div>

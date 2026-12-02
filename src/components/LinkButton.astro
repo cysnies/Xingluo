@@ -1,6 +1,11 @@
 ---
+import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "astro/types";
-import { buttonVariants, type ButtonVariant, type ButtonSize } from "@/components/ui/button";
+import {
+  buttonVariants,
+  type ButtonVariant,
+  type ButtonSize,
+} from "@/components/ui/button";
 
 interface Props extends HTMLAttributes<"a"> {
   variant?: ButtonVariant;
@@ -20,7 +25,9 @@ const {
 
 <a
   data-slot="link-button"
-  class={buttonVariants({ variant, size, className })}
+  data-variant={variant}
+  data-size={size}
+  class={cn(buttonVariants({ variant, size }), className)}
   href={href}
   {...rest}
 >

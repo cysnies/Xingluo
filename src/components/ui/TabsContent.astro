@@ -1,0 +1,13 @@
+---
+import { TabsPanel as Primitive } from "@starwind-ui/astro/tabs";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="tabs-content"
+  class={cn("min-w-0 flex-1 outline-none", className)}><slot /></Primitive
+>

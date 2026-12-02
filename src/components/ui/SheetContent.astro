@@ -1,0 +1,59 @@
+---
+import {
+  DrawerClose,
+  DrawerPopup,
+  DrawerPortal,
+} from "@starwind-ui/astro/drawer";
+import type { ComponentProps } from "astro/types";
+import { useTranslations } from "@/i18n";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof DrawerPopup> & { showCloseButton?: boolean };
+const {
+  side = "right",
+  class: className,
+  showCloseButton = true,
+  ...props
+} = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+const placement = {
+  right: "inset-y-0 right-0 ml-auto h-dvh w-3/4 max-w-sm border-l",
+  left: "inset-y-0 left-0 mr-auto h-dvh w-3/4 max-w-sm border-r",
+  top: "inset-x-0 top-0 w-full border-b",
+  bottom: "inset-x-0 bottom-0 w-full border-t",
+};
+---
+
+<DrawerPortal>
+  <DrawerPopup
+    {...props}
+    side={side}
+    data-slot="sheet-content"
+    class={cn(
+      "fixed max-h-dvh max-w-none flex-col gap-4 overflow-y-auto bg-background text-foreground shadow-lg open:flex backdrop:bg-black/50",
+      placement[side],
+      className,
+    )}
+  >
+    <slot />
+    {
+      showCloseButton && (
+        <DrawerClose
+          aria-label={t.a11y.closeDialog}
+          class="absolute end-4 top-4 rounded-xs opacity-70 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <svg
+            aria-hidden="true"
+            class="size-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="m18 6-12 12M6 6l12 12" />
+          </svg>
+        </DrawerClose>
+      )
+    }
+  </DrawerPopup>
+</DrawerPortal>

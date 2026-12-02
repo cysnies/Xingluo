@@ -1,0 +1,27 @@
+---
+import {
+  TooltipArrow,
+  TooltipPopup,
+  TooltipPortal,
+  TooltipPositioner,
+} from "@starwind-ui/astro/tooltip";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof TooltipPositioner>;
+const { class: className, sideOffset = 6, ...props } = Astro.props;
+---
+
+<TooltipPortal>
+  <TooltipPositioner {...props} sideOffset={sideOffset} class="z-50">
+    <TooltipPopup
+      data-slot="tooltip-content"
+      class={cn(
+        "w-fit max-w-[calc(100vw-2rem)] rounded-md bg-primary px-3 py-1.5 text-xs text-primary-foreground",
+        className,
+      )}
+    >
+      <slot />
+      <TooltipArrow class="size-2 rotate-45 rounded-[2px] bg-primary" />
+    </TooltipPopup>
+  </TooltipPositioner>
+</TooltipPortal>

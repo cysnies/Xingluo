@@ -1,0 +1,26 @@
+---
+import {
+  ContextMenuItem,
+  ContextMenuLinkItem,
+} from "@starwind-ui/astro/context-menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof ContextMenuItem> & {
+  href?: string;
+  variant?: "default" | "destructive";
+};
+const { href, variant = "default", class: className, ...props } = Astro.props;
+const Item = href ? ContextMenuLinkItem : ContextMenuItem;
+---
+
+<Item
+  {...props}
+  href={href}
+  closeOnClick={props.closeOnClick ?? true}
+  data-slot="context-menu-item"
+  data-variant={variant}
+  class={cn(
+    "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10",
+    className,
+  )}><slot /></Item
+>

@@ -1,0 +1,13 @@
+---
+import { SelectValue as Primitive } from "@starwind-ui/astro/select";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="select-value"
+  class={cn("line-clamp-1", className)}><slot /></Primitive
+>

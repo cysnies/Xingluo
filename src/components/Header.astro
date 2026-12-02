@@ -1,4 +1,5 @@
 ---
+import { buttonVariants } from "@/components/ui/button";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { getAssetPath, stripBase, stripLocale } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
@@ -118,7 +119,11 @@ const navItems = [
         data-label-open={t.a11y.openMenu}
         data-label-close={t.a11y.closeMenu}
         aria-expanded="false"
-        class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 lg:hidden"
+        class={buttonVariants({
+          variant: "ghost",
+          size: "icon",
+          className: "text-muted-foreground lg:hidden",
+        })}
       >
         <Menu class="size-[1.0625rem] lg:hidden" id="menu-icon-open" />
         <Close class="hidden size-[1.0625rem]" id="menu-icon-close" />

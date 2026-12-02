@@ -1,0 +1,16 @@
+---
+import { AvatarRoot as Primitive } from "@starwind-ui/astro/avatar";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="avatar"
+  class={cn(
+    "relative flex size-8 shrink-0 overflow-hidden rounded-full",
+    className,
+  )}><slot /></Primitive
+>

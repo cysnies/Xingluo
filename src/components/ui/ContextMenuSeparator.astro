@@ -1,0 +1,13 @@
+---
+import { ContextMenuSeparator as Primitive } from "@starwind-ui/astro/context-menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="context-menu-separator"
+  class={cn("-mx-1 my-1 h-px bg-border", className)}><slot /></Primitive
+>

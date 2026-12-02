@@ -1,59 +1,59 @@
 ---
-/**
- * 原生 <dialog> 封装（零 React）
- * 用法：给触发器 data-dialog-open="id"；本组件 id 与之对应
- */
-import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/utils";
-import { useTranslations } from "@/i18n";
-interface Props extends HTMLAttributes<"dialog"> {
-  id: string;
-  title?: string;
-  class?: string;
-}
-const { id, title, class: className, ...rest } = Astro.props;
-const t = useTranslations(Astro.currentLocale);
+import { DialogRoot, DialogTrigger } from "@starwind-ui/astro/dialog";
+import type { ComponentProps } from "astro/types";
+import DialogContent from "./DialogContent.astro";
+import DialogHeader from "./DialogHeader.astro";
+import DialogTitle from "./DialogTitle.astro";
+type Props = ComponentProps<typeof DialogRoot> & { title?: string };
+const {
+  id,
+  title,
+  class: className,
+  "aria-label": label,
+  ...props
+} = Astro.props;
 ---
-<dialog
-  id={id}
+
+<DialogRoot
+  {...props}
+  id={title ? undefined : id}
+  class={!title ? className : undefined}
   data-slot="dialog"
-  class={cn(
-    "open:flex open:flex-col fixed inset-0 z-50 m-auto max-h-[min(90dvh,40rem)] w-[min(100%-2rem,28rem)] rounded-xl border border-border bg-background p-0 text-foreground shadow-lg backdrop:bg-black/50",
-    className,
-  )}
-  {...rest}
 >
-  <div class="flex items-center justify-between border-b border-border px-4 py-3">
-    {title && <h2 class="text-base font-semibold">{title}</h2>}
-    <form method="dialog" class="ms-auto">
-      <button
-        type="submit"
-        class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent touch-manipulation"
-        aria-label={t.a11y.closeDialog}
-      >
-        ×
-      </button>
-    </form>
-  </div>
-  <div class="overflow-y-auto px-4 py-3">
-    <slot />
-  </div>
-</dialog>
-<script>
-  function setupDialogs() {
-    document.querySelectorAll<HTMLElement>("[data-dialog-open]").forEach((btn) => {
-      if (btn.dataset.dialogBound === "1") return;
-      btn.dataset.dialogBound = "1";
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.dialogOpen;
-        const dlg = id
-          ? document.querySelector<HTMLDialogElement>(`dialog#${CSS.escape(id)}`)
-          : null;
-        dlg?.showModal();
-        dlg?.querySelector<HTMLElement>('button[type="submit"]')?.focus();
-      });
-    });
+  {
+    title ? (
+      <>
+        <DialogTrigger hidden data-legacy-dialog-trigger />
+        <DialogContent id={id} class={className} aria-label={label}>
+          <DialogHeader>
+            <DialogTitle>{title}</DialogTitle>
+          </DialogHeader>
+          <slot />
+        </DialogContent>
+      </>
+    ) : (
+      <slot />
+    )
   }
-  setupDialogs();
-  document.addEventListener("astro:page-load", setupDialogs);
+</DialogRoot>
+<script>
+  document.addEventListener("click", (event) => {
+    const trigger =
+      event.target instanceof Element
+        ? event.target.closest<HTMLElement>("[data-dialog-open]")
+        : null;
+    const dialog = trigger?.dataset.dialogOpen
+      ? document.getElementById(trigger.dataset.dialogOpen)
+      : null;
+    if (!trigger || !(dialog instanceof HTMLDialogElement) || dialog.open)
+      return;
+    const proxy = dialog.parentElement?.querySelector<HTMLButtonElement>(
+      ":scope > [data-legacy-dialog-trigger]",
+    );
+    if (!proxy) return;
+    proxy.click();
+    if (dialog.open) {
+      dialog.addEventListener("close", () => trigger.focus(), { once: true });
+    }
+  });
 </script>

@@ -1,0 +1,26 @@
+---
+import { PopoverTrigger as Primitive } from "@starwind-ui/astro/popover";
+import type { ComponentProps } from "astro/types";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "./button";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+};
+const {
+  class: className,
+  asChild,
+  variant = "outline",
+  size = "default",
+  ...props
+} = Astro.props;
+---
+
+<Primitive
+  {...props}
+  asChild={asChild}
+  data-slot="popover-trigger"
+  data-size={size}
+  class={cn(!asChild && buttonVariants({ variant, size }), className)}
+  ><slot /></Primitive
+>

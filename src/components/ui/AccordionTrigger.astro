@@ -1,0 +1,31 @@
+---
+import {
+  AccordionHeader,
+  AccordionTrigger as Primitive,
+} from "@starwind-ui/astro/accordion";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<AccordionHeader class="flex"
+  ><Primitive
+    {...props}
+    data-slot="accordion-trigger"
+    class={cn(
+      "flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-start text-sm font-medium hover:underline outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&[aria-expanded=true]>svg]:rotate-180",
+      className,
+    )}
+    ><slot /><svg
+      aria-hidden="true"
+      class="size-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg
+    ></Primitive
+  ></AccordionHeader
+>

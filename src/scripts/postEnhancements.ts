@@ -34,6 +34,7 @@ function readLabels(root: HTMLElement) {
 function addHeadingLinks(root: HTMLElement, linkHeading: string) {
   const headings = Array.from(root.querySelectorAll("h2, h3, h4, h5, h6"));
   for (const heading of headings) {
+    if (heading.closest(".not-prose, dialog")) continue;
     if (heading.querySelector(".heading-link")) continue;
     if (!heading.id) continue;
     heading.classList.add("group", "heading-anchor");

@@ -1,0 +1,13 @@
+---
+import { AccordionItem as Primitive } from "@starwind-ui/astro/accordion";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="accordion-item"
+  class={cn("border-b last:border-b-0", className)}><slot /></Primitive
+>

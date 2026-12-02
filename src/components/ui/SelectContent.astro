@@ -1,0 +1,26 @@
+---
+import {
+  SelectList,
+  SelectPopup,
+  SelectPortal,
+  SelectPositioner,
+} from "@starwind-ui/astro/select";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof SelectPositioner>;
+const { class: className, ...props } = Astro.props;
+---
+
+<SelectPortal>
+  <SelectPositioner {...props} class="z-50">
+    <SelectPopup
+      data-slot="select-content"
+      class={cn(
+        "relative min-w-36 max-w-[calc(100vw-2rem)] rounded-md border bg-popover text-popover-foreground shadow-md outline-none",
+        className,
+      )}
+    >
+      <SelectList class="max-h-64 overflow-y-auto p-1"><slot /></SelectList>
+    </SelectPopup>
+  </SelectPositioner>
+</SelectPortal>

@@ -1,0 +1,16 @@
+---
+import { DialogClose as Primitive } from "@starwind-ui/astro/dialog";
+import type { ComponentProps } from "astro/types";
+import { buttonVariants } from "./button";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, asChild, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  asChild={asChild}
+  data-slot="dialog-close"
+  class={cn(!asChild && buttonVariants({ variant: "outline" }), className)}
+  ><slot /></Primitive
+>

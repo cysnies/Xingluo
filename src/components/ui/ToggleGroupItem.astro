@@ -1,0 +1,31 @@
+---
+import { ToggleRoot as Primitive } from "@starwind-ui/astro/toggle";
+import type { ComponentProps } from "astro/types";
+import { buttonVariants, type ButtonSize } from "./button";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive> & {
+  variant?: "default" | "outline";
+  size?: ButtonSize;
+};
+const {
+  variant = "default",
+  size = "default",
+  class: className,
+  ...props
+} = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="toggle-group-item"
+  data-variant={variant}
+  data-size={size}
+  class={cn(
+    buttonVariants({
+      variant: variant === "outline" ? "outline" : "ghost",
+      size,
+    }),
+    "data-[state=on]:bg-accent data-[state=on]:text-accent-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground",
+    className,
+  )}><slot /></Primitive
+>

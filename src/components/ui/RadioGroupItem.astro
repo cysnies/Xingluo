@@ -1,0 +1,24 @@
+---
+import {
+  RadioRoot as Primitive,
+  RadioIndicator,
+} from "@starwind-ui/astro/radio";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="radio-group-item"
+  class={cn(
+    "aspect-square size-4 shrink-0 rounded-full border border-input text-primary shadow-xs dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 disabled:pointer-events-none disabled:opacity-50",
+    className,
+  )}
+  ><RadioIndicator
+    data-slot="radio-group-indicator"
+    class="flex items-center justify-center"
+    ><span class="size-2 rounded-full bg-primary"></span></RadioIndicator
+  ></Primitive
+>

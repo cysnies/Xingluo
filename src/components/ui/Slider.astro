@@ -1,0 +1,55 @@
+---
+import {
+  SliderControl,
+  SliderIndicator,
+  SliderRoot,
+  SliderThumb,
+  SliderTrack,
+} from "@starwind-ui/astro/slider";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof SliderRoot>;
+const {
+  class: className,
+  value,
+  defaultValue,
+  min = 0,
+  ...props
+} = Astro.props;
+const initialValue = value ?? defaultValue ?? min;
+const values = Array.isArray(initialValue) ? initialValue : [initialValue];
+---
+
+<SliderRoot
+  {...props}
+  value={value}
+  defaultValue={defaultValue ?? min}
+  min={min}
+  data-slot="slider"
+  class={cn("data-[disabled]:opacity-50", className)}
+>
+  <SliderControl
+    class="relative flex w-full touch-none items-center select-none data-[orientation=vertical]:h-36 data-[orientation=vertical]:w-5 data-[orientation=vertical]:flex-col"
+  >
+    <SliderTrack
+      data-slot="slider-track"
+      class="relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
+    >
+      <SliderIndicator
+        data-slot="slider-range"
+        class="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+      />
+    </SliderTrack>
+    {
+      values.map((_, index) => (
+        <SliderThumb
+          index={index}
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
+          data-slot="slider-thumb"
+          class="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-sm outline-none hover:ring-4 hover:ring-ring/50 focus-visible:ring-4 focus-visible:ring-ring/50"
+        />
+      ))
+    }
+  </SliderControl>
+</SliderRoot>

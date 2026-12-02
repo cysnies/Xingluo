@@ -1,0 +1,14 @@
+---
+import { ContextMenuShortcut as Primitive } from "@starwind-ui/astro/context-menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="context-menu-shortcut"
+  class={cn("ms-auto text-xs tracking-widest text-muted-foreground", className)}
+  ><slot /></Primitive
+>

@@ -1,41 +1,27 @@
 ---
-/**
- * details 版下拉菜单（与 LanguageSwitcher 同模式）
- */
-import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/utils";
-interface Props extends HTMLAttributes<"details"> {
-  label: string;
-  class?: string;
-}
-const { label, class: className, ...rest } = Astro.props;
+import { MenuRoot } from "@starwind-ui/astro/menu";
+import type { ComponentProps } from "astro/types";
+import DropdownMenuTrigger from "./DropdownMenuTrigger.astro";
+import DropdownMenuContent from "./DropdownMenuContent.astro";
+type Props = ComponentProps<typeof MenuRoot> & { label?: string };
+const { label, ...props } = Astro.props;
 ---
-<details class={cn("group relative", className)} data-dropdown-menu {...rest}>
-  <summary
-    class="inline-flex h-9 items-center gap-1 rounded-md border border-input bg-background px-3 text-sm shadow-xs hover:bg-accent [&::-webkit-details-marker]:hidden touch-manipulation"
-  >
-    {label}
-  </summary>
-  <div
-    class="absolute start-0 top-full z-50 mt-2 min-w-40 overflow-hidden rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md"
-    role="menu"
-  >
-    <slot />
-  </div>
-</details>
+
+<MenuRoot {...props} data-slot="dropdown-menu" data-dropdown-menu>
+  {label ? (
+    <DropdownMenuTrigger>{label}</DropdownMenuTrigger>
+    <DropdownMenuContent data-legacy-menu><slot /></DropdownMenuContent>
+  ) : <slot />}
+</MenuRoot>
 <script>
-  let handler: ((e: MouseEvent) => void) | null = null;
-  function setup() {
-    if (handler) document.removeEventListener("click", handler);
-    handler = (e) => {
-      document.querySelectorAll<HTMLDetailsElement>("[data-dropdown-menu]").forEach((d) => {
-        if (!d.open) return;
-        if (d.contains(e.target as Node)) return;
-        d.open = false;
-      });
-    };
-    document.addEventListener("click", handler);
+  function setupLegacyMenuItems() {
+    for (const menu of document.querySelectorAll("[data-legacy-menu]")) {
+      for (const item of menu.querySelectorAll<HTMLElement>('[role="menuitem"]:not([data-slot])')) {
+        item.setAttribute(item instanceof HTMLAnchorElement ? "data-sw-menu-link-item" : "data-sw-menu-item", "");
+        item.dataset.closeOnClick = "true";
+      }
+    }
   }
-  setup();
-  document.addEventListener("astro:after-swap", setup);
+  setupLegacyMenuItems();
+  document.addEventListener("astro:page-load", setupLegacyMenuItems);
 </script>

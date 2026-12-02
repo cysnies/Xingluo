@@ -1,0 +1,14 @@
+---
+import { AlertDialogTitle as Primitive } from "@starwind-ui/astro/alert-dialog";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="alert-dialog-title"
+  class={cn("text-lg leading-none font-semibold", className)}
+  ><slot /></Primitive
+>

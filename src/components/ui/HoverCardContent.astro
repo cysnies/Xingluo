@@ -1,0 +1,23 @@
+---
+import {
+  PreviewCardPopup as Popup,
+  PreviewCardPortal as Portal,
+  PreviewCardPositioner as Positioner,
+} from "@starwind-ui/astro/preview-card";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Positioner>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Portal
+  ><Positioner {...props} class="z-50"
+    ><Popup
+      data-slot="hover-card-content"
+      class={cn(
+        "z-50 rounded-md border bg-popover text-popover-foreground shadow-md outline-none w-72 max-w-[calc(100vw-2rem)] p-4",
+        className,
+      )}><slot /></Popup
+    ></Positioner
+  ></Portal
+>

@@ -1,0 +1,23 @@
+---
+import {
+  ContextMenuPopup as Popup,
+  ContextMenuPortal as Portal,
+  ContextMenuPositioner as Positioner,
+} from "@starwind-ui/astro/context-menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Positioner>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Portal
+  ><Positioner {...props} class="z-50"
+    ><Popup
+      data-slot="context-menu-content"
+      class={cn(
+        "z-50 rounded-md border bg-popover text-popover-foreground shadow-md outline-none min-w-36 p-1",
+        className,
+      )}><slot /></Popup
+    ></Positioner
+  ></Portal
+>

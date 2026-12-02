@@ -1,0 +1,41 @@
+---
+import { DialogClose, DialogPopup } from "@starwind-ui/astro/dialog";
+import type { ComponentProps } from "astro/types";
+import { useTranslations } from "@/i18n";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof DialogPopup> & { showCloseButton?: boolean };
+const { class: className, showCloseButton = true, ...props } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+---
+
+<DialogPopup
+  {...props}
+  data-slot="dialog-content"
+  class={cn(
+    "fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg gap-4 overflow-y-auto rounded-lg border bg-background p-6 text-foreground shadow-lg open:grid backdrop:bg-black/50",
+    className,
+  )}
+>
+  <slot />
+  {
+    showCloseButton && (
+      <DialogClose
+        data-slot="dialog-close"
+        aria-label={t.a11y.closeDialog}
+        class="absolute end-4 top-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+      >
+        <svg
+          aria-hidden="true"
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="m18 6-12 12M6 6l12 12" />
+        </svg>
+      </DialogClose>
+    )
+  }
+</DialogPopup>

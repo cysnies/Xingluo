@@ -1,0 +1,16 @@
+---
+import { TabsTab as Primitive } from "@starwind-ui/astro/tabs";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="tabs-trigger"
+  class={cn(
+    "inline-flex h-full flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-foreground transition-[color,box-shadow] aria-selected:bg-background aria-selected:shadow-sm dark:aria-selected:border-input dark:aria-selected:bg-input/30 disabled:pointer-events-none disabled:opacity-50 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    className,
+  )}><slot /></Primitive
+>

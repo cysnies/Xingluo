@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"div">;
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  {...props}
+  data-slot="button-group"
+  class={cn(
+    "inline-flex w-fit items-stretch [&>[data-slot=button]:focus-visible]:relative [&>[data-slot=button]:focus-visible]:z-10 [&>[data-slot=button]:not(:first-child)]:rounded-s-none [&>[data-slot=button]:not(:first-child)]:border-s-0 [&>[data-slot=button]:not(:last-child)]:rounded-e-none",
+    className,
+  )}
+  role="group"
+>
+  <slot />
+</div>

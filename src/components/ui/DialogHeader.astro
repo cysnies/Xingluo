@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"div">;
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  {...props}
+  data-slot="dialog-header"
+  class={cn("flex flex-col gap-2 text-center sm:text-start", className)}
+>
+  <slot />
+</div>

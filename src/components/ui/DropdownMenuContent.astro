@@ -1,0 +1,19 @@
+---
+import { MenuPopup, MenuPortal, MenuPositioner } from "@starwind-ui/astro/menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof MenuPositioner>;
+const { class: className, ...props } = Astro.props;
+---
+
+<MenuPortal>
+  <MenuPositioner {...props} class="z-50">
+    <MenuPopup
+      data-slot="dropdown-menu-content"
+      class={cn(
+        "min-w-32 max-w-[calc(100vw-2rem)] rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        className,
+      )}><slot /></MenuPopup
+    >
+  </MenuPositioner>
+</MenuPortal>

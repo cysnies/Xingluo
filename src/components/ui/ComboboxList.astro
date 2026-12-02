@@ -1,0 +1,13 @@
+---
+import { ComboboxList as Primitive } from "@starwind-ui/astro/combobox";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="combobox-list"
+  class={cn("max-h-64 overflow-y-auto", className)}><slot /></Primitive
+>

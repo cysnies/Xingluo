@@ -1,0 +1,38 @@
+---
+import {
+  ComboboxInput as Input,
+  ComboboxInputGroup,
+  ComboboxTrigger,
+} from "@starwind-ui/astro/combobox";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Input>;
+const { class: className, ...props } = Astro.props;
+---
+
+<ComboboxInputGroup
+  data-slot="combobox-input-group"
+  class={cn("relative w-fit max-w-full", className)}
+>
+  <Input
+    {...props}
+    data-slot="combobox-input"
+    class="h-9 w-full rounded-md border border-input bg-transparent ps-3 pe-9 text-base shadow-xs placeholder:text-muted-foreground md:text-sm dark:bg-input/30 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+  />
+  <ComboboxTrigger
+    tabindex={-1}
+    class="absolute inset-y-0 end-0 inline-flex w-9 items-center justify-center text-muted-foreground"
+    aria-hidden="true"
+  >
+    <svg
+      aria-hidden="true"
+      class="size-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg
+    >
+  </ComboboxTrigger>
+</ComboboxInputGroup>

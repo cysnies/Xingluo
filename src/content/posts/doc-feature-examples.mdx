@@ -30,6 +30,102 @@ import CardDescription from "@/components/ui/CardDescription.astro";
 import CardContent from "@/components/ui/CardContent.astro";
 import CardFooter from "@/components/ui/CardFooter.astro";
 
+import TabsList from "@/components/ui/TabsList.astro";
+import TabsTrigger from "@/components/ui/TabsTrigger.astro";
+import TabsContent from "@/components/ui/TabsContent.astro";
+import DialogTrigger from "@/components/ui/DialogTrigger.astro";
+import DialogContent from "@/components/ui/DialogContent.astro";
+import DialogHeader from "@/components/ui/DialogHeader.astro";
+import DialogTitle from "@/components/ui/DialogTitle.astro";
+import DialogDescription from "@/components/ui/DialogDescription.astro";
+import DialogFooter from "@/components/ui/DialogFooter.astro";
+import DialogClose from "@/components/ui/DialogClose.astro";
+import DropdownMenuTrigger from "@/components/ui/DropdownMenuTrigger.astro";
+import DropdownMenuContent from "@/components/ui/DropdownMenuContent.astro";
+import DropdownMenuItem from "@/components/ui/DropdownMenuItem.astro";
+import DropdownMenuLabel from "@/components/ui/DropdownMenuLabel.astro";
+import DropdownMenuSeparator from "@/components/ui/DropdownMenuSeparator.astro";
+import DropdownMenuCheckboxItem from "@/components/ui/DropdownMenuCheckboxItem.astro";
+import DropdownMenuSub from "@/components/ui/DropdownMenuSub.astro";
+import DropdownMenuSubTrigger from "@/components/ui/DropdownMenuSubTrigger.astro";
+import DropdownMenuSubContent from "@/components/ui/DropdownMenuSubContent.astro";
+import TooltipTrigger from "@/components/ui/TooltipTrigger.astro";
+import TooltipContent from "@/components/ui/TooltipContent.astro";
+import Accordion from "@/components/ui/Accordion.astro";
+import AccordionItem from "@/components/ui/AccordionItem.astro";
+import AccordionTrigger from "@/components/ui/AccordionTrigger.astro";
+import AccordionContent from "@/components/ui/AccordionContent.astro";
+import Collapsible from "@/components/ui/Collapsible.astro";
+import CollapsibleTrigger from "@/components/ui/CollapsibleTrigger.astro";
+import CollapsibleContent from "@/components/ui/CollapsibleContent.astro";
+import Select from "@/components/ui/Select.astro";
+import SelectTrigger from "@/components/ui/SelectTrigger.astro";
+import SelectValue from "@/components/ui/SelectValue.astro";
+import SelectContent from "@/components/ui/SelectContent.astro";
+import SelectGroup from "@/components/ui/SelectGroup.astro";
+import SelectLabel from "@/components/ui/SelectLabel.astro";
+import SelectItem from "@/components/ui/SelectItem.astro";
+import NativeSelect from "@/components/ui/NativeSelect.astro";
+import Label from "@/components/ui/Label.astro";
+import Checkbox from "@/components/ui/Checkbox.astro";
+import Switch from "@/components/ui/Switch.astro";
+import RadioGroup from "@/components/ui/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/RadioGroupItem.astro";
+import Textarea from "@/components/ui/Textarea.astro";
+import Slider from "@/components/ui/Slider.astro";
+import Progress from "@/components/ui/Progress.astro";
+import Toggle from "@/components/ui/Toggle.astro";
+import ToggleGroup from "@/components/ui/ToggleGroup.astro";
+import ToggleGroupItem from "@/components/ui/ToggleGroupItem.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import Kbd from "@/components/ui/Kbd.astro";
+import KbdGroup from "@/components/ui/KbdGroup.astro";
+import Spinner from "@/components/ui/Spinner.astro";
+import Popover from "@/components/ui/Popover.astro";
+import PopoverTrigger from "@/components/ui/PopoverTrigger.astro";
+import PopoverContent from "@/components/ui/PopoverContent.astro";
+import HoverCard from "@/components/ui/HoverCard.astro";
+import HoverCardTrigger from "@/components/ui/HoverCardTrigger.astro";
+import HoverCardContent from "@/components/ui/HoverCardContent.astro";
+import Avatar from "@/components/ui/Avatar.astro";
+import AvatarFallback from "@/components/ui/AvatarFallback.astro";
+import AlertDialog from "@/components/ui/AlertDialog.astro";
+import AlertDialogTrigger from "@/components/ui/AlertDialogTrigger.astro";
+import AlertDialogContent from "@/components/ui/AlertDialogContent.astro";
+import AlertDialogHeader from "@/components/ui/AlertDialogHeader.astro";
+import AlertDialogTitle from "@/components/ui/AlertDialogTitle.astro";
+import AlertDialogDescription from "@/components/ui/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/AlertDialogFooter.astro";
+import AlertDialogCancel from "@/components/ui/AlertDialogCancel.astro";
+import AlertDialogAction from "@/components/ui/AlertDialogAction.astro";
+import ContextMenu from "@/components/ui/ContextMenu.astro";
+import ContextMenuTrigger from "@/components/ui/ContextMenuTrigger.astro";
+import ContextMenuContent from "@/components/ui/ContextMenuContent.astro";
+import ContextMenuItem from "@/components/ui/ContextMenuItem.astro";
+import Table from "@/components/ui/Table.astro";
+import TableCaption from "@/components/ui/TableCaption.astro";
+import TableHeader from "@/components/ui/TableHeader.astro";
+import TableBody from "@/components/ui/TableBody.astro";
+import TableRow from "@/components/ui/TableRow.astro";
+import TableHead from "@/components/ui/TableHead.astro";
+import TableCell from "@/components/ui/TableCell.astro";
+
+import Sheet from "@/components/ui/Sheet.astro";
+import SheetTrigger from "@/components/ui/SheetTrigger.astro";
+import SheetContent from "@/components/ui/SheetContent.astro";
+import SheetTitle from "@/components/ui/SheetTitle.astro";
+import SheetDescription from "@/components/ui/SheetDescription.astro";
+import SheetHeader from "@/components/ui/SheetHeader.astro";
+import SheetFooter from "@/components/ui/SheetFooter.astro";
+import SheetClose from "@/components/ui/SheetClose.astro";
+import Combobox from "@/components/ui/Combobox.astro";
+import ComboboxInput from "@/components/ui/ComboboxInput.astro";
+import ComboboxContent from "@/components/ui/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/ComboboxEmpty.astro";
+import ComboboxList from "@/components/ui/ComboboxList.astro";
+import ComboboxItem from "@/components/ui/ComboboxItem.astro";
+import ScrollArea from "@/components/ui/ScrollArea.astro";
+
 export const examplePost = await getEntry("posts", "welcome-to-xingluo");
 
 这是一篇可交互的 `.mdx` 文章。每个示例下方都有对应源码。把导入语句放在文章开头的 frontmatter 之后，再把组件放到正文中。普通 Markdown 的写法见 [Markdown 版](../doc-feature-examples-markdown/)。
@@ -121,99 +217,78 @@ import { DPlayer } from "@/components/mdx";
 
 ### Tabs 选项卡
 
-点击选项卡切换内容。按钮的 `data-tab-trigger` 与面板的 `data-tab-panel` 使用相同的值。
-
 <Tabs defaultValue="markdown" class="not-prose">
-  <div role="tablist" aria-label="文章格式" class="flex gap-2">
-    <button
-      type="button"
-      role="tab"
-      data-tab-trigger="markdown"
-      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
-    >
-      Markdown
-    </button>
-    <button
-      type="button"
-      role="tab"
-      data-tab-trigger="mdx"
-      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
-    >
-      MDX
-    </button>
-  </div>
-  <div role="tabpanel" data-tab-panel="markdown" class="rounded-md border p-3">
-    用 Markdown 写正文、插图和公式。
-  </div>
-  <div
-    role="tabpanel"
-    data-tab-panel="mdx"
-    class="rounded-md border p-3"
-    hidden
-  >
-    用 MDX 在正文中直接引入组件。
-  </div>
+  <TabsList aria-label="文章格式">
+    <TabsTrigger value="markdown">Markdown</TabsTrigger>
+    <TabsTrigger value="mdx">MDX</TabsTrigger>
+  </TabsList>
+  <TabsContent value="markdown">使用 Markdown 围栏嵌入播放器。</TabsContent>
+  <TabsContent value="mdx" hidden>
+    在文章中直接使用 Astro 组件。
+  </TabsContent>
 </Tabs>
 
 ```mdx
 import Tabs from "@/components/ui/Tabs.astro";
+import TabsList from "@/components/ui/TabsList.astro";
+import TabsTrigger from "@/components/ui/TabsTrigger.astro";
+import TabsContent from "@/components/ui/TabsContent.astro";
 
 <Tabs defaultValue="markdown" class="not-prose">
-  <div role="tablist" aria-label="文章格式" class="flex gap-2">
-    <button
-      type="button"
-      role="tab"
-      data-tab-trigger="markdown"
-      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
-    >
-      Markdown
-    </button>
-    <button
-      type="button"
-      role="tab"
-      data-tab-trigger="mdx"
-      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
-    >
-      MDX
-    </button>
-  </div>
-  <div role="tabpanel" data-tab-panel="markdown" class="rounded-md border p-3">
-    用 Markdown 写正文、插图和公式。
-  </div>
-  <div
-    role="tabpanel"
-    data-tab-panel="mdx"
-    class="rounded-md border p-3"
-    hidden
-  >
-    用 MDX 在正文中直接引入组件。
-  </div>
+  <TabsList aria-label="文章格式">
+    <TabsTrigger value="markdown">Markdown</TabsTrigger>
+    <TabsTrigger value="mdx">MDX</TabsTrigger>
+  </TabsList>
+  <TabsContent value="markdown">使用 Markdown 围栏嵌入播放器。</TabsContent>
+  <TabsContent value="mdx" hidden>
+    在文章中直接使用 Astro 组件。
+  </TabsContent>
 </Tabs>
 ```
 
 ### Dialog 对话框
 
-按钮的 `data-dialog-open` 与对话框的 `id` 对应。打开后可按 Esc 关闭。
-
 <div class="not-prose">
-  <Button type="button" data-dialog-open="feature-demo-dialog">
-    打开对话框
-  </Button>
-  <Dialog id="feature-demo-dialog" title="预览说明" aria-label="预览说明">
-    <p>对话框适合放一段补充说明，关闭后可以继续阅读。</p>
+  <Dialog>
+    <DialogTrigger>打开对话框</DialogTrigger>
+    <DialogContent id="feature-demo-dialog">
+      <DialogHeader>
+        <DialogTitle>预览说明</DialogTitle>
+        <DialogDescription>
+          对话框关闭后，焦点回到打开它的按钮。
+        </DialogDescription>
+      </DialogHeader>
+      <DialogFooter>
+        <DialogClose>完成</DialogClose>
+      </DialogFooter>
+    </DialogContent>
   </Dialog>
 </div>
 
 ```mdx
-import Button from "@/components/ui/Button.astro";
 import Dialog from "@/components/ui/Dialog.astro";
+import DialogTrigger from "@/components/ui/DialogTrigger.astro";
+import DialogContent from "@/components/ui/DialogContent.astro";
+import DialogHeader from "@/components/ui/DialogHeader.astro";
+import DialogTitle from "@/components/ui/DialogTitle.astro";
+import DialogDescription from "@/components/ui/DialogDescription.astro";
+import DialogFooter from "@/components/ui/DialogFooter.astro";
+import DialogClose from "@/components/ui/DialogClose.astro";
 
 <div class="not-prose">
-  <Button type="button" data-dialog-open="feature-demo-dialog">
-    打开对话框
-  </Button>
-  <Dialog id="feature-demo-dialog" title="预览说明" aria-label="预览说明">
-    <p>对话框适合放一段补充说明，关闭后可以继续阅读。</p>
+  <Dialog>
+    <DialogTrigger>打开对话框</DialogTrigger>
+    <DialogContent id="feature-demo-dialog">
+      <DialogHeader>
+        <DialogTitle>预览说明</DialogTitle>
+        <DialogDescription>
+          对话框关闭后，焦点回到打开它的按钮。
+        </DialogDescription>
+      </DialogHeader>
+      <DialogFooter>
+        <DialogClose>完成</DialogClose>
+      </DialogFooter>
+    </DialogContent>
   </Dialog>
 </div>
 ```
@@ -239,6 +314,12 @@ import Dialog from "@/components/ui/Dialog.astro";
   <Button size="icon-sm" aria-label="移除">
     <span aria-hidden="true">−</span>
   </Button>
+  <Button size="icon-xs" aria-label="小图标">
+    <span aria-hidden="true">+</span>
+  </Button>
+  <Button size="icon-lg" aria-label="大图标">
+    <span aria-hidden="true">+</span>
+  </Button>
   <Button disabled>不可用</Button>
 </div>
 
@@ -264,6 +345,12 @@ import Button from "@/components/ui/Button.astro";
   <Button size="icon-sm" aria-label="移除">
     <span aria-hidden="true">−</span>
   </Button>
+  <Button size="icon-xs" aria-label="小图标">
+    <span aria-hidden="true">+</span>
+  </Button>
+  <Button size="icon-lg" aria-label="大图标">
+    <span aria-hidden="true">+</span>
+  </Button>
   <Button disabled>不可用</Button>
 </div>
 ```
@@ -271,43 +358,56 @@ import Button from "@/components/ui/Button.astro";
 ### DropdownMenu 下拉菜单
 
 <div class="not-prose">
-  <DropdownMenu label="跳转到示例">
-    <a
-      href="#数学公式"
-      role="menuitem"
-      class="block rounded px-2 py-1.5 text-sm hover:bg-accent"
-    >
-      数学公式
-    </a>
-    <a
-      href="#文章卡片"
-      role="menuitem"
-      class="block rounded px-2 py-1.5 text-sm hover:bg-accent"
-    >
-      文章卡片
-    </a>
+  <DropdownMenu>
+    <DropdownMenuTrigger>跳转到示例</DropdownMenuTrigger>
+    <DropdownMenuContent align="start">
+      <DropdownMenuLabel>本文章</DropdownMenuLabel>
+      <DropdownMenuItem href="#数学公式">数学公式</DropdownMenuItem>
+      <DropdownMenuItem href="#文章卡片">文章卡片</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem defaultChecked>
+        显示附注
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>更多示例</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem href="#播放器">播放器</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
   </DropdownMenu>
 </div>
 
 ```mdx
 import DropdownMenu from "@/components/ui/DropdownMenu.astro";
+import DropdownMenuTrigger from "@/components/ui/DropdownMenuTrigger.astro";
+import DropdownMenuContent from "@/components/ui/DropdownMenuContent.astro";
+import DropdownMenuItem from "@/components/ui/DropdownMenuItem.astro";
+import DropdownMenuLabel from "@/components/ui/DropdownMenuLabel.astro";
+import DropdownMenuSeparator from "@/components/ui/DropdownMenuSeparator.astro";
+import DropdownMenuCheckboxItem from "@/components/ui/DropdownMenuCheckboxItem.astro";
+import DropdownMenuSub from "@/components/ui/DropdownMenuSub.astro";
+import DropdownMenuSubTrigger from "@/components/ui/DropdownMenuSubTrigger.astro";
+import DropdownMenuSubContent from "@/components/ui/DropdownMenuSubContent.astro";
 
 <div class="not-prose">
-  <DropdownMenu label="跳转到示例">
-    <a
-      href="#数学公式"
-      role="menuitem"
-      class="block rounded px-2 py-1.5 text-sm hover:bg-accent"
-    >
-      数学公式
-    </a>
-    <a
-      href="#文章卡片"
-      role="menuitem"
-      class="block rounded px-2 py-1.5 text-sm hover:bg-accent"
-    >
-      文章卡片
-    </a>
+  <DropdownMenu>
+    <DropdownMenuTrigger>跳转到示例</DropdownMenuTrigger>
+    <DropdownMenuContent align="start">
+      <DropdownMenuLabel>本文章</DropdownMenuLabel>
+      <DropdownMenuItem href="#数学公式">数学公式</DropdownMenuItem>
+      <DropdownMenuItem href="#文章卡片">文章卡片</DropdownMenuItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuCheckboxItem defaultChecked>
+        显示附注
+      </DropdownMenuCheckboxItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger>更多示例</DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <DropdownMenuItem href="#播放器">播放器</DropdownMenuItem>
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    </DropdownMenuContent>
   </DropdownMenu>
 </div>
 ```
@@ -315,18 +415,26 @@ import DropdownMenu from "@/components/ui/DropdownMenu.astro";
 ### Tooltip 工具提示
 
 <div class="not-prose flex justify-center">
-  <Tooltip content="可悬停或按 Tab">
-    <Button variant="outline">显示提示</Button>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">显示提示</Button>
+    </TooltipTrigger>
+    <TooltipContent>可悬停或按 Tab</TooltipContent>
   </Tooltip>
 </div>
 
 ```mdx
 import Tooltip from "@/components/ui/Tooltip.astro";
+import TooltipTrigger from "@/components/ui/TooltipTrigger.astro";
+import TooltipContent from "@/components/ui/TooltipContent.astro";
 import Button from "@/components/ui/Button.astro";
 
 <div class="not-prose flex justify-center">
-  <Tooltip content="可悬停或按 Tab">
-    <Button variant="outline">显示提示</Button>
+  <Tooltip>
+    <TooltipTrigger asChild>
+      <Button variant="outline">显示提示</Button>
+    </TooltipTrigger>
+    <TooltipContent>可悬停或按 Tab</TooltipContent>
   </Tooltip>
 </div>
 ```
@@ -482,6 +590,543 @@ import Button from "@/components/ui/Button.astro";
       </Button>
     </CardFooter>
   </Card>
+</div>
+```
+
+### Accordion 与 Collapsible
+
+<div class="not-prose grid gap-4">
+  <Accordion type="single" defaultValue="publish">
+    <AccordionItem value="publish">
+      <AccordionTrigger>如何发布文章？</AccordionTrigger>
+      <AccordionContent>运行构建命令后上传 dist 目录。</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="draft">
+      <AccordionTrigger>如何保存草稿？</AccordionTrigger>
+      <AccordionContent>在 frontmatter 中设定 draft: true。</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+  <Collapsible>
+    <CollapsibleTrigger class="text-sm font-medium underline">
+      切换附注
+    </CollapsibleTrigger>
+    <CollapsibleContent class="pt-2 text-sm">
+      草稿仍可在开发服务器预览。
+    </CollapsibleContent>
+  </Collapsible>
+</div>
+
+```mdx
+import Accordion from "@/components/ui/Accordion.astro";
+import AccordionItem from "@/components/ui/AccordionItem.astro";
+import AccordionTrigger from "@/components/ui/AccordionTrigger.astro";
+import AccordionContent from "@/components/ui/AccordionContent.astro";
+import Collapsible from "@/components/ui/Collapsible.astro";
+import CollapsibleTrigger from "@/components/ui/CollapsibleTrigger.astro";
+import CollapsibleContent from "@/components/ui/CollapsibleContent.astro";
+
+<div class="not-prose grid gap-4">
+  <Accordion type="single" defaultValue="publish">
+    <AccordionItem value="publish">
+      <AccordionTrigger>如何发布文章？</AccordionTrigger>
+      <AccordionContent>运行构建命令后上传 dist 目录。</AccordionContent>
+    </AccordionItem>
+    <AccordionItem value="draft">
+      <AccordionTrigger>如何保存草稿？</AccordionTrigger>
+      <AccordionContent>在 frontmatter 中设定 draft: true。</AccordionContent>
+    </AccordionItem>
+  </Accordion>
+  <Collapsible>
+    <CollapsibleTrigger class="text-sm font-medium underline">
+      切换附注
+    </CollapsibleTrigger>
+    <CollapsibleContent class="pt-2 text-sm">
+      草稿仍可在开发服务器预览。
+    </CollapsibleContent>
+  </Collapsible>
+</div>
+```
+
+### Select 与原生选择器
+
+<div class="not-prose flex flex-wrap items-end gap-4">
+  <Select name="format" defaultValue="md">
+    <Label for="demo-format" class="mb-2">
+      文章格式
+    </Label>
+    <SelectTrigger id="demo-format">
+      <SelectValue placeholder="选择格式" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>星罗支持</SelectLabel>
+        <SelectItem value="md">Markdown</SelectItem>
+        <SelectItem value="mdx">MDX</SelectItem>
+        <SelectItem value="pdf" disabled>
+          PDF
+        </SelectItem>
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+  <div>
+    <Label for="demo-language" class="mb-2">
+      语言
+    </Label>
+    <NativeSelect id="demo-language" name="language">
+      <option value="zh-cn">简体中文</option>
+      <option value="en">English</option>
+    </NativeSelect>
+  </div>
+</div>
+
+```mdx
+import Select from "@/components/ui/Select.astro";
+import SelectTrigger from "@/components/ui/SelectTrigger.astro";
+import SelectValue from "@/components/ui/SelectValue.astro";
+import SelectContent from "@/components/ui/SelectContent.astro";
+import SelectGroup from "@/components/ui/SelectGroup.astro";
+import SelectLabel from "@/components/ui/SelectLabel.astro";
+import SelectItem from "@/components/ui/SelectItem.astro";
+import NativeSelect from "@/components/ui/NativeSelect.astro";
+import Label from "@/components/ui/Label.astro";
+
+<div class="not-prose flex flex-wrap items-end gap-4">
+  <Select name="format" defaultValue="md">
+    <Label for="demo-format" class="mb-2">
+      文章格式
+    </Label>
+    <SelectTrigger id="demo-format">
+      <SelectValue placeholder="选择格式" />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        <SelectLabel>星罗支持</SelectLabel>
+        <SelectItem value="md">Markdown</SelectItem>
+        <SelectItem value="mdx">MDX</SelectItem>
+        <SelectItem value="pdf" disabled>
+          PDF
+        </SelectItem>
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+  <div>
+    <Label for="demo-language" class="mb-2">
+      语言
+    </Label>
+    <NativeSelect id="demo-language" name="language">
+      <option value="zh-cn">简体中文</option>
+      <option value="en">English</option>
+    </NativeSelect>
+  </div>
+</div>
+```
+
+### 表单输入与选择
+
+<form class="not-prose grid gap-4">
+  <Label>
+    <Checkbox name="comments" defaultChecked /> 启用评论
+  </Label>
+  <Label>
+    <Switch name="notifications" /> 接收通知
+  </Label>
+  <RadioGroup name="visibility" aria-label="可见范围" defaultValue="public">
+    <Label>
+      <RadioGroupItem value="public" /> 公开
+    </Label>
+    <Label>
+      <RadioGroupItem value="private" /> 私有
+    </Label>
+  </RadioGroup>
+  <div class="grid gap-2">
+    <Label for="demo-description">文章摘要</Label>
+    <Textarea id="demo-description" name="description" placeholder="填写摘要" />
+  </div>
+</form>
+
+```mdx
+import Checkbox from "@/components/ui/Checkbox.astro";
+import Switch from "@/components/ui/Switch.astro";
+import RadioGroup from "@/components/ui/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/RadioGroupItem.astro";
+import Label from "@/components/ui/Label.astro";
+import Textarea from "@/components/ui/Textarea.astro";
+
+<form class="not-prose grid gap-4">
+  <Label>
+    <Checkbox name="comments" defaultChecked /> 启用评论
+  </Label>
+  <Label>
+    <Switch name="notifications" /> 接收通知
+  </Label>
+  <RadioGroup name="visibility" aria-label="可见范围" defaultValue="public">
+    <Label>
+      <RadioGroupItem value="public" /> 公开
+    </Label>
+    <Label>
+      <RadioGroupItem value="private" /> 私有
+    </Label>
+  </RadioGroup>
+  <div class="grid gap-2">
+    <Label for="demo-description">文章摘要</Label>
+    <Textarea id="demo-description" name="description" placeholder="填写摘要" />
+  </div>
+</form>
+```
+
+### Slider、Progress 与 Toggle
+
+<div class="not-prose grid gap-4">
+  <Slider aria-label="音量" defaultValue={40} class="w-48 max-w-full" />
+  <Progress aria-label="构建进度" value={65} class="w-48 max-w-full" />
+  <div class="flex flex-wrap items-center gap-3">
+    <Toggle aria-label="自动换行" variant="outline">
+      换行
+    </Toggle>
+    <ToggleGroup aria-label="对齐方式" defaultValue="left">
+      <ToggleGroupItem value="left">左对齐</ToggleGroupItem>
+      <ToggleGroupItem value="center">居中</ToggleGroupItem>
+    </ToggleGroup>
+  </div>
+  <ButtonGroup aria-label="查看文章">
+    <Button variant="outline" href="#文章卡片">
+      文章
+    </Button>
+    <Button variant="outline" href="#网页卡片">
+      网页
+    </Button>
+  </ButtonGroup>
+  <KbdGroup>
+    <Kbd>Ctrl</Kbd>
+    <Kbd>K</Kbd>
+  </KbdGroup>
+  <Spinner aria-label="正在构建" />
+</div>
+
+```mdx
+import Slider from "@/components/ui/Slider.astro";
+import Progress from "@/components/ui/Progress.astro";
+import Toggle from "@/components/ui/Toggle.astro";
+import ToggleGroup from "@/components/ui/ToggleGroup.astro";
+import ToggleGroupItem from "@/components/ui/ToggleGroupItem.astro";
+import ButtonGroup from "@/components/ui/ButtonGroup.astro";
+import Button from "@/components/ui/Button.astro";
+import Kbd from "@/components/ui/Kbd.astro";
+import KbdGroup from "@/components/ui/KbdGroup.astro";
+import Spinner from "@/components/ui/Spinner.astro";
+
+<div class="not-prose grid gap-4">
+  <Slider aria-label="音量" defaultValue={40} class="w-48 max-w-full" />
+  <Progress aria-label="构建进度" value={65} class="w-48 max-w-full" />
+  <div class="flex flex-wrap items-center gap-3">
+    <Toggle aria-label="自动换行" variant="outline">
+      换行
+    </Toggle>
+    <ToggleGroup aria-label="对齐方式" defaultValue="left">
+      <ToggleGroupItem value="left">左对齐</ToggleGroupItem>
+      <ToggleGroupItem value="center">居中</ToggleGroupItem>
+    </ToggleGroup>
+  </div>
+  <ButtonGroup aria-label="查看文章">
+    <Button variant="outline" href="#文章卡片">
+      文章
+    </Button>
+    <Button variant="outline" href="#网页卡片">
+      网页
+    </Button>
+  </ButtonGroup>
+  <KbdGroup>
+    <Kbd>Ctrl</Kbd>
+    <Kbd>K</Kbd>
+  </KbdGroup>
+  <Spinner aria-label="正在构建" />
+</div>
+```
+
+### Popover 与 HoverCard
+
+<div class="not-prose flex flex-wrap items-center gap-3">
+  <Popover>
+    <PopoverTrigger>打开选项</PopoverTrigger>
+    <PopoverContent>
+      <p class="mb-2 text-sm font-medium">显示设置</p>
+      <a href="#正文样式" class="text-sm underline">
+        查看正文样式
+      </a>
+    </PopoverContent>
+  </Popover>
+  <HoverCard>
+    <HoverCardTrigger href="#文章卡片">星罗主题</HoverCardTrigger>
+    <HoverCardContent class="flex items-center gap-3">
+      <Avatar>
+        <AvatarFallback>星</AvatarFallback>
+      </Avatar>
+      <p class="text-sm">基于 Astro 的博客主题。</p>
+    </HoverCardContent>
+  </HoverCard>
+</div>
+
+```mdx
+import Popover from "@/components/ui/Popover.astro";
+import PopoverTrigger from "@/components/ui/PopoverTrigger.astro";
+import PopoverContent from "@/components/ui/PopoverContent.astro";
+import HoverCard from "@/components/ui/HoverCard.astro";
+import HoverCardTrigger from "@/components/ui/HoverCardTrigger.astro";
+import HoverCardContent from "@/components/ui/HoverCardContent.astro";
+import Avatar from "@/components/ui/Avatar.astro";
+import AvatarFallback from "@/components/ui/AvatarFallback.astro";
+
+<div class="not-prose flex flex-wrap items-center gap-3">
+  <Popover>
+    <PopoverTrigger>打开选项</PopoverTrigger>
+    <PopoverContent>
+      <p class="mb-2 text-sm font-medium">显示设置</p>
+      <a href="#正文样式" class="text-sm underline">
+        查看正文样式
+      </a>
+    </PopoverContent>
+  </Popover>
+  <HoverCard>
+    <HoverCardTrigger href="#文章卡片">星罗主题</HoverCardTrigger>
+    <HoverCardContent class="flex items-center gap-3">
+      <Avatar>
+        <AvatarFallback>星</AvatarFallback>
+      </Avatar>
+      <p class="text-sm">基于 Astro 的博客主题。</p>
+    </HoverCardContent>
+  </HoverCard>
+</div>
+```
+
+### AlertDialog 与 ContextMenu
+
+<div class="not-prose grid justify-items-start gap-4">
+  <AlertDialog>
+    <AlertDialogTrigger>清除预览</AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>清除预览内容？</AlertDialogTitle>
+        <AlertDialogDescription>这是确认流程示例。</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel autofocus>取消</AlertDialogCancel>
+        <AlertDialogAction variant="destructive">确认</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+  <ContextMenu>
+    <ContextMenuTrigger
+      tabindex="0"
+      class="rounded-md border border-dashed px-4 py-3 text-sm"
+    >
+      右击这里，或按 Shift + F10
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuItem href="#播放器">查看播放器</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</div>
+
+```mdx
+import AlertDialog from "@/components/ui/AlertDialog.astro";
+import AlertDialogTrigger from "@/components/ui/AlertDialogTrigger.astro";
+import AlertDialogContent from "@/components/ui/AlertDialogContent.astro";
+import AlertDialogHeader from "@/components/ui/AlertDialogHeader.astro";
+import AlertDialogTitle from "@/components/ui/AlertDialogTitle.astro";
+import AlertDialogDescription from "@/components/ui/AlertDialogDescription.astro";
+import AlertDialogFooter from "@/components/ui/AlertDialogFooter.astro";
+import AlertDialogCancel from "@/components/ui/AlertDialogCancel.astro";
+import AlertDialogAction from "@/components/ui/AlertDialogAction.astro";
+import ContextMenu from "@/components/ui/ContextMenu.astro";
+import ContextMenuTrigger from "@/components/ui/ContextMenuTrigger.astro";
+import ContextMenuContent from "@/components/ui/ContextMenuContent.astro";
+import ContextMenuItem from "@/components/ui/ContextMenuItem.astro";
+
+<div class="not-prose grid justify-items-start gap-4">
+  <AlertDialog>
+    <AlertDialogTrigger>清除预览</AlertDialogTrigger>
+    <AlertDialogContent>
+      <AlertDialogHeader>
+        <AlertDialogTitle>清除预览内容？</AlertDialogTitle>
+        <AlertDialogDescription>这是确认流程示例。</AlertDialogDescription>
+      </AlertDialogHeader>
+      <AlertDialogFooter>
+        <AlertDialogCancel autofocus>取消</AlertDialogCancel>
+        <AlertDialogAction variant="destructive">确认</AlertDialogAction>
+      </AlertDialogFooter>
+    </AlertDialogContent>
+  </AlertDialog>
+  <ContextMenu>
+    <ContextMenuTrigger
+      tabindex="0"
+      class="rounded-md border border-dashed px-4 py-3 text-sm"
+    >
+      右击这里，或按 Shift + F10
+    </ContextMenuTrigger>
+    <ContextMenuContent>
+      <ContextMenuItem href="#播放器">查看播放器</ContextMenuItem>
+    </ContextMenuContent>
+  </ContextMenu>
+</div>
+```
+
+### Table 数据表格
+
+<div class="not-prose">
+  <Table>
+    <TableCaption>文章发布状态</TableCaption>
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">文章</TableHead>
+        <TableHead scope="col">状态</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell>功能示例</TableCell>
+        <TableCell>已发布</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+</div>
+
+```mdx
+import Table from "@/components/ui/Table.astro";
+import TableCaption from "@/components/ui/TableCaption.astro";
+import TableHeader from "@/components/ui/TableHeader.astro";
+import TableBody from "@/components/ui/TableBody.astro";
+import TableRow from "@/components/ui/TableRow.astro";
+import TableHead from "@/components/ui/TableHead.astro";
+import TableCell from "@/components/ui/TableCell.astro";
+
+<div class="not-prose">
+  <Table>
+    <TableCaption>文章发布状态</TableCaption>
+    <TableHeader>
+      <TableRow>
+        <TableHead scope="col">文章</TableHead>
+        <TableHead scope="col">状态</TableHead>
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      <TableRow>
+        <TableCell>功能示例</TableCell>
+        <TableCell>已发布</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+</div>
+```
+
+### Sheet 侧边面板
+
+<div class="not-prose">
+  <Sheet>
+    <SheetTrigger>打开发布面板</SheetTrigger>
+    <SheetContent>
+      <SheetHeader>
+        <SheetTitle>发布设置</SheetTitle>
+        <SheetDescription>在侧边面板内查看文章设置。</SheetDescription>
+      </SheetHeader>
+      <SheetFooter>
+        <SheetClose>完成</SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</div>
+
+```mdx
+import Sheet from "@/components/ui/Sheet.astro";
+import SheetTrigger from "@/components/ui/SheetTrigger.astro";
+import SheetContent from "@/components/ui/SheetContent.astro";
+import SheetTitle from "@/components/ui/SheetTitle.astro";
+import SheetDescription from "@/components/ui/SheetDescription.astro";
+import SheetHeader from "@/components/ui/SheetHeader.astro";
+import SheetFooter from "@/components/ui/SheetFooter.astro";
+import SheetClose from "@/components/ui/SheetClose.astro";
+
+<div class="not-prose">
+  <Sheet>
+    <SheetTrigger>打开发布面板</SheetTrigger>
+    <SheetContent>
+      <SheetHeader>
+        <SheetTitle>发布设置</SheetTitle>
+        <SheetDescription>在侧边面板内查看文章设置。</SheetDescription>
+      </SheetHeader>
+      <SheetFooter>
+        <SheetClose>完成</SheetClose>
+      </SheetFooter>
+    </SheetContent>
+  </Sheet>
+</div>
+```
+
+### Combobox 可搜索选择器
+
+<div class="not-prose">
+  <Combobox name="framework">
+    <ComboboxInput aria-label="搜索框架" placeholder="搜索框架" />
+    <ComboboxContent>
+      <ComboboxEmpty>没有匹配项</ComboboxEmpty>
+      <ComboboxList>
+        <ComboboxItem value="Astro">Astro</ComboboxItem>
+        <ComboboxItem value="Svelte">Svelte</ComboboxItem>
+        <ComboboxItem value="Vue">Vue</ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</div>
+
+```mdx
+import Combobox from "@/components/ui/Combobox.astro";
+import ComboboxInput from "@/components/ui/ComboboxInput.astro";
+import ComboboxContent from "@/components/ui/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/ComboboxEmpty.astro";
+import ComboboxList from "@/components/ui/ComboboxList.astro";
+import ComboboxItem from "@/components/ui/ComboboxItem.astro";
+
+<div class="not-prose">
+  <Combobox name="framework">
+    <ComboboxInput aria-label="搜索框架" placeholder="搜索框架" />
+    <ComboboxContent>
+      <ComboboxEmpty>没有匹配项</ComboboxEmpty>
+      <ComboboxList>
+        <ComboboxItem value="Astro">Astro</ComboboxItem>
+        <ComboboxItem value="Svelte">Svelte</ComboboxItem>
+        <ComboboxItem value="Vue">Vue</ComboboxItem>
+      </ComboboxList>
+    </ComboboxContent>
+  </Combobox>
+</div>
+```
+
+### ScrollArea 滚动区
+
+<div class="not-prose">
+  <ScrollArea class="h-24 w-56 rounded-md border" aria-label="文档目录">
+    <ul class="space-y-2 p-4 text-sm">
+      <li>配置</li>
+      <li>部署</li>
+      <li>播放器</li>
+      <li>网页卡片</li>
+      <li>数学公式</li>
+    </ul>
+  </ScrollArea>
+</div>
+
+```mdx
+import ScrollArea from "@/components/ui/ScrollArea.astro";
+
+<div class="not-prose">
+  <ScrollArea class="h-24 w-56 rounded-md border" aria-label="文档目录">
+    <ul class="space-y-2 p-4 text-sm">
+      <li>配置</li>
+      <li>部署</li>
+      <li>播放器</li>
+      <li>网页卡片</li>
+      <li>数学公式</li>
+    </ul>
+  </ScrollArea>
 </div>
 ```
 

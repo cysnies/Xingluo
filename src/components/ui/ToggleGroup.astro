@@ -1,0 +1,14 @@
+---
+import { ToggleGroupRoot as Primitive } from "@starwind-ui/astro/toggle-group";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="toggle-group"
+  class={cn("inline-flex w-fit items-center rounded-md gap-1", className)}
+  ><slot /></Primitive
+>

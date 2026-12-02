@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"tr">;
+const { class: className, ...props } = Astro.props;
+---
+
+<tr
+  {...props}
+  data-slot="table-row"
+  class={cn(
+    "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+    className,
+  )}><slot /></tr
+>

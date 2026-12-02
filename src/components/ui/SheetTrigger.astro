@@ -1,0 +1,25 @@
+---
+import { DrawerTrigger as Primitive } from "@starwind-ui/astro/drawer";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+import { buttonVariants, type ButtonSize, type ButtonVariant } from "./button";
+type Props = ComponentProps<typeof Primitive> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+};
+const {
+  class: className,
+  asChild,
+  variant = "outline",
+  size = "default",
+  ...props
+} = Astro.props;
+---
+
+<Primitive
+  {...props}
+  asChild={asChild}
+  data-slot="sheet-trigger"
+  class={cn(!asChild && buttonVariants({ variant, size }), className)}
+  ><slot /></Primitive
+>

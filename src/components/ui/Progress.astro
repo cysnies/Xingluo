@@ -1,0 +1,21 @@
+---
+import {
+  ProgressRoot as Primitive,
+  ProgressTrack,
+  ProgressIndicator,
+} from "@starwind-ui/astro/progress";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive {...props} data-slot="progress" class={cn("w-full", className)}
+  ><ProgressTrack
+    class="relative h-2 w-full overflow-hidden rounded-full bg-primary/20"
+    ><ProgressIndicator
+      data-slot="progress-indicator"
+      class="h-full bg-primary transition-all"
+    /></ProgressTrack
+  ></Primitive
+>

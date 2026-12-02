@@ -1,0 +1,18 @@
+---
+import { MenuSubmenuTrigger as Primitive } from "@starwind-ui/astro/menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="dropdown-menu-sub-trigger"
+  class={cn(
+    "flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent",
+    className,
+  )}
+  ><slot /><span class="ms-auto rtl:rotate-180" aria-hidden="true">›</span
+  ></Primitive
+>

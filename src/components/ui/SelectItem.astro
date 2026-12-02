@@ -1,0 +1,34 @@
+---
+import {
+  SelectItem as Primitive,
+  SelectItemText,
+  SelectItemIndicator,
+} from "@starwind-ui/astro/select";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="select-item"
+  class={cn(
+    "relative flex w-full cursor-default items-center gap-2 rounded-sm py-1.5 pe-8 ps-2 text-sm outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    className,
+  )}
+  ><SelectItemText><slot /></SelectItemText><SelectItemIndicator
+    data-slot="select-item-indicator"
+    class="absolute end-2 inline-flex items-center"
+    ><svg
+      aria-hidden="true"
+      class="size-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="m20 6-11 11-5-5"></path></svg
+    ></SelectItemIndicator
+  ></Primitive
+>

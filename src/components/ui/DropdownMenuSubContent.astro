@@ -1,0 +1,16 @@
+---
+import { MenuPopup as Primitive } from "@starwind-ui/astro/menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="dropdown-menu-sub-content"
+  class={cn(
+    "z-50 min-w-32 rounded-md border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+    className,
+  )}><slot /></Primitive
+>

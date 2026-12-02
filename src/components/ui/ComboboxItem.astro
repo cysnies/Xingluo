@@ -1,0 +1,25 @@
+---
+import {
+  ComboboxItem as Item,
+  ComboboxItemIndicator,
+  ComboboxItemText,
+} from "@starwind-ui/astro/combobox";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Item>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Item
+  {...props}
+  data-slot="combobox-item"
+  class={cn(
+    "relative flex cursor-default items-center rounded-sm py-1.5 ps-2 pe-8 text-sm outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    className,
+  )}
+>
+  <ComboboxItemText><slot /></ComboboxItemText>
+  <ComboboxItemIndicator class="absolute end-2"
+    ><span aria-hidden="true">✓</span></ComboboxItemIndicator
+  >
+</Item>

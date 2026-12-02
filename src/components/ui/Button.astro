@@ -1,8 +1,12 @@
 ---
+import { cn } from "@/lib/utils";
 import type { HTMLAttributes } from "astro/types";
 import { buttonVariants, type ButtonVariant, type ButtonSize } from "./button";
 
-interface Props extends Omit<HTMLAttributes<"a">, "size"> {
+interface Props extends Omit<
+  HTMLAttributes<"a"> & HTMLAttributes<"button">,
+  "size" | "type"
+> {
   /** 按钮样式变体 */
   variant?: ButtonVariant;
   /** 按钮尺寸 */
@@ -11,6 +15,7 @@ interface Props extends Omit<HTMLAttributes<"a">, "size"> {
   class?: string;
   /** 是否禁用（仅 button） */
   disabled?: boolean;
+  type?: "button" | "submit" | "reset";
 }
 
 const {
@@ -19,15 +24,19 @@ const {
   class: className,
   href,
   disabled,
-  type: _type,
+  type = "button",
   ...rest
 } = Astro.props;
 
 const Tag = href ? "a" : "button";
-const computedClass = buttonVariants({ variant, size, className });
+const computedClass = cn(buttonVariants({ variant, size }), className);
 const buttonProps: Record<string, unknown> = href
-  ? { href: disabled ? undefined : href, "aria-disabled": disabled ? "true" : undefined }
-  : { type: "button", disabled };
+  ? {
+      href: disabled ? undefined : href,
+      "aria-disabled": disabled ? "true" : undefined,
+      role: disabled ? "link" : undefined,
+    }
+  : { type, disabled };
 ---
 
 <Tag

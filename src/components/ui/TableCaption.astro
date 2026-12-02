@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"caption">;
+const { class: className, ...props } = Astro.props;
+---
+
+<caption
+  {...props}
+  data-slot="table-caption"
+  class={cn("mt-4 text-sm text-muted-foreground", className)}><slot /></caption
+>

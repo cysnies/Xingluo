@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = HTMLAttributes<"tfoot">;
+const { class: className, ...props } = Astro.props;
+---
+
+<tfoot
+  {...props}
+  data-slot="table-footer"
+  class={cn(
+    "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+    className,
+  )}><slot /></tfoot
+>

@@ -1,0 +1,13 @@
+---
+import { MenuLabel as Primitive } from "@starwind-ui/astro/menu";
+import type { ComponentProps } from "astro/types";
+import { cn } from "@/lib/utils";
+type Props = ComponentProps<typeof Primitive>;
+const { class: className, ...props } = Astro.props;
+---
+
+<Primitive
+  {...props}
+  data-slot="dropdown-menu-label"
+  class={cn("px-2 py-1.5 text-sm font-medium", className)}><slot /></Primitive
+>
