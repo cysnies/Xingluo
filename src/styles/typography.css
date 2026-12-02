@@ -109,7 +109,10 @@
   margin-block: 0.5rem;
 }
 
-.app-prose :where(thead, tbody, tr, th, td) {
+.app-prose
+  :where(thead, tbody, tr, th, td):not(
+    :where([data-slot="table"] *, .not-prose, .not-prose *)
+  ) {
   border-block: 0;
 }
 
@@ -240,7 +243,7 @@
 }
 
 /* 表格外层（rehypeWrapTable）窄屏可横滑 */
-.app-prose :where(.table-wrap, .overflow-x-auto) {
+.app-prose :where(.table-wrap) {
   @apply -mx-1 max-w-full overflow-x-auto;
   -webkit-overflow-scrolling: touch;
 }

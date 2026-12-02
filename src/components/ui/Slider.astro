@@ -14,6 +14,7 @@ const {
   value,
   defaultValue,
   min = 0,
+  orientation = "horizontal",
   ...props
 } = Astro.props;
 const initialValue = value ?? defaultValue ?? min;
@@ -25,18 +26,22 @@ const values = Array.isArray(initialValue) ? initialValue : [initialValue];
   value={value}
   defaultValue={defaultValue ?? min}
   min={min}
+  orientation={orientation}
   data-slot="slider"
   class={cn("data-[disabled]:opacity-50", className)}
 >
   <SliderControl
-    class="relative flex w-full touch-none items-center select-none data-[orientation=vertical]:h-36 data-[orientation=vertical]:w-5 data-[orientation=vertical]:flex-col"
+    data-orientation={orientation}
+    class="relative mx-2 flex h-4 touch-none items-center select-none data-[orientation=vertical]:mx-0 data-[orientation=vertical]:my-2 data-[orientation=vertical]:h-36 data-[orientation=vertical]:w-5 data-[orientation=vertical]:flex-col"
   >
     <SliderTrack
       data-slot="slider-track"
-      class="relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
+      data-orientation={orientation}
+      class="relative grow overflow-hidden rounded-full bg-primary/20 data-[orientation=horizontal]:h-1.5 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-1.5"
     >
       <SliderIndicator
         data-slot="slider-range"
+        data-orientation={orientation}
         class="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
       />
     </SliderTrack>
@@ -47,7 +52,8 @@ const values = Array.isArray(initialValue) ? initialValue : [initialValue];
           aria-label={props["aria-label"]}
           aria-labelledby={props["aria-labelledby"]}
           data-slot="slider-thumb"
-          class="block size-4 shrink-0 rounded-full border border-primary bg-background shadow-sm outline-none hover:ring-4 hover:ring-ring/50 focus-visible:ring-4 focus-visible:ring-ring/50"
+          data-orientation={orientation}
+          class="absolute block size-4 rounded-full border border-primary bg-background shadow-sm outline-none hover:ring-4 hover:ring-ring/50 focus-visible:ring-4 focus-visible:ring-ring/50 data-[orientation=horizontal]:-ms-2 data-[orientation=vertical]:translate-y-1/2"
         />
       ))
     }

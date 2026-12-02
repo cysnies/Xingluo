@@ -26,9 +26,17 @@ const axes =
 >
   <ScrollAreaViewport
     data-slot="scroll-area-viewport"
-    class="size-full rounded-[inherit] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    class={cn(
+      "size-full rounded-[inherit] scrollbar-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+      orientation === "vertical" ? "overflow-x-hidden!" : "overflow-x-auto!",
+      orientation === "horizontal" ? "overflow-y-hidden!" : "overflow-y-auto!",
+    )}
   >
-    <ScrollAreaContent><slot /></ScrollAreaContent>
+    <ScrollAreaContent
+      class={orientation !== "vertical" ? "min-w-full w-max" : undefined}
+    >
+      <slot />
+    </ScrollAreaContent>
   </ScrollAreaViewport>
   {
     axes.map((axis) => (
@@ -49,5 +57,9 @@ const axes =
       </ScrollAreaScrollbar>
     ))
   }
-  <ScrollAreaCorner />
+  {
+    orientation === "both" && (
+      <ScrollAreaCorner class="absolute end-0 bottom-0" />
+    )
+  }
 </ScrollAreaRoot>

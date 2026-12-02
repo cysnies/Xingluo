@@ -88,6 +88,7 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: 100%;
     font-feature-settings:
       "rlig" 1,
@@ -135,6 +136,15 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* 弹层锁定视口滚动，避免 body 成为吸顶页眉和目录的滚动容器。 */
+html:has(> body[data-sw-scroll-locked]) {
+  overflow-y: hidden;
+}
+
+body[data-sw-scroll-locked] {
+  overflow: visible !important;
 }
 
 /**
