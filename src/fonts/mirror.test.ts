@@ -13,7 +13,7 @@ vi.mock("@/config", () => ({
   },
 }));
 
-import { maybeMirrorCssUrl, rewriteJsdelivrNpmToNpmmirror } from "./resolve";
+import { maybeMirrorCssUrl } from "./resolve";
 
 describe("font CDN mirrors", () => {
   it("rewrites Google Fonts CSS to fonts.googleapis.cn", () => {
@@ -24,13 +24,12 @@ describe("font CDN mirrors", () => {
     );
   });
 
-  it("rewrites jsDelivr npm webfont to npmmirror", () => {
+  it("rewrites a jsDelivr npm webfont to JSDMirror with the same version and path", () => {
     const src =
       "https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/style.css";
-    expect(rewriteJsdelivrNpmToNpmmirror(src)).toBe(
-      "https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/style.css",
+    expect(maybeMirrorCssUrl(src)).toBe(
+      "https://cdn.jsdmirror.com/npm/lxgw-wenkai-lite-webfont@1.7.0/style.css",
     );
-    expect(maybeMirrorCssUrl(src)).toContain("registry.npmmirror.com");
   });
 
   it("leaves local paths untouched", () => {

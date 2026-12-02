@@ -171,7 +171,7 @@ export interface PlayersConfig {
  * 默认建议 enabled:true，便于中国大陆访问。
  */
 export interface GoogleFontsMirrorConfig {
-  /** 是否启用镜像（Google Fonts + jsDelivr→npmmirror） */
+  /** 是否启用镜像（Google Fonts + jsDelivr→JSDMirror） */
   enabled: boolean;
   /**
    * Google Fonts CSS 镜像根，默认 https://fonts.googleapis.cn
@@ -179,7 +179,7 @@ export interface GoogleFontsMirrorConfig {
    */
   url: string;
   /**
-   * 是否把 cdn.jsdelivr.net/npm 字体包改写到 npmmirror
+   * 是否把 cdn.jsdelivr.net/npm 字体包改写到 JSDMirror
    * 默认与 enabled 相同（true 时改写）
    */
   npmMirror?: boolean;

@@ -48,7 +48,7 @@ Built-in ids include `system`, `lxgw-wenkai`, `lxgw-wenkai-lite`, `lxgw-wenkai-s
 By default `features.googleFontsMirror.enabled` is **true** (`src/config.ts`):
 
 - Google Fonts CSS → `https://fonts.googleapis.cn` (files on `gstatic.cn`)
-- jsDelivr npm webfonts (e.g. LXGW) → `https://registry.npmmirror.com`
-- KaTeX font files → `https://registry.npmmirror.com`, using the installed KaTeX version
+- jsDelivr npm webfonts (e.g. LXGW) → `https://cdn.jsdmirror.com/npm/`
+- KaTeX font files → `https://cdn.jsdmirror.com/npm/`, using the installed KaTeX version
 
 Set `enabled: false` to use Google Fonts and jsDelivr directly. The KaTeX font mirror is independent of this setting. See `docs/zh-cn/fonts.md` for details.

@@ -66,7 +66,7 @@ export const BUILTIN_FONTS: FontDefinition[] = [
     cssUrl: "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css",
     monoStack: '"LXGW WenKai Mono", ui-monospace, monospace',
     license: "OFL-1.1",
-    note: "楷体风格；CDN 分包；默认经 npmmirror 镜像（见 googleFontsMirror）",
+    note: "楷体风格；CDN 分包；默认经 JSDMirror（见 googleFontsMirror）",
   },
   {
     id: "lxgw-wenkai-lite",

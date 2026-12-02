@@ -8,6 +8,7 @@ import {
   type FontDefinition,
 } from "./catalog";
 import config from "@/config";
+import { NPM_FONT_MIRROR } from "./npmMirror";
 
 /** 合并内置目录与用户自定义字体（同 id 时用户覆盖） */
 export function getFontCatalog(): FontDefinition[] {
@@ -35,7 +36,7 @@ const DEFAULT_GF_MIRROR = "https://fonts.googleapis.cn";
 /**
  * 将字体 stylesheet URL 改写到镜像（若启用 googleFontsMirror）
  * - fonts.googleapis.com → 配置的镜像根（默认 fonts.googleapis.cn）
- * - cdn.jsdelivr.net/npm/pkg@version/path → registry.npmmirror.com/pkg/version/files/path
+ * - cdn.jsdelivr.net/npm/ → cdn.jsdmirror.com/npm/
  *
  * 仅改写已知公共 CDN 前缀，不接受任意用户主机名（降低开放重定向风险）。
  */
@@ -53,24 +54,9 @@ export function maybeMirrorCssUrl(cssUrl: string): string {
     }
   }
 
-  const npmMirror = mirror.npmMirror !== false;
-  if (npmMirror) {
-    out = rewriteJsdelivrNpmToNpmmirror(out);
+  if (mirror.npmMirror !== false) {
+    out = out.replace(/^https:\/\/cdn\.jsdelivr\.net\/npm\//i, NPM_FONT_MIRROR);
   }
 
   return out;
-}
-
-/**
- * jsDelivr npm 字体包 → npmmirror 文件服务
- * 例：https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.7.0/style.css
- *   → https://registry.npmmirror.com/lxgw-wenkai-lite-webfont/1.7.0/files/style.css
- */
-export function rewriteJsdelivrNpmToNpmmirror(cssUrl: string): string {
-  const m = cssUrl.match(
-    /^https:\/\/cdn\.jsdelivr\.net\/npm\/([^@\/]+)@([^\/]+)\/(.+)$/i,
-  );
-  if (!m) return cssUrl;
-  const [, pkg, ver, path] = m;
-  return `https://registry.npmmirror.com/${pkg}/${ver}/files/${path}`;
 }

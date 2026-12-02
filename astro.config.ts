@@ -26,6 +26,7 @@ import { rehypeWrapTable } from "./src/utils/rehypeWrapTable";
 import { remarkPlayers } from "./src/utils/remarkPlayers";
 import { remarkWebCards } from "./src/utils/remarkWebCards";
 import { googleFontsMirrorProvider } from "./src/utils/googleFontsMirrorProvider";
+import { NPM_FONT_MIRROR } from "./src/fonts/npmMirror";
 import config from "./xingluo.config";
 import { optionalDepsPlugin } from "./src/vite/optionalDepsPlugin";
 
@@ -194,7 +195,7 @@ export default defineConfig({
         enforce: "pre",
         transform(css, id) {
           if (!id.endsWith("/katex/dist/katex.min.css")) return;
-          const fonts = `https://registry.npmmirror.com/katex/${katexVersion}/files/dist/fonts/`;
+          const fonts = `${NPM_FONT_MIRROR}katex@${katexVersion}/dist/fonts/`;
           return css.replaceAll("url(fonts/", `url(${fonts}`);
         },
       },
