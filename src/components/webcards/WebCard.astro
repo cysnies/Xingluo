@@ -21,13 +21,7 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale).webcard;
 const wc = config.features.webCards;
 
-const data =
-  preset ??
-  (await resolveWebCard(url, {
-    enabled: wc?.enabled !== false,
-    timeoutMs: wc?.timeoutMs ?? 8000,
-    cache: wc?.cache !== false,
-  }));
+const data = preset ?? (await resolveWebCard(url, wc));
 
 function platformLabel(): string {
   switch (data.platform) {

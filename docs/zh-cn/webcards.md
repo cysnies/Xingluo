@@ -28,15 +28,17 @@ import { WebCard } from "@/components/mdx";
 | ------------ | -------------------------- | ---------------------------------------------------- |
 | 通用         | 任意 URL                   | Open Graph / `<title>` / favicon                     |
 | GitHub       | 仓库、用户、PR、Issue      | `api.github.com`（可选 `GITHUB_TOKEN` / `GH_TOKEN`） |
-| Bilibili     | 视频、用户、专栏；动态     | 公开 API；动态等多走 OG 降级                         |
-| 知乎         | 用户、回答、专栏           | 以 OG 为主（反爬严格，易降级）                       |
+| Bilibili     | 视频、用户、专栏、动态     | 公开视频与用户名片接口、专栏接口或网页元数据         |
+| 知乎         | 用户、回答、专栏           | 公开网页元数据                                       |
 | X（Twitter） | 推文                       | fxtwitter → publish.twitter.com oEmbed → OG          |
 | Hugging Face | 模型；顺带 dataset / space | `huggingface.co/api/...`                             |
 | arXiv        | 论文摘要、PDF、HTML 链接   | 摘要页的论文标题、作者与摘要                         |
 
 例如，独占一行的 `https://arxiv.org/pdf/1706.03762` 会生成论文卡片，点击仍打开 PDF。抓取使用对应的摘要页，并保留链接中的论文版本号。
 
-失败或超时 → **通用静态卡片**（至少保留 URL / 标题 / 站点），构建不中断。
+哔哩哔哩和知乎有时会返回登录或验证页面，甚至返回 HTTP 200。星罗会丢弃这类页面的元数据，保留原链接、平台和类型。可以用 `fallbackMetadata` 为这种情况补充标题和摘要。
+
+哔哩哔哩的用户名片接口支持匿名请求，但仍可能限流。接口及字段可参考开源客户端的实现。知乎官方问题回答接口需要平台授权，RSSHub 的知乎回答路由依赖会话。星罗默认使用无需登录的公开数据源。[哔哩哔哩开放平台](https://openhome.bilibili.com/doc) · [BiliBili-API](https://github.com/abcLiyew/BiliBili-API) · [知乎官方文档](https://developer.zhihu.com/docs?key=question_answers) · [RSSHub](https://github.com/DIYgod/RSSHub/blob/master/lib/routes/zhihu/answers.ts)
 
 ## 配置
 
@@ -48,9 +50,17 @@ features: {
     enabled: true,   // false 关闭 remark 转换
     timeoutMs: 8000,
     cache: true,     // .cache/webcards/
+    fallbackMetadata: {
+      "https://space.bilibili.com/208259": {
+        title: "陈睿的哔哩哔哩主页",
+        // description: "可选摘要",
+      },
+    },
   },
 }
 ```
+
+备用信息只在未取得可用的预览时应用，Markdown 裸链和 MDX 组件共用此配置。哔哩哔哩和知乎的降级结果只在单次构建内缓存，后续构建会重新尝试。
 
 ## i18n
 

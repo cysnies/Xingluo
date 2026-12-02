@@ -2,7 +2,7 @@ import { cacheGet, cacheSet } from "./cache";
 import { detectPlatform } from "./detect";
 import { fetchArxiv } from "./adapters/arxiv";
 import { fetchBilibili } from "./adapters/bilibili";
-import { fetchGeneric } from "./adapters/generic";
+import { fetchGeneric, isPlatformChallengeTitle } from "./adapters/generic";
 import { fetchGitHub } from "./adapters/github";
 import { fetchHuggingFace } from "./adapters/huggingface";
 import { fetchTwitter } from "./adapters/twitter";
@@ -15,6 +15,21 @@ const DEFAULTS: WebCardsConfig = {
   timeoutMs: 8000,
   cache: true,
 };
+
+function withFallbackMetadata(
+  data: WebCardData,
+  metadata: WebCardsConfig["fallbackMetadata"],
+  rawUrl: string,
+): WebCardData {
+  if (!data.degraded || !metadata) return data;
+  const fallback = metadata[rawUrl] ?? metadata[data.url];
+  if (!fallback?.title?.trim()) return data;
+  return {
+    ...data,
+    title: fallback.title.trim(),
+    description: fallback.description?.trim() || undefined,
+  };
+}
 
 /** 构建期解析 URL → 统一卡片数据（含缓存与降级） */
 export async function resolveWebCard(
@@ -33,8 +48,22 @@ export async function resolveWebCard(
     };
   }
   const match = detectPlatform(url);
-  const cached = cacheGet(url, cfg.cache);
-  if (cached && cached.platform === match?.platform) return cached;
+  const retryDegraded =
+    match?.platform === "bilibili" || match?.platform === "zhihu";
+  const cached = cacheGet(url, cfg.cache, retryDegraded);
+  if (
+    cached &&
+    cached.platform === match?.platform &&
+    cached.kind === match.kind &&
+    !(
+      retryDegraded &&
+      !cached.description &&
+      cached.title === cached.siteName
+    ) &&
+    !isPlatformChallengeTitle(cached.platform, cached.title)
+  ) {
+    return withFallbackMetadata(cached, cfg.fallbackMetadata, url);
+  }
   if (!match) {
     const degraded: WebCardData = {
       url,
@@ -81,6 +110,6 @@ export async function resolveWebCard(
     }));
   }
 
-  cacheSet(url, data, cfg.cache);
-  return data;
+  cacheSet(url, data, cfg.cache && !(retryDegraded && data.degraded));
+  return withFallbackMetadata(data, cfg.fallbackMetadata, url);
 }

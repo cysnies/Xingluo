@@ -3,6 +3,9 @@
  * 提供配置项的完整类型与默认值合并工具
  */
 
+import type { WebCardsConfig } from "../webcards/types";
+export type { WebCardsConfig } from "../webcards/types";
+
 /** 站点级配置 */
 export interface SiteConfig {
   /** 站点 URL（用于生成绝对链接、RSS、sitemap） */
@@ -251,16 +254,6 @@ export interface AnimationsConfig {
   adjacentPostGlow: boolean;
   /** 搜索页面结果渐入动画 */
   searchResultAnim: boolean;
-}
-
-/** 网页卡片（构建期抓取，纯静态产物） */
-export interface WebCardsConfig {
-  /** 是否启用 remark 裸链转卡片，默认 true */
-  enabled: boolean;
-  /** 单次请求超时毫秒，默认 8000 */
-  timeoutMs: number;
-  /** 是否写入 .cache/webcards，默认 true */
-  cache: boolean;
 }
 
 /** 功能开关配置 */

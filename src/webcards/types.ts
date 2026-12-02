@@ -69,4 +69,6 @@ export interface WebCardsConfig {
   timeoutMs: number;
   /** 是否启用磁盘缓存，默认 true */
   cache: boolean;
+  /** 按链接补充无法抓取的卡片标题与摘要 */
+  fallbackMetadata?: Record<string, Pick<WebCardData, "title" | "description">>;
 }

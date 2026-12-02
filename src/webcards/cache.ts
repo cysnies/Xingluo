@@ -26,7 +26,11 @@ export function isDiskCacheEnabled(enabled: boolean): boolean {
   return true;
 }
 
-export function cacheGet(url: string, enabled: boolean): WebCardData | null {
+export function cacheGet(
+  url: string,
+  enabled: boolean,
+  skipDegradedOnDisk = false,
+): WebCardData | null {
   const hit = MEM.get(url);
   if (hit) return hit;
   if (!isDiskCacheEnabled(enabled)) return null;
@@ -34,6 +38,7 @@ export function cacheGet(url: string, enabled: boolean): WebCardData | null {
     const path = join(CACHE_DIR, `${keyOf(url)}.json`);
     if (!existsSync(path)) return null;
     const data = JSON.parse(readFileSync(path, "utf8")) as WebCardData;
+    if (skipDegradedOnDisk && data.degraded) return null;
     MEM.set(url, data);
     return data;
   } catch {

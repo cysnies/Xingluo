@@ -32,6 +32,7 @@ export interface RemarkWebCardsOptions {
   enabled?: boolean;
   timeoutMs?: number;
   cache?: boolean;
+  fallbackMetadata?: WebCardsConfig["fallbackMetadata"];
   locale?: string;
   labels?: WebCardLabels;
 }
@@ -136,6 +137,7 @@ export function remarkWebCards(
     enabled: options.enabled !== false,
     timeoutMs: options.timeoutMs ?? 8000,
     cache: options.cache !== false,
+    fallbackMetadata: options.fallbackMetadata,
   };
 
   return async (tree: MdastNode, file: { path?: string }): Promise<void> => {

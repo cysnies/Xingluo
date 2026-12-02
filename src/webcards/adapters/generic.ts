@@ -53,6 +53,25 @@ function titleFrom(html: string): string | undefined {
   return m?.[1] ? decodeHtml(m[1].trim()) : undefined;
 }
 
+/** 两个平台可能用 HTTP 200 返回验证页，标题本身不能当作元数据。 */
+export function isPlatformChallengeTitle(
+  platform: PlatformMatch["platform"],
+  title: string,
+): boolean {
+  const normalized = title.trim();
+  if (platform === "bilibili") {
+    return /^(?:(?:安全验证|验证码)(?:\s*[_|\-]\s*(?:哔哩哔哩|bilibili))?|出错啦[!！]?\s*-\s*bilibili\.com|什么都没找到)$/i.test(
+      normalized,
+    );
+  }
+  if (platform === "zhihu") {
+    return /^(?:知乎\s*[-–—|]?\s*(?:安全验证|验证码|登录)|(?:安全验证|验证码)(?:\s*[-–—|]\s*知乎)?)$/.test(
+      normalized,
+    );
+  }
+  return false;
+}
+
 /** 通用 OG / 元数据抓取 */
 export async function fetchGeneric(
   match: PlatformMatch,
@@ -65,18 +84,29 @@ export async function fetchGeneric(
   } catch {
     /* keep */
   }
-  if (!html) {
+  const pageTitle = html ? titleFrom(html) : undefined;
+  const ogTitle = html ? meta(html, "og:title", "twitter:title") : undefined;
+  const isChallenge =
+    html &&
+    (isPlatformChallengeTitle(match.platform, pageTitle ?? "") ||
+      isPlatformChallengeTitle(match.platform, ogTitle ?? "") ||
+      (match.platform === "bilibili" &&
+        /\/bfs\/static\/jinkela\/risk-captcha\//i.test(html)) ||
+      (match.platform === "zhihu" &&
+        /<meta\b[^>]*\b(?:name|id)=["']zh-zse-ck["']|<script\b[^>]*"appName"\s*:\s*"zse_ck"/i.test(
+          html,
+        )));
+  if (!html || isChallenge) {
     return {
       url: match.url,
-      platform: match.platform === "generic" ? "generic" : match.platform,
-      kind: match.kind === "page" ? "page" : match.kind,
+      platform: match.platform,
+      kind: match.kind,
       title: host,
       siteName: host,
       degraded: true,
     };
   }
-  const title =
-    meta(html, "og:title", "twitter:title") || titleFrom(html) || host;
+  const title = ogTitle || pageTitle || host;
   const description =
     meta(html, "og:description", "twitter:description", "description") ||
     undefined;
@@ -93,12 +123,13 @@ export async function fetchGeneric(
   }
   return {
     url: match.url,
-    platform: match.platform === "generic" ? "generic" : match.platform,
+    platform: match.platform,
     kind: match.kind,
     title,
     description,
     siteName,
     image: imageAbs,
     favicon: faviconFrom(html, match.url),
+    degraded: !ogTitle && !pageTitle,
   };
 }

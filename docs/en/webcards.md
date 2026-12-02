@@ -22,16 +22,16 @@ import { WebCard } from "@/components/mdx";
 
 ## Platforms
 
-| Platform     | Kinds                         | Build-time source                                       |
-| ------------ | ----------------------------- | ------------------------------------------------------- |
-| Generic      | any URL                       | Open Graph / `<title>` / favicon                        |
-| GitHub       | repo, user, PR, Issue         | `api.github.com` (optional `GITHUB_TOKEN` / `GH_TOKEN`) |
-| Bilibili     | video, user, column; dynamics | public API; dynamics often OG-degrade                   |
-| Zhihu        | user, answer, column          | mostly OG (anti-bot; often degraded)                    |
-| X (Twitter)  | posts                         | fxtwitter → publish.twitter.com oEmbed → OG             |
-| Hugging Face | model; dataset / space        | `huggingface.co/api/...`                                |
+| Platform     | Kinds                         | Build-time source                                        |
+| ------------ | ----------------------------- | -------------------------------------------------------- |
+| Generic      | any URL                       | Open Graph / `<title>` / favicon                         |
+| GitHub       | repo, user, PR, Issue         | `api.github.com` (optional `GITHUB_TOKEN` / `GH_TOKEN`)  |
+| Bilibili     | video, user, column, dynamics | public video, profile card, column APIs or page metadata |
+| Zhihu        | user, answer, column          | public page metadata                                     |
+| X (Twitter)  | posts                         | fxtwitter → publish.twitter.com oEmbed → OG              |
+| Hugging Face | model; dataset / space        | `huggingface.co/api/...`                                 |
 
-Failure or timeout → **generic static card** (URL / title / site kept). Build continues.
+Bilibili and Zhihu sometimes return verification pages with HTTP 200. Xingluo drops their metadata and keeps a clickable card with the original URL, platform, and type. You can provide a fallback title and optional description for either Markdown or MDX.
 
 ## Config
 
@@ -43,6 +43,11 @@ features: {
     enabled: true,   // false disables remark transform
     timeoutMs: 8000,
     cache: true,     // .cache/webcards/
+    fallbackMetadata: {
+      "https://space.bilibili.com/208259": {
+        title: "Chen Rui on Bilibili",
+      },
+    },
   },
 }
 ```

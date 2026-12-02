@@ -22,8 +22,7 @@ export async function fetchZhihu(
     ...og,
     platform: "zhihu",
     kind: match.kind,
-    siteName: og.siteName || site,
+    siteName: og.degraded ? site : og.siteName || site,
     favicon: og.favicon || "https://static.zhihu.com/heifetz/favicon.ico",
-    degraded: og.degraded || !og.description,
   };
 }

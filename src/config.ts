@@ -224,6 +224,7 @@ function resolveConfig(partial: PartialXingluoConfig): XingluoConfig {
           defaultFeatures.webCards.timeoutMs,
         cache:
           partial.features?.webCards?.cache ?? defaultFeatures.webCards.cache,
+        fallbackMetadata: partial.features?.webCards?.fallbackMetadata,
       },
     },
     fonts: {

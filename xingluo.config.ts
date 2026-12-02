@@ -97,6 +97,25 @@ export default defineXingluoConfig({
     mdx: true,
     // Markdown / MDX 公式构建期渲染，也可设为 "mathjax" 或 false
     math: "katex",
+    webCards: {
+      enabled: true,
+      timeoutMs: 8000,
+      cache: true,
+      fallbackMetadata: {
+        "https://space.bilibili.com/208259": { title: "陈睿的哔哩哔哩主页" },
+        "https://www.bilibili.com/opus/447831987941662339": {
+          title: "哔哩哔哩动态 447831987941662339",
+        },
+        "https://www.bilibili.com/read/cv28798524": {
+          title: "哔哩哔哩专栏 cv28798524",
+        },
+        "https://www.zhihu.com/people/zhihu": { title: "知乎的个人主页" },
+        "https://zhuanlan.zhihu.com/p/21496568": { title: "知乎专栏 21496568" },
+        "https://www.zhihu.com/question/439768601/answer/1683913941": {
+          title: "知乎回答 1683913941",
+        },
+      },
+    },
     // 评论系统配置：三选一或关闭。provider 为某值时需提供对应子配置。
     comments: {
       // 评论系统提供者："giscus" | "twikoo" | "waline" | false（关闭）

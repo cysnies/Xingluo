@@ -142,6 +142,7 @@ if (webCardsCfg?.enabled !== false) {
       enabled: true,
       timeoutMs: webCardsCfg?.timeoutMs ?? 8000,
       cache: webCardsCfg?.cache !== false,
+      fallbackMetadata: webCardsCfg?.fallbackMetadata,
     },
   ]);
 }
