@@ -31,6 +31,40 @@ describe.skipIf(!hasDist)("dist smoke", () => {
     expect(html).toMatch(/aria-pressed=/);
   });
 
+  it.each([
+    ["doc-feature-examples", "DialogContent", "id"],
+    ["doc-content", "APlayer", "audio"],
+  ])("highlights MDX fences on %s", (slug, component, attribute) => {
+    const html = readFileSync(
+      resolve(dist, "posts", slug, "index.html"),
+      "utf8",
+    );
+    const fence = [
+      ...html.matchAll(/<pre\b[^>]*data-language="mdx"[^>]*>[\s\S]*?<\/pre>/g),
+    ]
+      .map(([block]) => block)
+      .find((block) => block.includes(component));
+    expect(fence).toBeDefined();
+
+    const tokenStyle = (token: string, prefix = "") =>
+      fence?.match(
+        new RegExp(`${prefix}<span style="([^"]*)">\\s*${token}</span>`),
+      )?.[1];
+    const styles = [
+      tokenStyle("import"),
+      tokenStyle(component, "(?:&lt;|&#x3C;)</span>"),
+      tokenStyle(attribute),
+    ];
+    for (const theme of ["light", "dark"]) {
+      const colors = styles.map(
+        (style) =>
+          style?.match(new RegExp(`--shiki-${theme}:(#[\\da-f]+)`, "i"))?.[1],
+      );
+      expect(colors.every(Boolean)).toBe(true);
+      expect(new Set(colors).size).toBeGreaterThan(1);
+    }
+  });
+
   it("shared CSS exposes uiStyle shadow tokens used by utilities", () => {
     const files = readdirSync(resolve(dist, "_astro")).filter(
       (f) => f.startsWith("Footer") && f.endsWith(".css"),

@@ -24,6 +24,7 @@ import {
   transformerNotationWordHighlight,
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
+import { codeGrammars } from "./src/utils/transformers/codeGrammars";
 import { transformerFenceHighlights } from "./src/utils/transformers/fenceHighlights";
 import { rehypeWrapTable } from "./src/utils/rehypeWrapTable";
 import { remarkPlayers } from "./src/utils/remarkPlayers";
@@ -176,6 +177,7 @@ export default defineConfig({
       rehypePlugins,
     }),
     shikiConfig: {
+      langs: codeGrammars,
       themes: { light: "min-light", dark: "night-owl" },
       defaultColor: false,
       wrap: false,
