@@ -123,6 +123,11 @@ import { APlayer, DPlayer } from "@/components/mdx";
 
 ## 📚 文档
 
+内置功能示例提供可试用的音视频播放器、网页卡片和公式。每个效果下方都有可复制的代码。
+
+- [Markdown 示例](https://xingluo.tcea.top/posts/doc-feature-examples-markdown/) · [源码](./src/content/posts/doc-feature-examples-markdown.md)
+- [MDX 示例](https://xingluo.tcea.top/posts/doc-feature-examples/) · [源码](./src/content/posts/doc-feature-examples.mdx)。另含选项卡、对话框和站内文章卡片。
+
 完整项目文档位于 [`docs/`](./docs/) 目录，支持多语言版本：
 
 | 语言      | 文档入口                              |

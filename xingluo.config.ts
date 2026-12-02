@@ -117,13 +117,13 @@ export default defineXingluoConfig({
       // waline 示例：
       // waline: { serverURL: "https://waline.example.com", lang: "zh-CN" },
     },
-    // 媒体播放器开关：在 md 中通过 ```aplayer / ```dplayer 围栏创建，
+    // 演示站为内置功能示例开启播放器。在 md 中通过 ```aplayer / ```dplayer 围栏创建，
     // 在 mdx 中通过 import { APlayer, DPlayer } from "@/components/mdx" 使用。
     players: {
       // 是否启用 APlayer 音乐播放器
-      aplayer: false,
+      aplayer: true,
       // 是否启用 DPlayer 视频播放器
-      dplayer: false,
+      dplayer: true,
     },
     // 字体 CDN 镜像：默认已在 src/config.ts 开启（大陆友好）
     // - Google Fonts → https://fonts.googleapis.cn（配套 gstatic.cn）

@@ -1,0 +1,376 @@
+---
+title: 星罗内置功能示例（MDX）
+description: 试播音频和视频、切换选项卡、打开对话框，并查看文章卡片、全部网页卡片和公式的原始写法。
+pubDatetime: 2026-12-02T15:30:00+08:00
+category: 文档
+tags:
+  - 文档
+  - 星罗
+locale: zh-cn
+---
+
+import { getEntry } from "astro:content";
+import { APlayer, DPlayer, WebCard } from "@/components/mdx";
+import PostCard from "@/components/PostCard.astro";
+import Button from "@/components/ui/Button.astro";
+import Dialog from "@/components/ui/Dialog.astro";
+import Tabs from "@/components/ui/Tabs.astro";
+
+export const examplePost = await getEntry("posts", "welcome-to-xingluo");
+
+这是一篇可交互的 `.mdx` 文章。每个示例下方都有对应源码。把导入语句放在文章开头的 frontmatter 之后，再把组件放到正文中。普通 Markdown 的写法见 [Markdown 版](../doc-feature-examples-markdown/)。
+
+## 播放器
+
+把用到的功能合并到 `xingluo.config.ts` 的 `features` 中。两个播放器可以分别启用。
+
+```ts
+features: {
+  mdx: true,
+  players: { aplayer: true, dplayer: true },
+  webCards: { enabled: true },
+  math: "katex",
+},
+```
+
+### APlayer 音频与同步歌词
+
+录音来自 Wikimedia Commons，由 CommandSpry 演唱，采用 CC BY-SA 3.0。示例用 `lrcType` 的值 `1` 读取内嵌 LRC 歌词。播放后可在进度条拖动定位。[录音与许可](<https://commons.wikimedia.org/wiki/File:Twinkle_twinkle_little_star_(vocal).ogg>)
+
+<APlayer
+  audio={{
+    name: "Twinkle, Twinkle, Little Star",
+    artist: "CommandSpry",
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/25/Twinkle_twinkle_little_star_%28vocal%29.ogg",
+    lrc: "[00:00.00]♪\n[00:04.40]Twinkle, twinkle, little star,\n[00:07.40]How I wonder what you are!\n[00:10.00]Up above the world so high,\n[00:13.00]Like a diamond in the sky.\n[00:16.70]Twinkle, twinkle, little star,\n[00:20.00]How I wonder what you are!",
+  }}
+  lrcType={1}
+  loop="none"
+  volume={0.4}
+/>
+
+```mdx
+import { APlayer } from "@/components/mdx";
+
+<APlayer
+  audio={{
+    name: "Twinkle, Twinkle, Little Star",
+    artist: "CommandSpry",
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/25/Twinkle_twinkle_little_star_%28vocal%29.ogg",
+    lrc: "[00:00.00]♪\n[00:04.40]Twinkle, twinkle, little star,\n[00:07.40]How I wonder what you are!\n[00:10.00]Up above the world so high,\n[00:13.00]Like a diamond in the sky.\n[00:16.70]Twinkle, twinkle, little star,\n[00:20.00]How I wonder what you are!",
+  }}
+  lrcType={1}
+  loop="none"
+  volume={0.4}
+/>
+```
+
+### DPlayer 视频与字幕
+
+视频及英文 WebVTT 字幕来自 MDN 的共享素材。播放后可通过播放器的字幕按钮切换显示。[视频和字幕出处](https://github.com/mdn/shared-assets)
+
+<DPlayer
+  video={{ url: "https://mdn.github.io/shared-assets/videos/friday.mp4" }}
+  subtitle={{
+    url: "https://mdn.github.io/shared-assets/misc/friday.vtt",
+    type: "webvtt",
+  }}
+  preload="metadata"
+  hotkey={false}
+/>
+
+```mdx
+import { DPlayer } from "@/components/mdx";
+
+<DPlayer
+  video={{ url: "https://mdn.github.io/shared-assets/videos/friday.mp4" }}
+  subtitle={{
+    url: "https://mdn.github.io/shared-assets/misc/friday.vtt",
+    type: "webvtt",
+  }}
+  preload="metadata"
+  hotkey={false}
+/>
+```
+
+## 交互组件
+
+### Tabs 选项卡
+
+点击选项卡切换内容。按钮的 `data-tab-trigger` 与面板的 `data-tab-panel` 使用相同的值。
+
+<Tabs defaultValue="markdown" class="not-prose">
+  <div role="tablist" aria-label="文章格式" class="flex gap-2">
+    <button
+      type="button"
+      role="tab"
+      data-tab-trigger="markdown"
+      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
+    >
+      Markdown
+    </button>
+    <button
+      type="button"
+      role="tab"
+      data-tab-trigger="mdx"
+      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
+    >
+      MDX
+    </button>
+  </div>
+  <div role="tabpanel" data-tab-panel="markdown" class="rounded-md border p-3">
+    用 Markdown 写正文、插图和公式。
+  </div>
+  <div
+    role="tabpanel"
+    data-tab-panel="mdx"
+    class="rounded-md border p-3"
+    hidden
+  >
+    用 MDX 在正文中直接引入组件。
+  </div>
+</Tabs>
+
+```mdx
+import Tabs from "@/components/ui/Tabs.astro";
+
+<Tabs defaultValue="markdown" class="not-prose">
+  <div role="tablist" aria-label="文章格式" class="flex gap-2">
+    <button
+      type="button"
+      role="tab"
+      data-tab-trigger="markdown"
+      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
+    >
+      Markdown
+    </button>
+    <button
+      type="button"
+      role="tab"
+      data-tab-trigger="mdx"
+      class="rounded-md border px-3 py-1 data-[state=active]:bg-accent"
+    >
+      MDX
+    </button>
+  </div>
+  <div role="tabpanel" data-tab-panel="markdown" class="rounded-md border p-3">
+    用 Markdown 写正文、插图和公式。
+  </div>
+  <div
+    role="tabpanel"
+    data-tab-panel="mdx"
+    class="rounded-md border p-3"
+    hidden
+  >
+    用 MDX 在正文中直接引入组件。
+  </div>
+</Tabs>
+```
+
+### Dialog 对话框
+
+按钮的 `data-dialog-open` 与对话框的 `id` 对应。打开后可按 Esc 关闭。
+
+<div class="not-prose">
+  <Button type="button" data-dialog-open="feature-demo-dialog">
+    打开对话框
+  </Button>
+  <Dialog id="feature-demo-dialog" title="预览说明" aria-label="预览说明">
+    <p>对话框适合放一段补充说明，关闭后可以继续阅读。</p>
+  </Dialog>
+</div>
+
+```mdx
+import Button from "@/components/ui/Button.astro";
+import Dialog from "@/components/ui/Dialog.astro";
+
+<div class="not-prose">
+  <Button type="button" data-dialog-open="feature-demo-dialog">
+    打开对话框
+  </Button>
+  <Dialog id="feature-demo-dialog" title="预览说明" aria-label="预览说明">
+    <p>对话框适合放一段补充说明，关闭后可以继续阅读。</p>
+  </Dialog>
+</div>
+```
+
+## 文章卡片
+
+`PostCard` 接收站内文章的内容条目，显示标题、摘要和链接。把 `welcome-to-xingluo` 换成要展示的文章 ID。
+
+<div class="not-prose">{examplePost && <PostCard post={examplePost} />}</div>
+
+```mdx
+import { getEntry } from "astro:content";
+import PostCard from "@/components/PostCard.astro";
+
+export const examplePost = await getEntry("posts", "welcome-to-xingluo");
+
+<div class="not-prose">{examplePost && <PostCard post={examplePost} />}</div>
+```
+
+## 网页卡片
+
+在 `.mdx` 中用 `WebCard` 嵌入站外链接。星罗在构建时按 URL 类型获取卡片信息。部分哔哩哔哩和知乎页面会限制构建请求，卡片可能只显示站点或验证页标题，仍可点击访问原链接。
+
+### GitHub
+
+**仓库**
+
+<WebCard url="https://github.com/withastro/astro" />
+
+**用户或组织**
+
+<WebCard url="https://github.com/withastro" />
+
+**Issue**
+
+<WebCard url="https://github.com/withastro/astro/issues/1234" />
+
+**Pull Request**
+
+<WebCard url="https://github.com/withastro/astro/pull/18918" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://github.com/withastro/astro" />
+
+<WebCard url="https://github.com/withastro" />
+
+<WebCard url="https://github.com/withastro/astro/issues/1234" />
+
+<WebCard url="https://github.com/withastro/astro/pull/18918" />
+```
+
+### 哔哩哔哩
+
+**视频**
+
+<WebCard url="https://www.bilibili.com/video/BV1xx411c7mD" />
+
+**用户主页**
+
+<WebCard url="https://space.bilibili.com/208259" />
+
+**动态**
+
+<WebCard url="https://www.bilibili.com/opus/447831987941662339" />
+
+**专栏文章**
+
+<WebCard url="https://www.bilibili.com/read/cv28798524" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://www.bilibili.com/video/BV1xx411c7mD" />
+
+<WebCard url="https://space.bilibili.com/208259" />
+
+<WebCard url="https://www.bilibili.com/opus/447831987941662339" />
+
+<WebCard url="https://www.bilibili.com/read/cv28798524" />
+```
+
+### 知乎
+
+**用户主页**
+
+<WebCard url="https://www.zhihu.com/people/zhihu" />
+
+**专栏文章**
+
+<WebCard url="https://zhuanlan.zhihu.com/p/21496568" />
+
+**回答**
+
+<WebCard url="https://www.zhihu.com/question/439768601/answer/1683913941" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://www.zhihu.com/people/zhihu" />
+
+<WebCard url="https://zhuanlan.zhihu.com/p/21496568" />
+
+<WebCard url="https://www.zhihu.com/question/439768601/answer/1683913941" />
+```
+
+### X / Twitter
+
+**推文**
+
+<WebCard url="https://x.com/NASAWebb/status/1546621080298835970" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://x.com/NASAWebb/status/1546621080298835970" />
+```
+
+### Hugging Face
+
+**模型**
+
+<WebCard url="https://huggingface.co/google-bert/bert-base-uncased" />
+
+**数据集**
+
+<WebCard url="https://huggingface.co/datasets/stanfordnlp/imdb" />
+
+**Space**
+
+<WebCard url="https://huggingface.co/spaces/gradio/hello_world" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://huggingface.co/google-bert/bert-base-uncased" />
+
+<WebCard url="https://huggingface.co/datasets/stanfordnlp/imdb" />
+
+<WebCard url="https://huggingface.co/spaces/gradio/hello_world" />
+```
+
+### arXiv
+
+**论文**
+
+<WebCard url="https://arxiv.org/abs/1706.03762" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://arxiv.org/abs/1706.03762" />
+```
+
+### 通用网页
+
+**页面**
+
+<WebCard url="https://astro.build/" />
+
+```mdx
+import { WebCard } from "@/components/mdx";
+
+<WebCard url="https://astro.build/" />
+```
+
+## 标注与数学公式
+
+> [!TIP]
+> 行内公式用单个美元符号，例如 $a^2+b^2=c^2$。独立一行的公式用两个美元符号包裹。
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+
+```markdown
+> [!TIP]
+> 行内公式用单个美元符号，例如 $a^2+b^2=c^2$。独立一行的公式用两个美元符号包裹。
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+```
