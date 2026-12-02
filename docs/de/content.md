@@ -97,7 +97,7 @@ Xingluo wird mit den folgenden remark / rehype-Plugins ausgeliefert (siehe `astr
 
 ### Inhaltsverzeichnis
 
-`remark-toc` generiert das Inhaltsverzeichnis automatisch; `remark-collapse` klappt es standardmäßig zusammen. Fügen Sie den Platzhalter in einen Beitrag ein:
+`remark-toc` generiert das Inhaltsverzeichnis automatisch; Xingluo klappt es standardmäßig zusammen. Fügen Sie den Platzhalter in einen Beitrag ein:
 
 ```markdown
 ## Inhaltsverzeichnis

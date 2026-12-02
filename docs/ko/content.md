@@ -97,7 +97,7 @@ Xingluo에는 다음 remark / rehype 플러그인이 내장되어 있습니다(`
 
 ### 목차
 
-`remark-toc`가 목차를 자동 생성하고 `remark-collapse`가 기본적으로 접습니다. 게시물에 플레이스홀더를 삽입합니다:
+`remark-toc`가 목차를 자동 생성하고 Xingluo가 기본적으로 접습니다. 게시물에 플레이스홀더를 삽입합니다:
 
 ```markdown
 ## 목차

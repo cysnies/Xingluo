@@ -95,7 +95,7 @@ Xingluo est livré avec les plugins remark / rehype suivants (voir `astro.config
 
 ### Table des matières
 
-`remark-toc` génère la table des matières automatiquement ; `remark-collapse` la replie par défaut. Insérez le placeholder dans un article :
+`remark-toc` génère la table des matières automatiquement ; Xingluo la replie par défaut. Insérez le placeholder dans un article :
 
 ```markdown
 ## Table des matières

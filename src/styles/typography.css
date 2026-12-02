@@ -148,8 +148,23 @@
   @apply flex min-h-10 items-center justify-end gap-3 border-b border-border bg-muted/60 px-3 text-xs;
 }
 
+.app-prose .xng-code-header[data-has-filename] {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr);
+}
+
 .app-prose .xng-code-meta {
   margin-inline-end: auto;
+}
+
+.app-prose .xng-code-filename {
+  justify-self: center;
+  max-width: 100%;
+}
+
+.app-prose .xng-code-actions {
+  justify-self: end;
+  min-width: 0;
 }
 
 .app-prose .xng-code-lang {
@@ -158,11 +173,15 @@
 
 .app-prose .copy-code {
   @apply inline-flex min-h-8 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .app-prose .xng-code-frame > pre {
-  @apply m-0 max-w-full overflow-x-auto rounded-none p-0 focus-visible:outline-2 focus-visible:-outline-offset-2;
+  @apply m-0 max-w-full overflow-auto rounded-none p-0 text-xs sm:text-sm focus-visible:outline-2 focus-visible:-outline-offset-2;
+  max-height: calc(var(--xng-code-lines) * 1lh + 1.5rem);
   direction: ltr;
+  line-height: 1.65;
   text-align: start;
 }
 

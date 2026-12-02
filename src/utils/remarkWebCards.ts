@@ -4,6 +4,7 @@
  */
 import { resolveWebCard } from "../webcards/resolve";
 import { renderWebCardHtml } from "../webcards/render";
+import { resolveMarkdownLocale } from "./markdownLocale";
 import type { WebCardLabels } from "../webcards/labels";
 import type { WebCardsConfig } from "../webcards/types";
 
@@ -35,34 +36,6 @@ export interface RemarkWebCardsOptions {
   fallbackMetadata?: WebCardsConfig["fallbackMetadata"];
   locale?: string;
   labels?: WebCardLabels;
-}
-
-const KNOWN_LOCALES = new Set([
-  "zh-cn",
-  "zh-tw",
-  "en",
-  "ja",
-  "ko",
-  "fr",
-  "de",
-  "es",
-  "pt",
-  "ru",
-  "ar",
-  "eo",
-]);
-
-function localeFromPath(filePath: string | undefined): string {
-  if (!filePath) return "zh-cn";
-  const norm = filePath.replace(/\\/g, "/");
-  const m =
-    norm.match(
-      /\/(?:content\/)?(?:posts|pages)\/([a-z]{2}(?:-[a-z]{2})?)\//i,
-    ) || norm.match(/(?:^|\/)([a-z]{2}(?:-[a-z]{2})?)\/[^/]+\.(?:md|mdx)$/i);
-  if (m?.[1] && KNOWN_LOCALES.has(m[1].toLowerCase())) {
-    return m[1].toLowerCase();
-  }
-  return "zh-cn";
 }
 
 function labelsFor(locale: string, override?: WebCardLabels): WebCardLabels {
@@ -103,33 +76,6 @@ function isBareUrlParagraph(node: MdastNode): string | null {
   return null;
 }
 
-/**
- * 优先用 frontmatter.locale；否则从路径推断（posts/en/... → en）。
- */
-function resolveLocale(
-  file: {
-    path?: string;
-    dirname?: string;
-    history?: string[];
-    data?: { astro?: { frontmatter?: { locale?: string } } };
-  },
-  optionsLocale?: string,
-): string {
-  if (optionsLocale) return optionsLocale;
-  const fm = file.data?.astro?.frontmatter?.locale;
-  if (fm) return fm;
-  const pathCandidates = [
-    file.path,
-    file.dirname,
-    ...(file.history || []),
-  ].filter(Boolean) as string[];
-  for (const c of pathCandidates) {
-    const loc = localeFromPath(c);
-    if (loc !== "zh-cn") return loc;
-  }
-  return "zh-cn";
-}
-
 export function remarkWebCards(
   options: RemarkWebCardsOptions = {},
 ): (tree: MdastNode, file: { path?: string }) => Promise<void> {
@@ -144,8 +90,8 @@ export function remarkWebCards(
     if (cfg.enabled === false) return;
     if (!tree || !Array.isArray(tree.children)) return;
 
-    const locale = resolveLocale(
-      file as Parameters<typeof resolveLocale>[0],
+    const locale = resolveMarkdownLocale(
+      file as Parameters<typeof resolveMarkdownLocale>[0],
       options.locale,
     );
     const labels = labelsFor(locale, options.labels);

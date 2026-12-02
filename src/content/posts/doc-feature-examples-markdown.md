@@ -421,6 +421,8 @@ https://astro.build/
 
 代码块顶部显示文件名和复制按钮。示例包含行高亮、单词高亮和增删行。
 
+默认显示全部行。围栏加上 `lines=3` 后，代码区最多显示三行，可以滚动查看其余内容，复制按钮仍会复制完整代码。
+
 ```ts file=build.ts
 const output = "dist"; // [!code highlight]
 const draft = true; // [!code --]
@@ -434,6 +436,24 @@ const output = "dist"; // [!code highlight]
 const draft = true; // [!code --]
 const draft = false; // [!code ++]
 console.log("build", output, draft); // [!code word:build]
+```
+````
+
+```text filename="deploy log.txt" lines=3
+安装依赖
+检查类型
+构建页面
+生成索引
+发布站点
+```
+
+````markdown
+```text filename="deploy log.txt" lines=3
+安装依赖
+检查类型
+构建页面
+生成索引
+发布站点
 ```
 ````
 

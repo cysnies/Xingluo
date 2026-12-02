@@ -101,7 +101,7 @@ comments: true # 可选，覆盖全局评论开关（true 启用 / false 关闭�
 
 ### 目录
 
-`remark-toc` 自动生成目录，`remark-collapse` 默认折叠。在文章中插入占位：
+`remark-toc` 自动生成目录，星罗默认折叠，并按页面语言显示标题和按钮。在文章中插入占位：
 
 ```markdown
 ## Table of contents
@@ -134,6 +134,7 @@ Shiki 双主题（亮色 `min-light`、暗色 `night-owl`），支持：
 - 单词高亮：` ```js /word/ `
 - 差异标注：行首 `+` / `-`
 - 文件名标注：` ```js file=src/index.ts ` 或 `filename=src/index.ts`
+- 代码块默认显示全部行。添加 `lines=6` 可以把代码区限制为六行，向下滚动可查看其余代码。
 
 ```js file=example.js
 function hello() {

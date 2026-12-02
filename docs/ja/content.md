@@ -97,7 +97,7 @@ Xingluo には以下の remark / rehype プラグインがプリインストー�
 
 ### 目次
 
-`remark-toc` が目次を自動生成し、`remark-collapse` がデフォルトで折りたたみます。投稿内にプレースホルダーを挿入します：
+`remark-toc` が目次を自動生成し、Xingluo がデフォルトで折りたたみます。投稿内にプレースホルダーを挿入します：
 
 ```markdown
 ## 目次

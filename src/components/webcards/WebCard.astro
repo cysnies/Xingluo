@@ -80,6 +80,23 @@ try {
       )
     }
     <div class="xng-webcard__body">
+      <div class="xng-webcard__source">
+        {
+          data.favicon && (
+            <img
+              class="xng-webcard__favicon"
+              src={data.favicon}
+              alt=""
+              width="14"
+              height="14"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+            />
+          )
+        }
+        <span class="xng-webcard__site">{data.siteName || host}</span>
+      </div>
       <div class="xng-webcard__title">{data.title}</div>
       {data.description && <p class="xng-webcard__desc">{data.description}</p>}
       <div class="xng-webcard__meta">
@@ -104,23 +121,6 @@ try {
             </ul>
           )
         }
-      </div>
-      <div class="xng-webcard__footer">
-        {
-          data.favicon && (
-            <img
-              class="xng-webcard__favicon"
-              src={data.favicon}
-              alt=""
-              width="14"
-              height="14"
-              loading="lazy"
-              decoding="async"
-              referrerpolicy="no-referrer"
-            />
-          )
-        }
-        <span class="xng-webcard__site">{data.siteName || host}</span>
       </div>
     </div>
   </a>

@@ -97,7 +97,7 @@ Xingluo vem com os seguintes plugins remark / rehype (veja `astro.config.ts`):
 
 ### Tabela de Conteúdos
 
-`remark-toc` gera a tabela de conteúdos automaticamente; `remark-collapse` a recolhe por padrão. Insira o marcador em um post:
+`remark-toc` gera a tabela de conteúdos automaticamente; Xingluo a recolhe por padrão. Insira o marcador em um post:
 
 ```markdown
 ## Tabela de conteúdos

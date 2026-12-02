@@ -22,33 +22,36 @@ interface FileNameTransformerOptions {
 /** 不展示语言徽标的语言（无意义的高亮语言） */
 const HIDDEN_LANGS = new Set(["text", "plaintext", "txt", "plain", "ansi", ""]);
 
-/** 从 meta 原始字符串解析文件名，兼容 file= 与 filename= 两种写法 */
-function parseRawMeta(raw: string): string | undefined {
-  const match =
-    /(?:^|\s)(?:filename|file)=(?:"([^"]*)"|'([^']*)'|`([^`]*)`|([^\s]+))/.exec(
-      raw,
-    );
-  return match?.[1] ?? match?.[2] ?? match?.[3] ?? match?.[4];
-}
-
-/** 从 meta 解析文件名，兼容字符串与对象两种形态 */
-function parseFileNameFromMeta(meta: unknown): string | undefined {
-  if (!meta) return undefined;
-
-  // 字符串形态：直接解析
-  if (typeof meta === "string") {
-    return parseRawMeta(meta);
+/** 读取围栏参数，带引号的文件名可以包含空格。 */
+function parseMeta(meta: unknown) {
+  const fields =
+    meta && typeof meta === "object"
+      ? (meta as Record<string, unknown>)
+      : undefined;
+  const raw = typeof meta === "string" ? meta : fields?.__raw;
+  const options = new Map<string, string>();
+  if (typeof raw === "string") {
+    for (const [, key, double, single, backtick, bare] of raw.matchAll(
+      /(?:^|\s)([\w-]+)=(?:"([^"]*)"|'([^']*)'|`([^`]*)`|([^\s]+))/g,
+    )) {
+      options.set(key, double ?? single ?? backtick ?? bare);
+    }
   }
-
-  // 对象形态：优先取已解析字段，再回退 __raw
-  if (typeof meta === "object") {
-    const obj = meta as Record<string, unknown>;
-    if (typeof obj.filename === "string") return obj.filename;
-    if (typeof obj.file === "string") return obj.file;
-    if (typeof obj.__raw === "string") return parseRawMeta(obj.__raw);
-  }
-
-  return undefined;
+  const filename =
+    fields?.filename ??
+    fields?.file ??
+    options.get("filename") ??
+    options.get("file");
+  const lines = fields?.lines ?? options.get("lines");
+  const count =
+    typeof lines === "number" ||
+    (typeof lines === "string" && /^\d+$/.test(lines))
+      ? Number(lines)
+      : 0;
+  return {
+    filename: typeof filename === "string" ? filename : undefined,
+    visibleLines: Number.isSafeInteger(count) && count > 0 ? count : undefined,
+  };
 }
 
 /**
@@ -67,7 +70,7 @@ export function transformerFileName(
     root(node) {
       const pre = node.children?.[0] as ShikiHastNode | undefined;
       if (pre?.tagName !== "pre") return;
-      const filename = parseFileNameFromMeta(this.options?.meta);
+      const { filename, visibleLines } = parseMeta(this.options?.meta);
       const lang = String(this.options?.lang ?? "").toLowerCase();
       const showLang = !HIDDEN_LANGS.has(lang);
 
@@ -83,11 +86,12 @@ export function transformerFileName(
           children: [{ type: "text", value: lang }],
         });
       }
+      const centered: ShikiHastNode[] = [];
       if (filename) {
         const dotClass = hideDot
           ? ""
           : "before:inline-block before:size-1.5 before:shrink-0 before:rounded-full before:bg-green-500";
-        meta.push({
+        centered.push({
           type: "element",
           tagName: "span",
           properties: {
@@ -113,7 +117,10 @@ export function transformerFileName(
       const header: ShikiHastNode = {
         type: "element",
         tagName: "div",
-        properties: { class: "xng-code-header" },
+        properties: {
+          class: "xng-code-header",
+          ...(filename && { "data-has-filename": "" }),
+        },
         children: [
           {
             type: "element",
@@ -123,6 +130,7 @@ export function transformerFileName(
             },
             children: meta,
           },
+          ...centered,
           {
             type: "element",
             tagName: "div",
@@ -135,7 +143,10 @@ export function transformerFileName(
       node.children[0] = {
         type: "element",
         tagName: "div",
-        properties: { class: "xng-code-frame" },
+        properties: {
+          class: "xng-code-frame",
+          ...(visibleLines && { style: "--xng-code-lines: " + visibleLines }),
+        },
         children: [header, pre],
       };
     },

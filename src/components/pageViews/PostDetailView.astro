@@ -56,7 +56,10 @@ const {
   comments,
 } = post.data;
 
-const { Content, headings } = await render(post);
+const { Content, headings: sourceHeadings } = await render(post);
+const headings = sourceHeadings.map((heading) =>
+  heading.slug === "table-of-contents" ? { ...heading, text: t.post.tableOfContents } : heading,
+);
 const tocHeadings = headings.filter(
   (heading) => heading.depth >= 2 && heading.depth <= 6,
 );
@@ -225,6 +228,9 @@ const resolvedCanonical =
                 data-next-image={t.post.nextImage}
                 data-image-error={t.post.imageLoadError}
                 data-link-heading={t.post.linkToHeading}
+                data-inline-toc-title={t.post.tableOfContents}
+                data-inline-toc-expand={t.post.expandToc}
+                data-inline-toc-collapse={t.post.collapseToc}
                 class="app-prose max-w-prose-app"
               >
                 <span class="sr-only" data-pagefind-meta={`title:${title}`}></span>

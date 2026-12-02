@@ -8,7 +8,7 @@ describe("transformerFileName", () => {
     const node = { type: "root", children: [pre] };
 
     transformerFileName().root?.call(
-      { options: { meta: 'filename="src/my app.ts"', lang: "ts" } },
+      { options: { meta: 'filename="src/my app.ts" lines=3', lang: "ts" } },
       node,
     );
 
@@ -16,9 +16,14 @@ describe("transformerFileName", () => {
     expect(frame.tagName).toBe("div");
     expect(frame.children[1]).toBe(pre);
     expect(pre.children).toEqual([code]);
+    expect(frame).toMatchObject({
+      properties: { style: "--xng-code-lines: 3" },
+    });
     expect(frame.children[0]).toMatchObject({
+      properties: { "data-has-filename": "" },
       children: [
-        { children: [{}, { properties: { title: "src/my app.ts" } }] },
+        { children: [{}] },
+        { properties: { title: "src/my app.ts" } },
         {},
       ],
     });

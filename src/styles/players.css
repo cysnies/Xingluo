@@ -47,6 +47,29 @@
   color: var(--muted-foreground);
 }
 
+.app-prose .xng-aplayer.aplayer:not(.aplayer-fixed) .aplayer-lrc {
+  mask-image: linear-gradient(to bottom, black 68%, transparent);
+}
+
+.app-prose .xng-aplayer.aplayer .aplayer-lrc::before,
+.app-prose .xng-aplayer.aplayer .aplayer-lrc::after {
+  content: none;
+}
+
+.app-prose .xng-aplayer.aplayer .aplayer-lrc p {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+
+.app-prose .xng-aplayer.aplayer .aplayer-lrc .aplayer-lrc-current {
+  color: var(--foreground);
+}
+
+.app-prose .xng-aplayer.aplayer .aplayer-list-index,
+.app-prose .xng-aplayer.aplayer .aplayer-list-author {
+  color: var(--muted-foreground);
+}
+
 .app-prose
   .xng-aplayer.aplayer
   .aplayer-info

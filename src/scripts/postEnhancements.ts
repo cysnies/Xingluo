@@ -60,6 +60,23 @@ function addHeadingLinks(root: HTMLElement, linkHeading: string) {
   }
 }
 
+function localizeInlineToc(root: HTMLElement) {
+  const title = root.querySelector("[data-inline-toc-heading]");
+  if (title && root.dataset.inlineTocTitle)
+    title.textContent = root.dataset.inlineTocTitle;
+  const details = root.querySelector<HTMLDetailsElement>("[data-inline-toc]");
+  const summary = details?.querySelector("summary");
+  if (!details || !summary) return;
+  const updateLabel = () => {
+    const label = details.open
+      ? root.dataset.inlineTocCollapse
+      : root.dataset.inlineTocExpand;
+    if (label) summary.textContent = label;
+  };
+  details.addEventListener("toggle", updateLabel);
+  updateLabel();
+}
+
 /** 为代码块追加复制按钮 */
 function attachCopyButtons(
   root: HTMLElement,
@@ -196,6 +213,7 @@ function setupPostEnhancements() {
   enhancedArticle = root;
 
   const labels = readLabels(root);
+  localizeInlineToc(root);
   addHeadingLinks(root, labels.linkHeading);
   attachCopyButtons(root, labels);
   destroyLightbox = bindPostLightbox(root);

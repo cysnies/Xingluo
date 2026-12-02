@@ -77,10 +77,10 @@ export function renderWebCardHtml(
   return `<a class="xng-webcard xng-webcard--${esc(data.platform)} xng-webcard--${esc(data.kind)}${data.degraded ? " xng-webcard--degraded" : ""}" href="${esc(data.url)}" target="_blank" rel="noopener noreferrer" data-webcard="1">
   ${media}
   <div class="xng-webcard__body">
+    <div class="xng-webcard__source">${favicon}<span class="xng-webcard__site">${esc(data.siteName || host)}</span></div>
     <div class="xng-webcard__title">${esc(data.title)}</div>
     ${desc}
     <div class="xng-webcard__meta">${author}${stats}</div>
-    <div class="xng-webcard__footer">${favicon}<span class="xng-webcard__site">${esc(data.siteName || host)}</span></div>
   </div>
 </a>`;
 }

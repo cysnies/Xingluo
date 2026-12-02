@@ -102,8 +102,7 @@
   color: var(--foreground);
 }
 
-.xng-webcard__footer {
-  margin-top: auto;
+.xng-webcard__source {
   display: flex;
   align-items: center;
   gap: 0.4rem;

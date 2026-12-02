@@ -100,7 +100,7 @@ Xingluo ships with the following remark / rehype plugins (see `astro.config.ts`)
 
 ### Table of Contents
 
-`remark-toc` generates the TOC automatically; `remark-collapse` collapses it by default. Insert the placeholder in a post:
+`remark-toc` generates the TOC automatically. Xingluo collapses it by default and displays the title and toggle in the page language. Insert the placeholder in a post:
 
 ```markdown
 ## Table of contents
@@ -133,6 +133,7 @@ Shiki dual theme (light `min-light`, dark `night-owl`) supports:
 - Word highlighting: ` ```js /word/ `
 - Diff markers: `+` / `-` at line start
 - File name labels: ` ```js file=src/index.ts ` or `filename=src/index.ts`
+- Code blocks show all lines by default. Add `lines=6` to limit the visible area to six lines and scroll through the rest.
 
 ```js file=example.js
 function hello() {

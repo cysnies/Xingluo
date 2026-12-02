@@ -91,7 +91,7 @@ Xingluo incluye los siguientes plugins remark / rehype (consulta `astro.config.t
 
 ### Tabla de contenidos
 
-`remark-toc` genera la tabla de contenidos automáticamente; `remark-collapse` la colapsa por defecto. Inserta el marcador de posición en un artículo:
+`remark-toc` genera la tabla de contenidos automáticamente; Xingluo la colapsa por defecto. Inserta el marcador de posición en un artículo:
 
 ```markdown
 ## Tabla de contenidos

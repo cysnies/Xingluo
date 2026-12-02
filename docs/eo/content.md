@@ -97,7 +97,7 @@ Xingluo venas kun la sekvaj remark / rehype kromprogramoj (vidu `astro.config.ts
 
 ### Enhavotabelo
 
-`remark-toc` generas la enhavotabelon aŭtomate; `remark-collapse` ĝin faldebligas defaŭlte. Enmetu la lokokupilon en afiŝo:
+`remark-toc` generas la enhavotabelon aŭtomate; Xingluo ĝin faldebligas defaŭlte. Enmetu la lokokupilon en afiŝo:
 
 ```markdown
 ## Enhavotabelo

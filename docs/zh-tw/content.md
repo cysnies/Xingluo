@@ -97,7 +97,7 @@ canonicalURL: "https://..." # 可選
 
 ### 目錄
 
-`remark-toc` 自動生成目錄，`remark-collapse` 預設折疊。在文章中插入佔位：
+`remark-toc` 自動生成目錄，Xingluo 預設折疊。在文章中插入佔位：
 
 ```markdown
 ## Table of contents

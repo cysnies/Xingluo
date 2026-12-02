@@ -14,7 +14,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import rehypeMathjax from "rehype-mathjax/svg";
 import { version as katexVersion } from "katex";
-import remarkCollapse from "remark-collapse";
+import { remarkInlineToc } from "./src/utils/remarkInlineToc";
 import rehypeCallouts from "rehype-callouts";
 import {
   transformerNotationDiff,
@@ -105,10 +105,7 @@ const playersEnabled = Boolean(
 );
 // remark 插件类型复杂（unified PluggableList），用 any[] 保持配置可读性
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const remarkPlugins: any[] = [
-  remarkToc,
-  [remarkCollapse, { test: "Table of contents" }],
-];
+const remarkPlugins: any[] = [remarkToc, remarkInlineToc];
 const mathRenderer = config.features?.math ?? "katex";
 const rehypePlugins: NonNullable<
   Parameters<typeof unified>[0]
