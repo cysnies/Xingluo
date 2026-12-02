@@ -21,18 +21,27 @@ features: {
 },
 ```
 
+## Table of contents
+
+### 插入文章目录
+
+```markdown
+## Table of contents
+```
+
 ## APlayer 音频与同步歌词
 
-录音来自 Wikimedia Commons，由 CommandSpry 演唱，采用 CC BY-SA 3.0。示例用 `lrcType` 的值 `1` 读取内嵌 LRC 歌词。播放后可在进度条拖动定位。[录音与许可](<https://commons.wikimedia.org/wiki/File:Twinkle_twinkle_little_star_(vocal).ogg>)
+这首《Daisy Bell》由 Edward M. Favor 演唱。录音与乐谱封面均为公版素材。播放或拖动进度条时，APlayer 会按时间戳切换歌词。[录音与许可](https://commons.wikimedia.org/wiki/File:Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg) · [乐谱封面与权利声明](https://digitalcollections.nypl.org/items/7a4a12ce-c701-6890-e040-e00a18067ca6)
 
 ```aplayer
 {
   "audio": [
     {
-      "name": "Twinkle, Twinkle, Little Star",
-      "artist": "CommandSpry",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Twinkle_twinkle_little_star_%28vocal%29.ogg",
-      "lrc": "[00:00.00]♪\n[00:04.40]Twinkle, twinkle, little star,\n[00:07.40]How I wonder what you are!\n[00:10.00]Up above the world so high,\n[00:13.00]Like a diamond in the sky.\n[00:16.70]Twinkle, twinkle, little star,\n[00:20.00]How I wonder what you are!"
+      "name": "Daisy Bell (A Bicycle Built for Two)",
+      "artist": "Edward M. Favor",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg/Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg.mp3",
+      "cover": "https://images.nypl.org/index.php?id=1689561&t=w",
+      "lrc": "[00:00.00]♪\n[00:06.10]There is a flower within my heart, Daisy, Daisy!\n[00:13.50]Planted one day by a glancing dart,\n[00:17.40]Planted by Daisy Bell!\n[00:20.30]Whether she loves me or loves me not,\n[00:24.10]Sometimes it's hard to tell;\n[00:27.20]Yet I am longing to share the lot\n[00:31.20]Of beautiful Daisy Bell!\n[00:36.50]Daisy, Daisy,\n[00:40.20]Give me your answer, do!\n[00:44.20]I'm half crazy,\n[00:47.20]All for the love of you!\n[00:50.10]It won't be a stylish marriage,\n[00:54.00]I can't afford a carriage,\n[00:57.60]But you'll look sweet upon the seat\n[01:01.20]Of a bicycle built for two!\n[01:06.50]We will go tandem as man and wife,\n[01:12.30]Daisy, Daisy!\n[01:16.10]Wheeling away down the road of life,\n[01:19.40]I and my Daisy Bell!\n[01:22.00]When the night's dark we can both despise\n[01:26.30]Policeman and lamps as well;\n[01:29.60]There are bright lights in the dazzling eyes\n[01:33.10]Of beautiful Daisy Bell!\n[01:39.10]Daisy, Daisy,\n[01:43.00]Give me your answer, do!\n[01:46.20]I'm half crazy,\n[01:49.70]All for the love of you!\n[01:53.20]It won't be a stylish marriage,\n[01:56.50]I can't afford a carriage,\n[02:00.70]But you'll look sweet upon the seat\n[02:03.10]Of a bicycle built for two!"
     }
   ],
   "lrcType": 1,
@@ -41,17 +50,16 @@ features: {
 }
 ```
 
-`markdown` 代码块外层的四个反引号用于展示源码。复制播放器时，保留内部的 `aplayer` 围栏。
-
 ````markdown
 ```aplayer
 {
   "audio": [
     {
-      "name": "Twinkle, Twinkle, Little Star",
-      "artist": "CommandSpry",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Twinkle_twinkle_little_star_%28vocal%29.ogg",
-      "lrc": "[00:00.00]♪\n[00:04.40]Twinkle, twinkle, little star,\n[00:07.40]How I wonder what you are!\n[00:10.00]Up above the world so high,\n[00:13.00]Like a diamond in the sky.\n[00:16.70]Twinkle, twinkle, little star,\n[00:20.00]How I wonder what you are!"
+      "name": "Daisy Bell (A Bicycle Built for Two)",
+      "artist": "Edward M. Favor",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg/Daisy_Bell_sung_by_Edward_M._Favor_denoised.ogg.mp3",
+      "cover": "https://images.nypl.org/index.php?id=1689561&t=w",
+      "lrc": "[00:00.00]♪\n[00:06.10]There is a flower within my heart, Daisy, Daisy!\n[00:13.50]Planted one day by a glancing dart,\n[00:17.40]Planted by Daisy Bell!\n[00:20.30]Whether she loves me or loves me not,\n[00:24.10]Sometimes it's hard to tell;\n[00:27.20]Yet I am longing to share the lot\n[00:31.20]Of beautiful Daisy Bell!\n[00:36.50]Daisy, Daisy,\n[00:40.20]Give me your answer, do!\n[00:44.20]I'm half crazy,\n[00:47.20]All for the love of you!\n[00:50.10]It won't be a stylish marriage,\n[00:54.00]I can't afford a carriage,\n[00:57.60]But you'll look sweet upon the seat\n[01:01.20]Of a bicycle built for two!\n[01:06.50]We will go tandem as man and wife,\n[01:12.30]Daisy, Daisy!\n[01:16.10]Wheeling away down the road of life,\n[01:19.40]I and my Daisy Bell!\n[01:22.00]When the night's dark we can both despise\n[01:26.30]Policeman and lamps as well;\n[01:29.60]There are bright lights in the dazzling eyes\n[01:33.10]Of beautiful Daisy Bell!\n[01:39.10]Daisy, Daisy,\n[01:43.00]Give me your answer, do!\n[01:46.20]I'm half crazy,\n[01:49.70]All for the love of you!\n[01:53.20]It won't be a stylish marriage,\n[01:56.50]I can't afford a carriage,\n[02:00.70]But you'll look sweet upon the seat\n[02:03.10]Of a bicycle built for two!"
     }
   ],
   "lrcType": 1,
@@ -131,7 +139,7 @@ https://github.com/withastro/astro/pull/18918
 
 **视频**
 
-https://www.bilibili.com/video/BV1xx411c7mD
+https://www.bilibili.com/video/BV1q5411L7GR
 
 **用户主页**
 
@@ -146,7 +154,7 @@ https://www.bilibili.com/opus/447831987941662339
 https://www.bilibili.com/read/cv28798524
 
 ```markdown
-https://www.bilibili.com/video/BV1xx411c7mD
+https://www.bilibili.com/video/BV1q5411L7GR
 
 https://space.bilibili.com/208259
 
@@ -229,18 +237,216 @@ https://astro.build/
 https://astro.build/
 ```
 
-## 标注与数学公式
+## 正文样式
 
-> [!TIP]
-> 行内公式用单个美元符号，例如 $a^2+b^2=c^2$。独立一行的公式用两个美元符号包裹。
+### 正文排版
+
+点击图片可以打开灯箱。
+
+示例包含 **粗体**、_斜体_、~~删除线~~、行内代码 `pnpm build`、键帽 <kbd>Esc</kbd> 和 [站内锚点](#数学公式)。
+
+> 引用可以保留多段内容。
+>
+> 下一段仍然在引用中。
+
+1. 安装依赖
+2. 启动开发服务器
+   - 编辑一篇 Markdown 文章
+   - 在浏览器中预览
+
+- [x] 构建页面
+- [ ] 发布页面
+
+正文也可以添加脚注。[^feature-example]
+
+[^feature-example]: 星罗在文章末尾渲染脚注，并提供返回正文的链接。
+
+---
+
+![《Daisy Bell》乐谱封面](https://images.nypl.org/index.php?id=1689561&t=w)
+
+```markdown
+示例包含 **粗体**、_斜体_、~~删除线~~、行内代码 `pnpm build`、键帽 <kbd>Esc</kbd> 和 [站内锚点](#数学公式)。
+
+> 引用可以保留多段内容。
+>
+> 下一段仍然在引用中。
+
+1. 安装依赖
+2. 启动开发服务器
+   - 编辑一篇 Markdown 文章
+   - 在浏览器中预览
+
+- [x] 构建页面
+- [ ] 发布页面
+
+正文也可以添加脚注。[^feature-example]
+
+[^feature-example]: 星罗在文章末尾渲染脚注，并提供返回正文的链接。
+
+---
+
+![《Daisy Bell》乐谱封面](https://images.nypl.org/index.php?id=1689561&t=w)
+```
+
+### 表格
+
+列宽超过正文时，可在表格内横向滚动。
+
+| 功能       | Markdown 写法  | MDX 写法      | 处理时机           |
+| ---------- | -------------- | ------------- | ------------------ |
+| 音乐播放器 | `aplayer` 围栏 | `<APlayer />` | 滚动到视口后初始化 |
+| 网页卡片   | 独占一段的链接 | `<WebCard />` | 构建时获取信息     |
+| 数学公式   | 美元符号       | 美元符号      | 构建时渲染         |
+
+```markdown
+| 功能       | Markdown 写法  | MDX 写法      | 处理时机           |
+| ---------- | -------------- | ------------- | ------------------ |
+| 音乐播放器 | `aplayer` 围栏 | `<APlayer />` | 滚动到视口后初始化 |
+| 网页卡片   | 独占一段的链接 | `<WebCard />` | 构建时获取信息     |
+| 数学公式   | 美元符号       | 美元符号      | 构建时渲染         |
+```
+
+### 标注框
+
+下面展示 13 种标注样式，以及默认展开和默认折叠的写法。
+
+> [!NOTE] 笔记
+> 记录关键配置。
+
+> [!ABSTRACT] 摘要
+> 概览本节内容。
+
+> [!INFO] 信息
+> 展示运行环境。
+
+> [!TODO] 待办
+> 列出尚未完成的步骤。
+
+> [!TIP] 技巧
+> 用快捷键快速搜索。
+
+> [!SUCCESS] 成功
+> 静态页面构建完成。
+
+> [!QUESTION] 问题
+> 如何启用 MathJax？
+
+> [!WARNING] 警告
+> 更新前请备份配置。
+
+> [!FAILURE] 失败
+> 示例媒体下载失败。
+
+> [!DANGER] 危险
+> 删除操作会清空数据。
+
+> [!BUG] 缺陷
+> 记录可复现的显示异常。
+
+> [!EXAMPLE] 示例
+> 可以在标注内嵌入代码。
+
+> [!QUOTE] 引用
+> 静态页面也可以包含交互。
+
+> [!TIP]+ 默认展开
+> 再次点击标题即可收起。
+
+> [!NOTE]- 默认折叠
+> 点击标题展开正文。
+
+```markdown
+> [!NOTE] 笔记
+> 记录关键配置。
+
+> [!ABSTRACT] 摘要
+> 概览本节内容。
+
+> [!INFO] 信息
+> 展示运行环境。
+
+> [!TODO] 待办
+> 列出尚未完成的步骤。
+
+> [!TIP] 技巧
+> 用快捷键快速搜索。
+
+> [!SUCCESS] 成功
+> 静态页面构建完成。
+
+> [!QUESTION] 问题
+> 如何启用 MathJax？
+
+> [!WARNING] 警告
+> 更新前请备份配置。
+
+> [!FAILURE] 失败
+> 示例媒体下载失败。
+
+> [!DANGER] 危险
+> 删除操作会清空数据。
+
+> [!BUG] 缺陷
+> 记录可复现的显示异常。
+
+> [!EXAMPLE] 示例
+> 可以在标注内嵌入代码。
+
+> [!QUOTE] 引用
+> 静态页面也可以包含交互。
+
+> [!TIP]+ 默认展开
+> 再次点击标题即可收起。
+
+> [!NOTE]- 默认折叠
+> 点击标题展开正文。
+```
+
+### 折叠内容
+
+<details>
+  <summary>展开查看命令</summary>
+  <p>执行 <code>pnpm build</code> 可生成静态站点。</p>
+</details>
+
+```markdown
+<details>
+  <summary>展开查看命令</summary>
+  <p>执行 <code>pnpm build</code> 可生成静态站点。</p>
+</details>
+```
+
+### 代码高亮
+
+代码块顶部显示文件名和复制按钮。示例包含行高亮、单词高亮和增删行。
+
+```ts file=build.ts
+const output = "dist"; // [!code highlight]
+const draft = true; // [!code --]
+const draft = false; // [!code ++]
+console.log("build", output, draft); // [!code word:build]
+```
+
+````text
+```ts file=build.ts
+const output = "dist"; // [!code highlight]
+const draft = true; // [!code --]
+const draft = false; // [!code ++]
+console.log("build", output, draft); // [!code word:build]
+```
+````
+
+### 数学公式
+
+行内公式 $a^2+b^2=c^2$。块级公式单独成行。
 
 $$
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}
 $$
 
 ```markdown
-> [!TIP]
-> 行内公式用单个美元符号，例如 $a^2+b^2=c^2$。独立一行的公式用两个美元符号包裹。
+行内公式 $a^2+b^2=c^2$。块级公式单独成行。
 
 $$
 \sum_{k=1}^{n} k = \frac{n(n+1)}{2}

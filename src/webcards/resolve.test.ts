@@ -9,6 +9,51 @@ vi.mock("./http", () => ({ fetchJson: vi.fn(), fetchText: vi.fn() }));
 beforeEach(() => vi.resetAllMocks());
 
 describe("Bilibili and Zhihu web cards", () => {
+  it("refreshes a cached transparent Bilibili cover and uses the page cover over HTTPS", async () => {
+    const url = "https://www.bilibili.com/video/BV1xx411c7mD";
+    const placeholder = "https://i0.hdslb.com/bfs/archive/transparent.png";
+    vi.mocked(cacheGet).mockReturnValueOnce({
+      url,
+      platform: "bilibili",
+      kind: "video",
+      title: "视频",
+      image: placeholder,
+    });
+    vi.mocked(fetchJson).mockResolvedValueOnce({
+      code: 0,
+      data: { title: "接口标题", pic: placeholder },
+    });
+    vi.mocked(fetchText).mockResolvedValueOnce(
+      '<meta property="og:title" content="页面标题"><meta property="og:image" content="http://i0.hdslb.com/bfs/archive/cover.jpg">',
+    );
+
+    expect(await resolveWebCard(url)).toMatchObject({
+      title: "接口标题",
+      image: "https://i0.hdslb.com/bfs/archive/cover.jpg",
+    });
+  });
+
+  it("fills in a missing cover without overwriting the public video title", async () => {
+    const url = "https://www.bilibili.com/video/BV1q5411L7GR";
+    const image = "https://i2.hdslb.com/bfs/archive/cover.jpg";
+    vi.mocked(fetchJson).mockResolvedValueOnce({
+      code: 0,
+      data: {
+        title: "接口标题",
+        pic: "//i0.hdslb.com/bfs/archive/transparent.png",
+      },
+    });
+    vi.mocked(fetchText).mockResolvedValueOnce(
+      "<title>安全验证_哔哩哔哩</title>",
+    );
+
+    expect(
+      await resolveWebCard(url, {
+        fallbackMetadata: { [url]: { title: "备用标题", image } },
+      }),
+    ).toMatchObject({ title: "接口标题", image });
+  });
+
   it("uses the public Bilibili profile card before loading the space page", async () => {
     vi.mocked(fetchJson).mockResolvedValueOnce({
       code: 0,

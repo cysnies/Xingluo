@@ -102,6 +102,11 @@ export default defineXingluoConfig({
       timeoutMs: 8000,
       cache: true,
       fallbackMetadata: {
+        "https://www.bilibili.com/video/BV1q5411L7GR": {
+          title: "【必剪上新啦】做封面超简单！一键生成优质封面！",
+          image:
+            "https://i2.hdslb.com/bfs/archive/cf29112fff8c87e8c37a12e0f58621adc0d3620e.jpg",
+        },
         "https://space.bilibili.com/208259": { title: "陈睿的哔哩哔哩主页" },
         "https://www.bilibili.com/opus/447831987941662339": {
           title: "哔哩哔哩动态 447831987941662339",

@@ -36,7 +36,7 @@ import { WebCard } from "@/components/mdx";
 
 例如，独占一行的 `https://arxiv.org/pdf/1706.03762` 会生成论文卡片，点击仍打开 PDF。抓取使用对应的摘要页，并保留链接中的论文版本号。
 
-哔哩哔哩和知乎有时会返回登录或验证页面，甚至返回 HTTP 200。星罗会丢弃这类页面的元数据，保留原链接、平台和类型。可以用 `fallbackMetadata` 为这种情况补充标题和摘要。
+哔哩哔哩和知乎有时会返回登录或验证页面，甚至返回 HTTP 200。星罗会丢弃这类页面的元数据，保留原链接、平台和类型。可以用 `fallbackMetadata` 补充降级卡片的标题和摘要。缺少封面的卡片也可以通过 `image` 提供备用封面，使用完整的 HTTPS 图片地址。
 
 哔哩哔哩的用户名片接口支持匿名请求，但仍可能限流。接口及字段可参考开源客户端的实现。知乎官方问题回答接口需要平台授权，RSSHub 的知乎回答路由依赖会话。星罗默认使用无需登录的公开数据源。[哔哩哔哩开放平台](https://openhome.bilibili.com/doc) · [BiliBili-API](https://github.com/abcLiyew/BiliBili-API) · [知乎官方文档](https://developer.zhihu.com/docs?key=question_answers) · [RSSHub](https://github.com/DIYgod/RSSHub/blob/master/lib/routes/zhihu/answers.ts)
 

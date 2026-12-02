@@ -2,6 +2,25 @@ import { fetchJson } from "../http";
 import { fetchGeneric } from "./generic";
 import type { PlatformMatch, WebCardData } from "../types";
 
+/** 视频 API 可能返回 HTTP 地址，也可能以透明图片代表无封面。 */
+export function normalizeBilibiliImage(image?: string): string | undefined {
+  if (!image) return undefined;
+  try {
+    const url = new URL(image, "https://www.bilibili.com");
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    if (
+      url.hostname.endsWith(".hdslb.com") ||
+      url.hostname.endsWith(".biliimg.com")
+    ) {
+      if (/\/transparent\.png(?:@.*)?$/i.test(url.pathname)) return undefined;
+      url.protocol = "https:";
+    }
+    return url.href;
+  } catch {
+    return undefined;
+  }
+}
+
 function fmt(n: number | undefined): string {
   if (n == null || Number.isNaN(n)) return "—";
   if (n >= 100_000_000) return `${(n / 100_000_000).toFixed(1)}亿`;
@@ -68,6 +87,9 @@ export async function fetchBilibili(
     );
     const d = resp?.data;
     if (resp?.code !== 0 || !d?.title) return fetchGeneric(match, timeoutMs);
+    const cover = normalizeBilibiliImage(d?.pic);
+    const og = cover ? undefined : await fetchGeneric(match, timeoutMs);
+    const image = cover ?? normalizeBilibiliImage(og?.image);
     return {
       url: match.url,
       platform: "bilibili",
@@ -76,7 +98,7 @@ export async function fetchBilibili(
       description: d.desc || undefined,
       siteName: "哔哩哔哩",
       favicon: "https://www.bilibili.com/favicon.ico",
-      image: d.pic,
+      image,
       author: d.owner?.name,
       authorAvatar: d.owner?.face,
       stats: [

@@ -1,7 +1,7 @@
 import { cacheGet, cacheSet } from "./cache";
 import { detectPlatform } from "./detect";
 import { fetchArxiv } from "./adapters/arxiv";
-import { fetchBilibili } from "./adapters/bilibili";
+import { fetchBilibili, normalizeBilibiliImage } from "./adapters/bilibili";
 import { fetchGeneric, isPlatformChallengeTitle } from "./adapters/generic";
 import { fetchGitHub } from "./adapters/github";
 import { fetchHuggingFace } from "./adapters/huggingface";
@@ -21,13 +21,17 @@ function withFallbackMetadata(
   metadata: WebCardsConfig["fallbackMetadata"],
   rawUrl: string,
 ): WebCardData {
-  if (!data.degraded || !metadata) return data;
-  const fallback = metadata[rawUrl] ?? metadata[data.url];
-  if (!fallback?.title?.trim()) return data;
+  const fallback = metadata?.[rawUrl] ?? metadata?.[data.url];
+  if (!fallback) return data;
+  const title = data.degraded && fallback.title?.trim();
+  const image = fallback.image?.trim();
   return {
     ...data,
-    title: fallback.title.trim(),
-    description: fallback.description?.trim() || undefined,
+    title: title || data.title,
+    description: title
+      ? fallback.description?.trim() || undefined
+      : data.description,
+    image: data.image ?? (image && isSafeFetchUrl(image) ? image : undefined),
   };
 }
 
@@ -50,11 +54,17 @@ export async function resolveWebCard(
   const match = detectPlatform(url);
   const retryDegraded =
     match?.platform === "bilibili" || match?.platform === "zhihu";
+  const isBilibiliVideo =
+    match?.platform === "bilibili" && match.kind === "video";
   const cached = cacheGet(url, cfg.cache, retryDegraded);
+  const cachedImage = isBilibiliVideo
+    ? normalizeBilibiliImage(cached?.image)
+    : cached?.image;
   if (
     cached &&
     cached.platform === match?.platform &&
     cached.kind === match.kind &&
+    !(cached.image && !cachedImage) &&
     !(
       retryDegraded &&
       !cached.description &&
@@ -62,7 +72,11 @@ export async function resolveWebCard(
     ) &&
     !isPlatformChallengeTitle(cached.platform, cached.title)
   ) {
-    return withFallbackMetadata(cached, cfg.fallbackMetadata, url);
+    return withFallbackMetadata(
+      { ...cached, image: cachedImage },
+      cfg.fallbackMetadata,
+      url,
+    );
   }
   if (!match) {
     const degraded: WebCardData = {
@@ -110,6 +124,9 @@ export async function resolveWebCard(
     }));
   }
 
+  if (isBilibiliVideo) {
+    data.image = normalizeBilibiliImage(data.image);
+  }
   cacheSet(url, data, cfg.cache && !(retryDegraded && data.degraded));
   return withFallbackMetadata(data, cfg.fallbackMetadata, url);
 }
