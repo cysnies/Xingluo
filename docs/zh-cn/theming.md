@@ -142,13 +142,13 @@ Button 的文字尺寸 `xs`、`sm`、`default`、`lg` 分别为 24、32、36、4
 
 ### 图标映射（FA5）
 
-| 用途         | 图标名                                  |
-| ------------ | --------------------------------------- |
-| 搜索         | `fa-solid:search`                       |
-| 关闭         | `fa-solid:times`                        |
-| 邮件         | `fa-solid:envelope`                     |
-| 其余 socials | `fa-brands:{name}`                      |
-| x 社交       | `fa-brands:twitter`（FA5 无 x-twitter） |
+| 用途         | 图标名                             |
+| ------------ | ---------------------------------- |
+| 搜索         | `fa-solid:search`                  |
+| 关闭         | `fa-solid:times`                   |
+| 邮件         | `fa-solid:envelope`                |
+| 其余 socials | `fa-brands:{name}`                 |
+| x 社交       | `src/assets/icons/socials/x.astro` |
 
 ### 社交图标动态解析
 

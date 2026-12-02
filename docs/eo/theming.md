@@ -131,13 +131,13 @@ La ikonoj de Xingluo estas konstrutempaj enkonstruitaj SVG-oj per astro-icon + F
 
 ### Ikona mapado (FA5)
 
-| Uzo          | Nomo de ikono                                |
-| ------------ | -------------------------------------------- |
-| Serĉo        | `fa-solid:search`                            |
-| Fermo        | `fa-solid:times`                             |
-| Retpoŝto     | `fa-solid:envelope`                          |
-| Aliaj sociaj | `fa-brands:{name}`                           |
-| X (socia)    | `fa-brands:twitter` (FA5 ne havas x-twitter) |
+| Uzo          | Nomo de ikono                      |
+| ------------ | ---------------------------------- |
+| Serĉo        | `fa-solid:search`                  |
+| Fermo        | `fa-solid:times`                   |
+| Retpoŝto     | `fa-solid:envelope`                |
+| Aliaj sociaj | `fa-brands:{name}`                 |
+| X (socia)    | `src/assets/icons/socials/x.astro` |
 
 ### Dinamika rezolucio de sociaj ikonoj
 

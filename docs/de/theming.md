@@ -131,13 +131,13 @@ Xingluos Symbole sind zur Build-Zeit inline eingebundene SVGs über astro-icon +
 
 ### Symbolzuordnung (FA5)
 
-| Verwendung     | Symbolname                                   |
-| -------------- | -------------------------------------------- |
-| Suche          | `fa-solid:search`                            |
-| Schließen      | `fa-solid:times`                             |
-| E-Mail         | `fa-solid:envelope`                          |
-| Andere soziale | `fa-brands:{name}`                           |
-| X (sozial)     | `fa-brands:twitter` (FA5 hat kein x-twitter) |
+| Verwendung     | Symbolname                         |
+| -------------- | ---------------------------------- |
+| Suche          | `fa-solid:search`                  |
+| Schließen      | `fa-solid:times`                   |
+| E-Mail         | `fa-solid:envelope`                |
+| Andere soziale | `fa-brands:{name}`                 |
+| X (sozial)     | `src/assets/icons/socials/x.astro` |
 
 ### Dynamische Auflösung sozialer Symbole
 

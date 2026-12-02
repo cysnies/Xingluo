@@ -131,13 +131,13 @@ Les icônes de Xingluo sont des SVG inline à la construction via astro-icon + F
 
 ### Correspondance des icônes (FA5)
 
-| Utilisation    | Nom de l'icône                              |
-| -------------- | ------------------------------------------- |
-| Recherche      | `fa-solid:search`                           |
-| Fermer         | `fa-solid:times`                            |
-| E-mail         | `fa-solid:envelope`                         |
-| Autres réseaux | `fa-brands:{name}`                          |
-| X (réseau)     | `fa-brands:twitter` (FA5 n'a pas x-twitter) |
+| Utilisation    | Nom de l'icône                     |
+| -------------- | ---------------------------------- |
+| Recherche      | `fa-solid:search`                  |
+| Fermer         | `fa-solid:times`                   |
+| E-mail         | `fa-solid:envelope`                |
+| Autres réseaux | `fa-brands:{name}`                 |
+| X (réseau)     | `src/assets/icons/socials/x.astro` |
 
 ### Résolution dynamique des icônes sociales
 

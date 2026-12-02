@@ -131,13 +131,13 @@ Xingluo's icons are build-time inlined SVGs via astro-icon + Font Awesome (sprit
 
 ### Icon Mapping (FA5)
 
-| Use           | Icon name                                  |
-| ------------- | ------------------------------------------ |
-| Search        | `fa-solid:search`                          |
-| Close         | `fa-solid:times`                           |
-| Mail          | `fa-solid:envelope`                        |
-| Other socials | `fa-brands:{name}`                         |
-| X (social)    | `fa-brands:twitter` (FA5 has no x-twitter) |
+| Use           | Icon name                          |
+| ------------- | ---------------------------------- |
+| Search        | `fa-solid:search`                  |
+| Close         | `fa-solid:times`                   |
+| Mail          | `fa-solid:envelope`                |
+| Other socials | `fa-brands:{name}`                 |
+| X (social)    | `src/assets/icons/socials/x.astro` |
 
 ### Social Icon Dynamic Resolution
 

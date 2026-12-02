@@ -131,13 +131,13 @@ Os ícones do Xingluo são SVGs inline em tempo de build via astro-icon + Font A
 
 ### Mapeamento de Ícones (FA5)
 
-| Uso             | Nome do ícone                               |
-| --------------- | ------------------------------------------- |
-| Pesquisa        | `fa-solid:search`                           |
-| Fechar          | `fa-solid:times`                            |
-| Email           | `fa-solid:envelope`                         |
-| Outras redes    | `fa-brands:{name}`                          |
-| X (rede social) | `fa-brands:twitter` (FA5 não tem x-twitter) |
+| Uso             | Nome do ícone                      |
+| --------------- | ---------------------------------- |
+| Pesquisa        | `fa-solid:search`                  |
+| Fechar          | `fa-solid:times`                   |
+| Email           | `fa-solid:envelope`                |
+| Outras redes    | `fa-brands:{name}`                 |
+| X (rede social) | `src/assets/icons/socials/x.astro` |
 
 ### Resolução Dinâmica de Ícones Sociais
 

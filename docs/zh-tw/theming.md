@@ -131,13 +131,13 @@
 
 ### 圖示對應（FA5）
 
-| 用途         | 圖示名                                  |
-| ------------ | --------------------------------------- |
-| 搜尋         | `fa-solid:search`                       |
-| 關閉         | `fa-solid:times`                        |
-| 郵件         | `fa-solid:envelope`                     |
-| 其餘 socials | `fa-brands:{name}`                      |
-| x 社交       | `fa-brands:twitter`（FA5 無 x-twitter） |
+| 用途         | 圖示名                             |
+| ------------ | ---------------------------------- |
+| 搜尋         | `fa-solid:search`                  |
+| 關閉         | `fa-solid:times`                   |
+| 郵件         | `fa-solid:envelope`                |
+| 其餘 socials | `fa-brands:{name}`                 |
+| x 社交       | `src/assets/icons/socials/x.astro` |
 
 ### 社交圖示動態解析
 

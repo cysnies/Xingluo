@@ -131,13 +131,13 @@ Xingluo의 아이콘은 astro-icon + Font Awesome을 통해 빌드 시 인라인
 
 ### 아이콘 매핑 (FA5)
 
-| 용도      | 아이콘 이름                                  |
-| --------- | -------------------------------------------- |
-| 검색      | `fa-solid:search`                            |
-| 닫기      | `fa-solid:times`                             |
-| 메일      | `fa-solid:envelope`                          |
-| 기타 소셜 | `fa-brands:{name}`                           |
-| X (소셜)  | `fa-brands:twitter` (FA5에는 x-twitter 없음) |
+| 용도      | 아이콘 이름                        |
+| --------- | ---------------------------------- |
+| 검색      | `fa-solid:search`                  |
+| 닫기      | `fa-solid:times`                   |
+| 메일      | `fa-solid:envelope`                |
+| 기타 소셜 | `fa-brands:{name}`                 |
+| X (소셜)  | `src/assets/icons/socials/x.astro` |
 
 ### 소셜 아이콘 동적 확인
 

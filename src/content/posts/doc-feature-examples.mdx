@@ -22,7 +22,6 @@ import Input from "@/components/ui/Input.astro";
 import Alert from "@/components/ui/Alert.astro";
 import Badge from "@/components/ui/Badge.astro";
 import Separator from "@/components/ui/Separator.astro";
-import Skeleton from "@/components/ui/Skeleton.astro";
 import Card from "@/components/ui/Card.astro";
 import CardHeader from "@/components/ui/CardHeader.astro";
 import CardTitle from "@/components/ui/CardTitle.astro";
@@ -682,28 +681,6 @@ import Separator from "@/components/ui/Separator.astro";
     <span>星罗</span>
     <Separator orientation="vertical" decorative={false} />
     <span>文档</span>
-  </div>
-</div>
-```
-
-### Skeleton 骨架屏
-
-<div class="not-prose flex items-center gap-3" aria-label="加载中的占位示例">
-  <Skeleton class="size-12 rounded-full" />
-  <div class="grid flex-1 gap-2">
-    <Skeleton class="h-4 w-3/4" />
-    <Skeleton class="h-4 w-1/2" />
-  </div>
-</div>
-
-```mdx
-import Skeleton from "@/components/ui/Skeleton.astro";
-
-<div class="not-prose flex items-center gap-3" aria-label="加载中的占位示例">
-  <Skeleton class="size-12 rounded-full" />
-  <div class="grid flex-1 gap-2">
-    <Skeleton class="h-4 w-3/4" />
-    <Skeleton class="h-4 w-1/2" />
   </div>
 </div>
 ```

@@ -131,13 +131,13 @@ Xingluo のアイコンは、astro-icon + Font Awesome を介してビルド時�
 
 ### アイコンマッピング（FA5）
 
-| 用途             | アイコン名                                     |
-| ---------------- | ---------------------------------------------- |
-| 検索             | `fa-solid:search`                              |
-| 閉じる           | `fa-solid:times`                               |
-| メール           | `fa-solid:envelope`                            |
-| その他ソーシャル | `fa-brands:{name}`                             |
-| X（ソーシャル）  | `fa-brands:twitter`（FA5 には x-twitter なし） |
+| 用途             | アイコン名                         |
+| ---------------- | ---------------------------------- |
+| 検索             | `fa-solid:search`                  |
+| 閉じる           | `fa-solid:times`                   |
+| メール           | `fa-solid:envelope`                |
+| その他ソーシャル | `fa-brands:{name}`                 |
+| X（ソーシャル）  | `src/assets/icons/socials/x.astro` |
 
 ### ソーシャルアイコンの動的解決
 

@@ -25,7 +25,7 @@ const currentPage = page.currentPage;
       aria-label={t.a11y.paginationNav}
     >
       <Button
-        variant="outline"
+        variant="ghost"
         size="sm"
         href={page.url.prev ?? undefined}
         disabled={!page.url.prev}
@@ -38,7 +38,7 @@ const currentPage = page.currentPage;
         {tplStr(t.pagination.page, { current: String(currentPage), total: String(totalPages) })}
       </span>
       <Button
-        variant="outline"
+        variant="ghost"
         size="sm"
         href={page.url.next ?? undefined}
         disabled={!page.url.next}
