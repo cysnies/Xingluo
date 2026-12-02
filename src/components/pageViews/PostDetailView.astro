@@ -217,6 +217,7 @@ const resolvedCanonical =
                 data-pagefind-body
                 data-copy={t.post.copyCode}
                 data-copied={t.post.copied}
+                data-copy-failed={t.post.copyFailed}
                 data-zoom={t.post.zoomImage}
                 data-preview={t.post.imagePreview}
                 data-close={t.post.closeImagePreview}
@@ -259,8 +260,24 @@ const resolvedCanonical =
 
         {hasToc && (
           <aside class="hidden lg:block" aria-label={t.post.tableOfContents}>
-            <div data-toc-scroll class="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pe-1">
-              <TableOfContents headings={headings} label={t.post.tableOfContents} />
+            <div data-toc-desktop class="sticky top-20 flex flex-col">
+              <div id="desktop-toc-content" data-toc-scroll class="min-h-0 overflow-y-auto overscroll-contain pe-1">
+                <TableOfContents headings={headings} label={t.post.tableOfContents} />
+              </div>
+              <button
+                type="button"
+                data-toc-toggle
+                aria-controls="desktop-toc-content"
+                aria-expanded="false"
+                hidden
+                class="group flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-transparent px-2 text-xs text-muted-foreground hover:border-border hover:bg-muted hover:text-foreground"
+              >
+                <span class="group-aria-expanded:hidden">{t.post.expandToc}</span>
+                <span class="hidden group-aria-expanded:inline">{t.post.collapseToc}</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-3.5 transition-transform duration-250 group-aria-expanded:rotate-180 motion-reduce:transition-none">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
             </div>
           </aside>
         )}
@@ -298,4 +315,21 @@ const resolvedCanonical =
 <style is:global>
   @import "@/styles/typography.css";
   @import "@/styles/webcards.css";
+</style>
+
+<style>
+  [data-toc-desktop] {
+    max-height: min(50dvh, 100dvh - 6rem);
+    transition: max-height 280ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  [data-toc-desktop][data-expanded] {
+    max-height: min(var(--toc-full-height, 100dvh), 100dvh - 6rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-toc-desktop] {
+      transition: none;
+    }
+  }
 </style>

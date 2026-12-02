@@ -23,44 +23,6 @@ const wc = config.features.webCards;
 
 const data = preset ?? (await resolveWebCard(url, wc));
 
-function platformLabel(): string {
-  switch (data.platform) {
-    case "github":
-      return t.platformGitHub;
-    case "bilibili":
-      return t.platformBilibili;
-    case "zhihu":
-      return t.platformZhihu;
-    case "twitter":
-      return t.platformTwitter;
-    case "arxiv":
-      return "arXiv";
-    case "huggingface":
-      return t.platformHuggingFace;
-    default:
-      return t.platformWeb;
-  }
-}
-
-function kindLabel(): string {
-  const map: Record<string, string> = {
-    repo: t.kindRepo,
-    user: t.kindUser,
-    pull: t.kindPull,
-    issue: t.kindIssue,
-    video: t.kindVideo,
-    dynamic: t.kindDynamic,
-    article: t.kindArticle,
-    answer: t.kindAnswer,
-    tweet: t.kindTweet,
-    model: t.kindModel,
-    dataset: t.kindDataset,
-    space: t.kindSpace,
-    page: t.kindPage,
-  };
-  return map[data.kind] || t.kindPage;
-}
-
 function statLabel(key: string): string {
   const map: Record<string, string> = {
     stars: t.stars,
@@ -118,7 +80,6 @@ try {
       )
     }
     <div class="xng-webcard__body">
-      <div class="xng-webcard__badge">{platformLabel()} · {kindLabel()}</div>
       <div class="xng-webcard__title">{data.title}</div>
       {data.description && <p class="xng-webcard__desc">{data.description}</p>}
       <div class="xng-webcard__meta">

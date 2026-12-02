@@ -10,44 +10,6 @@ function esc(s: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function platformLabel(data: WebCardData, t: WebCardLabels): string {
-  switch (data.platform) {
-    case "github":
-      return t.platformGitHub;
-    case "bilibili":
-      return t.platformBilibili;
-    case "zhihu":
-      return t.platformZhihu;
-    case "twitter":
-      return t.platformTwitter;
-    case "arxiv":
-      return "arXiv";
-    case "huggingface":
-      return t.platformHuggingFace;
-    default:
-      return t.platformWeb;
-  }
-}
-
-function kindLabel(data: WebCardData, t: WebCardLabels): string {
-  const map: Record<string, string> = {
-    repo: t.kindRepo,
-    user: t.kindUser,
-    pull: t.kindPull,
-    issue: t.kindIssue,
-    video: t.kindVideo,
-    dynamic: t.kindDynamic,
-    article: t.kindArticle,
-    answer: t.kindAnswer,
-    tweet: t.kindTweet,
-    model: t.kindModel,
-    dataset: t.kindDataset,
-    space: t.kindSpace,
-    page: t.kindPage,
-  };
-  return map[data.kind] || t.kindPage;
-}
-
 function statLabel(key: string, t: WebCardLabels): string {
   const map: Record<string, string> = {
     stars: t.stars,
@@ -78,7 +40,6 @@ export function renderWebCardHtml(
   data: WebCardData,
   labels: WebCardLabels,
 ): string {
-  const badge = `${esc(platformLabel(data, labels))} · ${esc(kindLabel(data, labels))}`;
   const host = (() => {
     try {
       return new URL(data.url).hostname.replace(/^www\./, "");
@@ -116,7 +77,6 @@ export function renderWebCardHtml(
   return `<a class="xng-webcard xng-webcard--${esc(data.platform)} xng-webcard--${esc(data.kind)}${data.degraded ? " xng-webcard--degraded" : ""}" href="${esc(data.url)}" target="_blank" rel="noopener noreferrer" data-webcard="1">
   ${media}
   <div class="xng-webcard__body">
-    <div class="xng-webcard__badge">${badge}</div>
     <div class="xng-webcard__title">${esc(data.title)}</div>
     ${desc}
     <div class="xng-webcard__meta">${author}${stats}</div>

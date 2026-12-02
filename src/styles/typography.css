@@ -130,50 +130,62 @@
   .app-prose :where(h3) {
     font-size: 1.2rem;
   }
-  /* 代码块：更小字号 + 触控友好的横向滚动 */
-  .app-prose .astro-code > code {
-    font-size: 0.8125rem;
-    padding: 0.75rem;
-    -webkit-overflow-scrolling: touch;
-  }
 }
 
-/* 代码块容器：pre 保持 overflow:visible，避免裁切 header；
-   背景/边框由 Shiki 主题变量驱动，padding 下放到 code 子元素 */
-.app-prose .astro-code {
-  @apply rounded-lg border border-border;
-  background-color: var(--shiki-light-bg);
-  /* Shiki 在 wrap:false 时会向 pre 内联写入 overflow-x:auto，此处强制覆盖，
-     让 header（pre 内首子节点）不被裁切，横向滚动交由 code 承担 */
-  overflow: visible !important;
-  /* 窄屏防止代码块撑破布局 */
-  max-width: 100%;
+.app-prose .xng-code-frame {
+  @apply my-6 min-w-0 overflow-hidden rounded-xl border border-border bg-code;
+}
+
+.app-prose .xng-code-frame:first-child {
+  margin-block-start: 0;
+}
+
+.app-prose .xng-code-frame:last-child {
+  margin-block-end: 0;
 }
 
 .app-prose .xng-code-header {
-  border-start-start-radius: calc(var(--radius-lg) - 1px);
-  border-start-end-radius: calc(var(--radius-lg) - 1px);
+  @apply flex min-h-10 items-center justify-end gap-3 border-b border-border bg-muted/60 px-3 text-xs;
 }
 
-/* 暗色代码块切换为暗色 Shiki 主题背景 */
+.app-prose .xng-code-meta {
+  margin-inline-end: auto;
+}
+
+.app-prose .xng-code-lang {
+  flex-shrink: 0;
+}
+
+.app-prose .copy-code {
+  @apply inline-flex min-h-8 cursor-pointer items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+}
+
+.app-prose .xng-code-frame > pre {
+  @apply m-0 max-w-full overflow-x-auto rounded-none p-0 focus-visible:outline-2 focus-visible:-outline-offset-2;
+  direction: ltr;
+  text-align: start;
+}
+
+.app-prose .astro-code {
+  background-color: var(--shiki-light-bg);
+}
+
 .dark .app-prose .astro-code {
   background-color: var(--shiki-dark-bg);
 }
 
-/* 代码区：承担横向滚动与内边距，背景透明显露 pre 的 Shiki 背景；
-   color 设为 Shiki 基色，token span 在下方规则中按各自变量着色 */
-.app-prose .astro-code > code {
-  @apply block overflow-x-auto p-4;
-  background-color: transparent;
-  color: var(--shiki-light);
+.app-prose pre > code {
+  @apply block w-max min-w-full px-4 py-3 text-xs sm:text-sm;
+  background: transparent;
+  color: var(--shiki-light, var(--code-foreground));
   font-family: var(--font-mono);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  max-width: 100%;
+  font-weight: 400;
+  line-height: 1.65;
+  tab-size: 4;
 }
 
-.dark .app-prose .astro-code > code {
-  color: var(--shiki-dark);
+.dark .app-prose pre > code {
+  color: var(--shiki-dark, var(--code-foreground));
 }
 
 /* 语法高亮 token：每个 span 内联声明了 --shiki-light/--shiki-dark，
@@ -189,21 +201,21 @@
 /* Shiki transformer 样式：差异行、高亮行、高亮词 */
 .app-prose .astro-code {
   .line.diff.add {
-    @apply relative inline-block w-full bg-green-500/20;
+    @apply relative -mx-4 inline-block min-w-[calc(100%+2rem)] bg-green-500/20 px-4;
     &::before {
-      @apply absolute -left-3 text-green-500;
+      @apply absolute left-1 text-green-500;
       content: "+";
     }
   }
   .line.diff.remove {
-    @apply relative inline-block w-full bg-red-500/20;
+    @apply relative -mx-4 inline-block min-w-[calc(100%+2rem)] bg-red-500/20 px-4;
     &::before {
-      @apply absolute -left-3 text-red-500;
+      @apply absolute left-1 text-red-500;
       content: "-";
     }
   }
   .line.highlighted {
-    @apply inline-block w-full bg-slate-400/20;
+    @apply -mx-4 inline-block min-w-[calc(100%+2rem)] bg-slate-400/20 px-4;
   }
   .highlighted-word {
     @apply rounded-sm border border-border px-0.5 py-px;
@@ -231,6 +243,20 @@
 .app-prose :where(img, video, iframe) {
   max-width: 100%;
   height: auto;
+}
+
+.app-prose
+  :where(img):not(
+    :where(.not-prose *, [data-webcard] *, .xng-aplayer *, .xng-dplayer *)
+  ) {
+  margin-inline: auto;
+}
+
+.app-prose :where(figure > figcaption):not(:where(.not-prose *)),
+.app-prose
+  > p:has(> :is(img, picture, a:has(> :is(img, picture):only-child)):only-child)
+  + p:has(> em:only-child) {
+  text-align: center;
 }
 
 /* 表格外层（rehypeWrapTable）窄屏可横滑 */
@@ -274,13 +300,13 @@
   @apply mt-4 text-sm text-muted-foreground;
 }
 
-/* 对称的内边距和段落间距让标题与正文在标注框内整体居中。 */
+/* 标注框与卡片使用同一圆角，垂直留白保持对称。 */
 .app-prose .callout {
-  @apply px-4 py-3 text-center;
+  @apply rounded-xl px-4 py-3 text-start;
 }
 
 .app-prose .callout-title {
-  @apply items-center justify-center gap-2;
+  @apply items-center gap-2;
 }
 
 .app-prose .callout[data-collapsible="true"] .callout-fold-icon {
@@ -297,10 +323,6 @@
 
 .app-prose .callout-content > :last-child {
   margin-block-end: 0;
-}
-
-.app-prose .callout-content > :where(ol, ul) {
-  @apply mx-auto w-fit max-w-full text-start;
 }
 
 /* 标题锚点链接：使用前景色（黑色），悬停时不加下划线 */

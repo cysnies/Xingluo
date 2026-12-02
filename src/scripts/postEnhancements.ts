@@ -24,6 +24,7 @@ function readLabels(root: HTMLElement) {
   return {
     copy: ds.copy ?? "Copy",
     copied: ds.copied ?? "Copied",
+    copyFailed: ds.copyFailed ?? "Could not copy",
     linkHeading: ds.linkHeading ?? "Link to this heading",
   };
 }
@@ -62,58 +63,55 @@ function addHeadingLinks(root: HTMLElement, linkHeading: string) {
 /** 为代码块追加复制按钮 */
 function attachCopyButtons(
   root: HTMLElement,
-  labels: { copy: string; copied: string },
+  labels: { copy: string; copied: string; copyFailed: string },
 ) {
-  const codeBlocks = Array.from(root.querySelectorAll("pre"));
+  const codeBlocks = root.querySelectorAll<HTMLPreElement>("pre");
   for (const codeBlock of codeBlocks) {
-    // transformerFileName 在 pre 内注入了 .xng-code-header
-    // 复制按钮放入 header 右侧操作区，语言徽标和文件名位于左侧
-    const header = codeBlock.querySelector<HTMLElement>(
-      ":scope > .xng-code-header",
-    );
-    const actions = header?.querySelector<HTMLElement>(
-      ":scope > .xng-code-actions",
-    );
-
-    // 跳过已注入复制按钮的代码块（View Transitions 复用）
-    const existingBtn = (actions ?? codeBlock.parentElement)?.querySelector(
-      ":scope > .copy-code, .copy-code",
-    );
-    if (existingBtn) continue;
+    const code = codeBlock.querySelector(":scope > code");
+    if (!code || codeBlock.dataset.copyBound) continue;
+    codeBlock.dataset.copyBound = "true";
+    const actions = codeBlock
+      .closest(".xng-code-frame")
+      ?.querySelector(":scope > .xng-code-header > .xng-code-actions");
 
     const copyButton = document.createElement("button");
     copyButton.type = "button";
-    copyButton.className =
-      "copy-code inline-flex items-center rounded border border-border bg-background/60 px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
+    copyButton.className = "copy-code";
+    copyButton.setAttribute("aria-label", labels.copy);
     copyButton.textContent = labels.copy;
-    codeBlock.setAttribute("tabindex", "0");
+    codeBlock.tabIndex = 0;
+    const status = document.createElement("span");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
 
     if (actions) {
-      // header 存在：复制按钮归入操作区
-      actions.appendChild(copyButton);
+      actions.append(copyButton, status);
     } else {
-      // 无 header 回退：包裹 pre 并将按钮绝对定位在右上角内侧
       const wrapper = document.createElement("div");
-      wrapper.style.position = "relative";
-      wrapper.dataset.copyWrap = "true";
-      copyButton.classList.add("absolute", "end-2", "top-2", "z-10");
-      codeBlock.parentNode?.insertBefore(wrapper, codeBlock);
-      wrapper.appendChild(codeBlock);
-      wrapper.appendChild(copyButton);
+      wrapper.className = "xng-code-frame";
+      const header = document.createElement("div");
+      header.className = "xng-code-header";
+      header.append(copyButton, status);
+      codeBlock.before(wrapper);
+      wrapper.append(header, codeBlock);
     }
 
+    let reset: ReturnType<typeof setTimeout> | undefined;
     copyButton.addEventListener("click", async () => {
-      const code = codeBlock.querySelector("code");
-      const text = code?.textContent ?? "";
+      let feedback: string;
       try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(code.textContent ?? "");
+        feedback = labels.copied;
       } catch {
-        // 剪贴板不可用时静默失败，不影响阅读
+        feedback = labels.copyFailed;
       }
-      copyButton.textContent = labels.copied;
-      setTimeout(() => {
+      clearTimeout(reset);
+      copyButton.textContent = feedback;
+      status.textContent = feedback;
+      reset = setTimeout(() => {
         copyButton.textContent = labels.copy;
-      }, 700);
+        status.textContent = "";
+      }, 1600);
     });
   }
 }

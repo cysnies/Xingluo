@@ -26,10 +26,13 @@ export interface UIStrings {
     previousPost: string;
     nextPost: string;
     tableOfContents: string;
+    expandToc: string;
+    collapseToc: string;
     /** 代码块复制按钮初始文案 */
     copyCode: string;
     /** 代码块复制成功文案 */
     copied: string;
+    copyFailed: string;
     /** 图片放大提示（无 alt 时） */
     zoomImage: string;
     /** 图片预览对话框标题前缀（有 alt 时） */

@@ -289,11 +289,3 @@ body[data-sw-scroll-locked] {
   min-height: 2.5rem;
   -webkit-overflow-scrolling: touch;
 }
-
-/* 文章内表格/代码在窄屏的额外保险（与 typography 配合） */
-@media (max-width: 639px) {
-  .app-prose pre,
-  .app-prose .astro-code {
-    border-radius: 0.5rem;
-  }
-}

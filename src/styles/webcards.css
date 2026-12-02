@@ -53,14 +53,6 @@
   gap: 0.35rem;
 }
 
-.xng-webcard__badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--muted-foreground);
-  text-transform: none;
-}
-
 .xng-webcard__title {
   font-size: 0.95rem;
   font-weight: 600;
@@ -130,10 +122,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.xng-webcard--degraded .xng-webcard__badge::after {
-  content: "";
 }
 
 @media (max-width: 520px) {

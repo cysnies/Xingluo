@@ -25,11 +25,38 @@ function setupToc() {
   const mobile =
     document.querySelector<HTMLDetailsElement>("[data-toc-mobile]");
   const summary = mobile?.querySelector<HTMLElement>("summary");
+  const desktop = document.querySelector<HTMLElement>("[data-toc-desktop]");
+  const desktopContent = desktop?.querySelector<HTMLElement>("[data-toc]");
+  const desktopScroller =
+    desktop?.querySelector<HTMLElement>("[data-toc-scroll]");
+  const desktopToggle =
+    desktop?.querySelector<HTMLButtonElement>("[data-toc-toggle]");
   const controller = new AbortController();
   const { signal } = controller;
   let frame: number | null = null;
   let revealActive = false;
   let activeId = "";
+
+  function updateDesktopToggle() {
+    if (!desktop || !desktopContent || !desktopToggle || !desktop.offsetWidth)
+      return;
+    const viewport = document.documentElement.clientHeight;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const fullLimit = Math.max(0, viewport - 6 * rem);
+    const collapsedLimit = Math.min(viewport / 2, fullLimit);
+    const contentHeight = desktopContent.offsetHeight;
+    const needsToggle =
+      contentHeight > collapsedLimit + 1 && fullLimit > collapsedLimit + 1;
+    desktopToggle.hidden = !needsToggle;
+    desktop.style.setProperty(
+      "--toc-full-height",
+      `${contentHeight + desktopToggle.offsetHeight}px`,
+    );
+    if (!needsToggle) {
+      desktop.removeAttribute("data-expanded");
+      desktopToggle.setAttribute("aria-expanded", "false");
+    }
+  }
 
   function update(reveal: boolean) {
     const headerHeight =
@@ -116,10 +143,23 @@ function setupToc() {
     passive: true,
     signal,
   });
-  window.addEventListener("resize", () => schedule(true), {
-    passive: true,
-    signal,
-  });
+  window.addEventListener(
+    "resize",
+    () => {
+      updateDesktopToggle();
+      schedule(true);
+    },
+    { passive: true, signal },
+  );
+  desktopToggle?.addEventListener(
+    "click",
+    () => {
+      const expanded = desktop?.toggleAttribute("data-expanded") ?? false;
+      desktopToggle.setAttribute("aria-expanded", String(expanded));
+      schedule(true);
+    },
+    { signal },
+  );
   mobile?.addEventListener(
     "toggle",
     () => {
@@ -185,9 +225,13 @@ function setupToc() {
   const observer =
     typeof ResizeObserver === "undefined"
       ? undefined
-      : new ResizeObserver(() => schedule(true));
+      : new ResizeObserver(() => {
+          updateDesktopToggle();
+          schedule(true);
+        });
   observer?.observe(article);
   tocs.forEach((toc) => observer?.observe(toc));
+  if (desktopScroller) observer?.observe(desktopScroller);
   if (summary) observer?.observe(summary);
 
   dispose = () => {
@@ -195,6 +239,7 @@ function setupToc() {
     observer?.disconnect();
     if (frame !== null) cancelAnimationFrame(frame);
   };
+  updateDesktopToggle();
   schedule(true);
 }
 
